@@ -4,7 +4,6 @@ import {
   SiPython,
   SiCplusplus,
   SiJavascript,
-  SiJava,
   SiMysql,
   SiMongodb,
   SiReact,
@@ -19,7 +18,7 @@ import {
   SiAmazonaws,
   SiRedis,
 } from 'react-icons/si';
-import { FiCode, FiGlobe, FiBrain, FiShield, FiTool, FiSearch } from 'react-icons/fi';
+import { FiCode, FiGlobe, FiShield, FiTool, FiSearch, FiCpu } from 'react-icons/fi';
 import { TbApi, TbBrain, TbShieldLock, TbTerminal } from 'react-icons/tb';
 
 /**
@@ -47,7 +46,7 @@ const SKILLS_DATA = {
       { name: 'Python', icon: SiPython, level: 'Advanced', color: '#3776AB' },
       { name: 'JavaScript', icon: SiJavascript, level: 'Advanced', color: '#F7DF1E' },
       { name: 'C++', icon: SiCplusplus, level: 'Intermediate', color: '#00599C' },
-      { name: 'Java', icon: SiJava, level: 'Intermediate', color: '#007396' },
+      { name: 'Java', icon: FiCode, level: 'Intermediate', color: '#007396' },
       { name: 'SQL', icon: SiMysql, level: 'Intermediate', color: '#4479A1' },
     ],
   },
@@ -63,7 +62,7 @@ const SKILLS_DATA = {
     ],
   },
   'AI/ML': {
-    icon: FiBrain,
+    icon: FiCpu,
     color: 'text-pink-400',
     skills: [
       { name: 'TensorFlow', icon: SiTensorflow, level: 'Intermediate', color: '#FF6F00' },

@@ -11,26 +11,32 @@
 @tailwind utilities;
 
 /* ============================================
-   CSS CUSTOM PROPERTIES
+   CSS CUSTOM PROPERTIES - PREMIUM THEME
    ============================================ */
 :root {
-  /* Arch Linux Color Palette */
+  /* Premium Pure Black Palette */
   --color-arch-blue: #1793d1;
   --color-accent: #00d9ff;
-  --color-background: #0a0e27;
-  --color-surface: #151933;
-  --color-text: #e4e4e7;
-  --color-muted: #71717a;
+  --color-background: #000000; /* Pure black */
+  --color-surface: #0a0a0a; /* Near black */
+  --color-panel: #111111; /* Elevated surfaces */
+  --color-border: #1a1a1a; /* Subtle borders */
+  --color-text: #ffffff;
+  --color-muted: #808080;
+  --color-success: #00ff88;
+  --color-warning: #ffaa00;
   
   /* Spacing & Layout */
   --container-max-width: 1280px;
   --section-spacing: 6rem;
   
-  /* Effects */
-  --glow-arch: 0 0 20px rgba(23, 147, 209, 0.4);
-  --glow-accent: 0 0 30px rgba(0, 217, 255, 0.5);
-  --glass-bg: rgba(21, 25, 51, 0.7);
-  --glass-border: rgba(228, 228, 231, 0.1);
+  /* Premium Glass Effects */
+  --glow-arch: 0 8px 32px 0 rgba(23, 147, 209, 0.2);
+  --glow-accent: 0 8px 32px 0 rgba(0, 217, 255, 0.15);
+  --glow-premium: 0 12px 48px 0 rgba(0, 217, 255, 0.3), 0 0 0 1px rgba(23, 147, 209, 0.3);
+  --glass-bg: rgba(10, 10, 10, 0.7);
+  --glass-border: rgba(23, 147, 209, 0.2);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 217, 255, 0.15);
   
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -58,15 +64,23 @@ body {
   padding: 0;
   min-height: 100vh;
   background: var(--color-background);
+  /* Premium Circuit Board / Carbon Fiber Texture */
   background-image: 
-    radial-gradient(circle at 10% 20%, rgba(23, 147, 209, 0.12) 0%, transparent 50%),
-    radial-gradient(circle at 90% 10%, rgba(0, 217, 255, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 50% 100%, rgba(23, 147, 209, 0.06) 0%, transparent 60%);
+    /* Subtle circuit board pattern */
+    linear-gradient(90deg, rgba(23, 147, 209, 0.03) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(23, 147, 209, 0.03) 1px, transparent 1px),
+    /* Diagonal lines for texture */
+    repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0, 217, 255, 0.02) 10px, rgba(0, 217, 255, 0.02) 20px),
+    /* Radial gradients for depth */
+    radial-gradient(circle at 20% 30%, rgba(23, 147, 209, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(0, 217, 255, 0.06) 0%, transparent 50%);
+  background-size: 50px 50px, 50px 50px, 100px 100px, 100% 100%, 100% 100%;
   background-attachment: fixed;
   color: var(--color-text);
   font-family: var(--font-sans);
   line-height: 1.6;
   overflow-x: hidden;
+  position: relative;
 }
 
 /* ============================================
@@ -93,17 +107,19 @@ body {
 
 ::-webkit-scrollbar-track {
   background: var(--color-background);
+  border-left: 1px solid var(--color-border);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-arch-blue);
+  background: linear-gradient(180deg, var(--color-arch-blue), var(--color-accent));
   border-radius: 4px;
-  transition: background 0.3s ease;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(23, 147, 209, 0.3);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-accent);
-  box-shadow: var(--glow-accent);
+  background: linear-gradient(180deg, var(--color-accent), var(--color-arch-blue));
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.6);
 }
 
 /* Firefox scrollbar */
@@ -153,25 +169,48 @@ a {
    UTILITY CLASSES - GLASS MORPHISM
    ============================================ */
 @layer components {
+  /* Premium Glass Morphism */
   .glass {
     background: var(--glass-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
   }
 
   .glass-card {
-    @apply glass rounded-2xl p-6 shadow-lg transition-all duration-300;
+    @apply glass rounded-2xl p-6 transition-all duration-300;
+    box-shadow: var(--glass-shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .glass-card:hover::before {
+    left: 100%;
   }
 
   .glass-card:hover {
-    border-color: rgba(23, 147, 209, 0.3);
-    box-shadow: var(--glow-arch);
-    transform: translateY(-2px);
+    border-color: rgba(0, 217, 255, 0.4);
+    box-shadow: var(--glow-premium);
+    transform: translateY(-4px);
   }
 
   .card-surface {
-    @apply rounded-2xl border border-slate-800/60 bg-panel/70 shadow-lg backdrop-blur-sm;
+    @apply rounded-2xl border backdrop-blur-xl;
+    background: rgba(10, 10, 10, 0.8);
+    border-color: var(--color-border);
+    box-shadow: var(--glass-shadow);
   }
 }
 
@@ -340,15 +379,17 @@ a {
 }
 
 /* ============================================
-   TERMINAL STYLING
+   TERMINAL STYLING - PREMIUM
    ============================================ */
 .terminal {
   @apply glass-card font-mono text-sm;
-  background: rgba(10, 14, 39, 0.9);
+  background: rgba(0, 0, 0, 0.95);
+  border: 1px solid rgba(23, 147, 209, 0.3);
 }
 
 .terminal-header {
-  @apply flex items-center gap-2 border-b border-slate-700/50 pb-3 mb-4;
+  @apply flex items-center gap-2 pb-3 mb-4;
+  border-bottom: 1px solid rgba(23, 147, 209, 0.2);
 }
 
 .terminal-dot {
@@ -373,11 +414,216 @@ pre, code {
 
 pre {
   @apply glass-card overflow-x-auto p-4;
-  background: rgba(10, 14, 39, 0.9);
+  background: rgba(0, 0, 0, 0.95);
+  border: 1px solid rgba(23, 147, 209, 0.2);
 }
 
 code {
   @apply text-accent text-sm;
+}
+
+/* ============================================
+   PREMIUM EFFECTS & UTILITIES
+   ============================================ */
+
+/* Scan-line effect */
+@keyframes scanLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scan-line-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to bottom, 
+    transparent, 
+    rgba(0, 217, 255, 0.3), 
+    transparent
+  );
+  pointer-events: none;
+  z-index: 9999;
+  animation: scanLine 8s linear infinite;
+  opacity: 0.3;
+}
+
+/* Premium hover effects */
+@layer utilities {
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--glow-premium);
+  }
+
+  .hover-glow {
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .hover-glow::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, var(--color-arch-blue), var(--color-accent));
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+    filter: blur(10px);
+  }
+
+  .hover-glow:hover::after {
+    opacity: 0.5;
+  }
+}
+
+/* Premium gradient backgrounds */
+@layer utilities {
+  .bg-premium-gradient {
+    background: linear-gradient(135deg, 
+      rgba(23, 147, 209, 0.1) 0%, 
+      rgba(0, 217, 255, 0.05) 50%,
+      rgba(23, 147, 209, 0.1) 100%
+    );
+  }
+
+  .bg-premium-radial {
+    background: radial-gradient(circle at center, 
+      rgba(0, 217, 255, 0.1) 0%, 
+      transparent 70%
+    );
+  }
+}
+
+/* Animated gradient borders */
+@layer utilities {
+  .border-gradient-animated {
+    position: relative;
+    background: var(--color-background);
+    border: 1px solid transparent;
+    border-radius: 1rem;
+  }
+
+  .border-gradient-animated::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 1rem;
+    padding: 2px;
+    background: linear-gradient(45deg, 
+      var(--color-arch-blue), 
+      var(--color-accent), 
+      var(--color-arch-blue)
+    );
+    background-size: 300% 300%;
+    animation: gradientShift 3s ease infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: -1;
+  }
+}
+
+/* Shimmer effect */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+@layer utilities {
+  .shimmer {
+    background: linear-gradient(90deg, 
+      transparent, 
+      rgba(0, 217, 255, 0.1), 
+      transparent
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 3s infinite;
+  }
+}
+
+/* Cyber grid effect */
+@layer utilities {
+  .cyber-grid {
+    background-image: 
+      linear-gradient(rgba(23, 147, 209, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23, 147, 209, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .cyber-grid-animated {
+    background-image: 
+      linear-gradient(rgba(23, 147, 209, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23, 147, 209, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    animation: gridMove 20s linear infinite;
+  }
+}
+
+@keyframes gridMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 20px 20px; }
+}
+
+/* Neon text effects */
+@layer utilities {
+  .text-neon-blue {
+    color: var(--color-arch-blue);
+    text-shadow: 
+      0 0 5px rgba(23, 147, 209, 0.5),
+      0 0 10px rgba(23, 147, 209, 0.3),
+      0 0 20px rgba(23, 147, 209, 0.2);
+  }
+
+  .text-neon-cyan {
+    color: var(--color-accent);
+    text-shadow: 
+      0 0 5px rgba(0, 217, 255, 0.5),
+      0 0 10px rgba(0, 217, 255, 0.3),
+      0 0 20px rgba(0, 217, 255, 0.2);
+  }
+}
+
+/* Premium button styles */
+@layer components {
+  .btn-premium {
+    @apply px-6 py-3 rounded-lg font-semibold;
+    background: linear-gradient(135deg, var(--color-arch-blue), var(--color-accent));
+    color: white;
+    border: 1px solid rgba(0, 217, 255, 0.3);
+    box-shadow: 0 4px 20px rgba(0, 217, 255, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-premium::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+  }
+
+  .btn-premium:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+
+  .btn-premium:hover {
+    box-shadow: 0 6px 30px rgba(0, 217, 255, 0.4);
+    transform: translateY(-2px);
+  }
 }
 
 /* ============================================

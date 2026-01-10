@@ -34,7 +34,7 @@ const SectionLoader = () => (
 const LoadingScreen = () => {
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-background"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black cyber-grid-animated"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
@@ -187,11 +187,14 @@ const Footer = () => {
 const BackgroundEffects = () => {
   return (
     <div className="fixed inset-0 pointer-events-none z-0">
+      {/* Scan-line overlay for cyberpunk effect */}
+      <div className="scan-line-overlay" />
+      
       {/* Animated gradient background */}
       <motion.div
-        className="absolute inset-0 opacity-30"
+        className="absolute inset-0 opacity-20"
         style={{
-          background: 'radial-gradient(circle at 20% 50%, rgba(23, 147, 209, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(0, 217, 255, 0.1) 0%, transparent 50%)',
+          background: 'radial-gradient(circle at 20% 50%, rgba(23, 147, 209, 0.15) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(0, 217, 255, 0.1) 0%, transparent 50%)',
         }}
         animate={{
           backgroundPosition: ['0% 0%', '100% 100%', '0% 0%'],
@@ -203,19 +206,13 @@ const BackgroundEffects = () => {
         }}
       />
 
-      {/* Grid pattern overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `linear-gradient(rgba(23, 147, 209, 0.5) 1px, transparent 1px),
-                           linear-gradient(90deg, rgba(23, 147, 209, 0.5) 1px, transparent 1px)`,
-          backgroundSize: '50px 50px',
-        }}
-      />
+      {/* Premium grid pattern - removed inline, using CSS class instead */}
+      <div className="absolute inset-0 cyber-grid opacity-30" />
 
-      {/* Floating orbs */}
+      {/* Floating orbs with enhanced glow */}
       <motion.div
-        className="absolute top-1/4 left-1/4 w-96 h-96 bg-arch/5 rounded-full blur-3xl"
+        className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-3xl"
+        style={{ background: 'radial-gradient(circle, rgba(23, 147, 209, 0.1) 0%, transparent 70%)' }}
         animate={{
           x: [0, 100, 0],
           y: [0, -50, 0],
@@ -228,7 +225,8 @@ const BackgroundEffects = () => {
         }}
       />
       <motion.div
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl"
+        className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full blur-3xl"
+        style={{ background: 'radial-gradient(circle, rgba(0, 217, 255, 0.08) 0%, transparent 70%)' }}
         animate={{
           x: [0, -100, 0],
           y: [0, 50, 0],
