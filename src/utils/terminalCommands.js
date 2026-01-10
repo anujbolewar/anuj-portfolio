@@ -8,28 +8,33 @@
  * Personal information constants
  */
 const PERSONAL_INFO = {
-  name: 'Anuj Bolewar',
-  role: 'Software Engineer & Cybersecurity Enthusiast',
-  education: 'B.Tech CSE (AI/ML) at YCCE Nagpur',
-  educationYears: '2023-2027',
-  location: 'Nagpur, Maharashtra, India',
-  email: 'bolewara@gmail.com',
-  github: 'https://github.com/anujbolewar',
-  linkedin: 'https://www.linkedin.com/in/anujbolewar/',
-  twitter: 'https://x.com/Anuj_11_11',
-  resumeLink: '/resume.pdf', // Update with actual resume link
+  name: "Anuj Bolewar",
+  role: "Software Engineer & Cybersecurity Enthusiast",
+  education: "B.Tech CSE (AI/ML) at YCCE Nagpur",
+  educationYears: "2023-2027",
+  location: "Nagpur, Maharashtra, India",
+  email: "bolewara@gmail.com",
+  github: "https://github.com/anujbolewar",
+  linkedin: "https://www.linkedin.com/in/anujbolewar/",
+  twitter: "https://x.com/Anuj_11_11",
+  resumeLink: "/resume.pdf", // Update with actual resume link
 };
 
 /**
  * Skills organized by category
  */
 const SKILLS = {
-  languages: ['Python', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3'],
-  frameworks: ['React', 'Node.js', 'Express.js', 'FastAPI', 'Tailwind CSS'],
-  databases: ['MongoDB', 'MySQL', 'PostgreSQL'],
-  ml_ai: ['Machine Learning', 'NLP', 'scikit-learn', 'Pandas', 'NumPy'],
-  tools: ['Git', 'Docker', 'Vite', 'JWT', 'WebSockets', 'RESTful APIs'],
-  concepts: ['Full Stack Development', 'Microservices', 'Cybersecurity', 'Web Scraping'],
+  languages: ["Python", "JavaScript", "TypeScript", "HTML5", "CSS3"],
+  frameworks: ["React", "Node.js", "Express.js", "FastAPI", "Tailwind CSS"],
+  databases: ["MongoDB", "MySQL", "PostgreSQL"],
+  ml_ai: ["Machine Learning", "NLP", "scikit-learn", "Pandas", "NumPy"],
+  tools: ["Git", "Docker", "Vite", "JWT", "WebSockets", "RESTful APIs"],
+  concepts: [
+    "Full Stack Development",
+    "Microservices",
+    "Cybersecurity",
+    "Web Scraping",
+  ],
 };
 
 /**
@@ -37,28 +42,28 @@ const SKILLS = {
  */
 const TOP_PROJECTS = [
   {
-    name: 'Anti-India Campaign Detection',
-    desc: 'ML-powered threat detection with 90%+ accuracy',
-    tech: 'Python, NLP, FastAPI',
-    link: 'https://github.com/anujbolewar/Cyber_shield_hackathon',
+    name: "Anti-India Campaign Detection",
+    desc: "ML-powered threat detection with 90%+ accuracy",
+    tech: "Python, NLP, FastAPI",
+    link: "https://github.com/anujbolewar/Cyber_shield_hackathon",
   },
   {
-    name: 'Help Desk Platform',
-    desc: 'Real-time MERN stack communication system',
-    tech: 'MongoDB, Express, React, Node.js',
-    link: 'https://github.com/anujbolewar/Help-Desk',
+    name: "Help Desk Platform",
+    desc: "Real-time MERN stack communication system",
+    tech: "MongoDB, Express, React, Node.js",
+    link: "https://github.com/anujbolewar/Help-Desk",
   },
   {
-    name: 'CodeAB Editor',
-    desc: 'Browser-based collaborative IDE',
-    tech: 'TypeScript, Docker, ML',
-    link: 'https://github.com/anujbolewar/Code_AB',
+    name: "CodeAB Editor",
+    desc: "Browser-based collaborative IDE",
+    tech: "TypeScript, Docker, ML",
+    link: "https://github.com/anujbolewar/Code_AB",
   },
   {
-    name: 'PhyPhone Dashboard',
-    desc: 'Premium sensor visualization dashboard',
-    tech: 'HTML5, CSS3, JavaScript',
-    link: 'https://github.com/anujbolewar/phyphone-dashboard',
+    name: "PhyPhone Dashboard",
+    desc: "Premium sensor visualization dashboard",
+    tech: "HTML5, CSS3, JavaScript",
+    link: "https://github.com/anujbolewar/phyphone-dashboard",
   },
 ];
 
@@ -127,22 +132,22 @@ contributing to open-source projects.
 <span class="text-accent">Technical Skills</span>
 
 <span class="text-arch">Languages:</span>
-  ${SKILLS.languages.join(' • ')}
+  ${SKILLS.languages.join(" • ")}
 
 <span class="text-arch">Frameworks & Libraries:</span>
-  ${SKILLS.frameworks.join(' • ')}
+  ${SKILLS.frameworks.join(" • ")}
 
 <span class="text-arch">Databases:</span>
-  ${SKILLS.databases.join(' • ')}
+  ${SKILLS.databases.join(" • ")}
 
 <span class="text-arch">ML & AI:</span>
-  ${SKILLS.ml_ai.join(' • ')}
+  ${SKILLS.ml_ai.join(" • ")}
 
 <span class="text-arch">Tools & Technologies:</span>
-  ${SKILLS.tools.join(' • ')}
+  ${SKILLS.tools.join(" • ")}
 
 <span class="text-arch">Core Concepts:</span>
-  ${SKILLS.concepts.join(' • ')}
+  ${SKILLS.concepts.join(" • ")}
 `;
   },
 
@@ -152,7 +157,9 @@ contributing to open-source projects.
       output += `<span class="text-arch">${index + 1}. ${project.name}</span>
    ${project.desc}
    <span class="text-muted">Tech:</span> ${project.tech}
-   <span class="text-muted">Link:</span> <a href="${project.link}" target="_blank" class="text-accent hover:underline">${project.link}</a>
+   <span class="text-muted">Link:</span> <a href="${
+     project.link
+   }" target="_blank" class="text-accent hover:underline">${project.link}</a>
 
 `;
     });
@@ -257,7 +264,7 @@ Type <span class="text-arch">'social'</span> for social media links.
   },
 
   clear: () => {
-    return '__CLEAR__'; // Special command to trigger clear in terminal component
+    return "__CLEAR__"; // Special command to trigger clear in terminal component
   },
 };
 
@@ -270,7 +277,7 @@ export const processCommand = (input) => {
   const trimmedInput = input.trim().toLowerCase();
 
   if (!trimmedInput) {
-    return '';
+    return "";
   }
 
   if (commands[trimmedInput]) {
@@ -322,5 +329,5 @@ Type <span class="text-arch">'neofetch'</span> for a cool surprise!
  */
 export const terminalCommands = Object.keys(commands).map((cmd) => ({
   command: cmd,
-  description: commands[cmd]().split('\n')[1]?.trim() || '',
+  description: commands[cmd]().split("\n")[1]?.trim() || "",
 }));
