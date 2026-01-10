@@ -1,45 +1,433 @@
-import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FiArrowUp, FiGithub, FiLinkedin, FiTwitter, FiHeart, FiCoffee } from 'react-icons/fi';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Education from './components/Education';
-import Experience from './components/Experience';
-import Thoughts from './components/Thoughts';
-import Terminal from './components/Terminal';
-import Contact from './components/Contact';
-import ContributionGraph from './components/ContributionGraph';
 
-function App() {
+// Lazy load below-fold components for better performance
+const Skills = lazy(() => import('./components/Skills'));
+const Projects = lazy(() => import('./components/Projects'));
+const Education = lazy(() => import('./components/Education'));
+const Experience = lazy(() => import('./components/Experience'));
+const ContributionGraph = lazy(() => import('./components/ContributionGraph'));
+const Thoughts = lazy(() => import('./components/Thoughts'));
+const Terminal = lazy(() => import('./components/Terminal'));
+const Contact = lazy(() => import('./components/Contact'));
+
+/**
+ * Loading fallback component
+ */
+const SectionLoader = () => (
+  <div className="flex items-center justify-center py-20">
+    <motion.div
+      className="w-16 h-16 border-4 border-arch border-t-transparent rounded-full"
+      animate={{ rotate: 360 }}
+      transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+    />
+  </div>
+);
+
+/**
+ * Initial loading screen component
+ */
+const LoadingScreen = () => {
   return (
-    <div className="min-h-screen bg-surface text-snow">
-      <Navigation />
-      <main className="container-page py-12 space-y-16">
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <>
-                <Hero />
-                <About />
-                <Skills />
-                <Projects />
-                <Education />
-                <Experience />
-                <Thoughts />
-                <ContributionGraph />
-                <Terminal />
-                <Contact />
-              </>
-            }
-          />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
-      </main>
+    <motion.div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-background"
+      initial={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.5 }}
+    >
+      <div className="text-center">
+        <motion.div
+          className="w-20 h-20 border-4 border-arch border-t-transparent rounded-full mx-auto mb-6"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+        />
+        <motion.h2
+          className="text-2xl font-bold text-arch font-mono"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+        >
+          Loading Portfolio...
+        </motion.h2>
+        <motion.p
+          className="text-muted mt-2 font-mono text-sm"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.4 }}
+        >
+          Initializing awesome experience
+        </motion.p>
+      </div>
+    </motion.div>
+  );
+};
+
+/**
+ * Scroll to top button component
+ */
+const ScrollToTop = ({ show }) => {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <AnimatePresence>
+      {show && (
+        <motion.button
+          initial={{ opacity: 0, scale: 0.5 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.5 }}
+          onClick={scrollToTop}
+          className="fixed bottom-8 right-8 z-40 w-12 h-12 bg-gradient-to-r from-arch to-accent rounded-full shadow-lg flex items-center justify-center text-white hover:shadow-glow transition-shadow"
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+          aria-label="Scroll to top"
+        >
+          <FiArrowUp size={24} />
+        </motion.button>
+      )}
+    </AnimatePresence>
+  );
+};
+
+/**
+ * Footer component
+ */
+const Footer = () => {
+  const currentYear = new Date().getFullYear();
+  
+  const socialLinks = [
+    { icon: FiGithub, url: 'https://github.com/anujbolewar', label: 'GitHub' },
+    { icon: FiLinkedin, url: 'https://www.linkedin.com/in/anujbolewar/', label: 'LinkedIn' },
+    { icon: FiTwitter, url: 'https://x.com/Anuj_11_11', label: 'Twitter' },
+  ];
+
+  return (
+    <footer className="relative border-t border-slate-800 bg-panel/50 backdrop-blur-sm">
+      <div className="container-page py-12">
+        <div className="grid md:grid-cols-3 gap-8 mb-8">
+          {/* Branding */}
+          <div>
+            <h3 className="text-xl font-bold text-gradient-arch mb-3">Anuj Bolewar</h3>
+            <p className="text-muted text-sm leading-relaxed">
+              Building secure, scalable, and impactful solutions with code and creativity.
+            </p>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h4 className="text-snow font-semibold mb-3">Quick Links</h4>
+            <nav className="flex flex-col gap-2">
+              {['About', 'Projects', 'Skills', 'Experience', 'Contact'].map((link) => (
+                <a
+                  key={link}
+                  href={`#${link.toLowerCase()}`}
+                  className="text-muted hover:text-accent transition-colors text-sm"
+                >
+                  {link}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          {/* Social Links */}
+          <div>
+            <h4 className="text-snow font-semibold mb-3">Connect</h4>
+            <div className="flex gap-3">
+              {socialLinks.map((social) => (
+                <motion.a
+                  key={social.label}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded-lg glass flex items-center justify-center text-muted hover:text-accent transition-colors"
+                  whileHover={{ scale: 1.1, y: -2 }}
+                  whileTap={{ scale: 0.9 }}
+                  aria-label={social.label}
+                >
+                  <social.icon size={20} />
+                </motion.a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-muted text-sm text-center md:text-left">
+            © {currentYear} Anuj Bolewar. All rights reserved.
+          </p>
+          
+          <div className="flex items-center gap-6 text-sm text-muted">
+            <span className="flex items-center gap-2">
+              Built with <FiHeart className="text-red-500" size={14} /> using React + Vite + Tailwind
+            </span>
+          </div>
+        </div>
+
+        {/* Fun Message */}
+        <div className="mt-6 text-center">
+          <p className="text-muted text-sm flex items-center justify-center gap-2">
+            <FiCoffee className="text-accent" />
+            Powered by caffeine and curiosity ☕
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+/**
+ * Background effects component
+ */
+const BackgroundEffects = () => {
+  return (
+    <div className="fixed inset-0 pointer-events-none z-0">
+      {/* Animated gradient background */}
+      <motion.div
+        className="absolute inset-0 opacity-30"
+        style={{
+          background: 'radial-gradient(circle at 20% 50%, rgba(23, 147, 209, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(0, 217, 255, 0.1) 0%, transparent 50%)',
+        }}
+        animate={{
+          backgroundPosition: ['0% 0%', '100% 100%', '0% 0%'],
+        }}
+        transition={{
+          duration: 20,
+          repeat: Infinity,
+          ease: 'linear',
+        }}
+      />
+
+      {/* Grid pattern overlay */}
+      <div
+        className="absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage: `linear-gradient(rgba(23, 147, 209, 0.5) 1px, transparent 1px),
+                           linear-gradient(90deg, rgba(23, 147, 209, 0.5) 1px, transparent 1px)`,
+          backgroundSize: '50px 50px',
+        }}
+      />
+
+      {/* Floating orbs */}
+      <motion.div
+        className="absolute top-1/4 left-1/4 w-96 h-96 bg-arch/5 rounded-full blur-3xl"
+        animate={{
+          x: [0, 100, 0],
+          y: [0, -50, 0],
+          scale: [1, 1.2, 1],
+        }}
+        transition={{
+          duration: 15,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+      />
+      <motion.div
+        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl"
+        animate={{
+          x: [0, -100, 0],
+          y: [0, 50, 0],
+          scale: [1, 1.1, 1],
+        }}
+        transition={{
+          duration: 18,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+      />
     </div>
+  );
+};
+
+/**
+ * Main App Component
+ */
+function App() {
+  const [isLoading, setIsLoading] = useState(true);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  const [konamiProgress, setKonamiProgress] = useState(0);
+
+  // Konami code sequence: ↑ ↑ ↓ ↓ ← → ← → B A
+  const konamiCode = [
+    'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
+    'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
+    'KeyB', 'KeyA'
+  ];
+
+  // Console message for developers
+  useEffect(() => {
+    const styles = [
+      'color: #1793D1',
+      'font-size: 16px',
+      'font-weight: bold',
+      'text-shadow: 2px 2px 0 rgba(0, 217, 255, 0.3)',
+    ].join(';');
+
+    console.log('%c👋 Hey there, fellow developer!', styles);
+    console.log('%cWelcome to my portfolio. Feel free to explore the code!', 'color: #00D9FF; font-size: 14px;');
+    console.log('%c💡 Pro tip: Try the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) for a surprise!', 'color: #71717a; font-size: 12px;');
+    console.log('%c🔗 GitHub: https://github.com/anujbolewar', 'color: #e4e4e7; font-size: 12px;');
+  }, []);
+
+  // Initial loading screen
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Scroll to top button visibility
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 400);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Konami code detector
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.code === konamiCode[konamiProgress]) {
+        const newProgress = konamiProgress + 1;
+        setKonamiProgress(newProgress);
+
+        if (newProgress === konamiCode.length) {
+          // Easter egg triggered!
+          console.log('%c🎉 KONAMI CODE ACTIVATED! 🎉', 'color: #00D9FF; font-size: 24px; font-weight: bold;');
+          console.log('%cYou found the secret! Here\'s a cookie: 🍪', 'color: #1793D1; font-size: 16px;');
+          
+          // Create confetti effect
+          const confettiCount = 50;
+          for (let i = 0; i < confettiCount; i++) {
+            createConfetti();
+          }
+          
+          setKonamiProgress(0);
+        }
+      } else {
+        setKonamiProgress(0);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [konamiProgress]);
+
+  // Confetti effect for easter egg
+  const createConfetti = () => {
+    const confetti = document.createElement('div');
+    confetti.style.cssText = `
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: ${['#1793D1', '#00D9FF', '#FF6B6B', '#4ECDC4', '#FFE66D'][Math.floor(Math.random() * 5)]};
+      left: ${Math.random() * 100}%;
+      top: -10px;
+      z-index: 9999;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: confettiFall ${2 + Math.random() * 2}s linear forwards;
+    `;
+    
+    document.body.appendChild(confetti);
+    
+    setTimeout(() => {
+      confetti.remove();
+    }, 4000);
+  };
+
+  // Add confetti animation styles
+  useEffect(() => {
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes confettiFall {
+        to {
+          transform: translateY(100vh) rotate(${Math.random() * 360}deg);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+    return () => style.remove();
+  }, []);
+
+  // Smooth scroll behavior
+  useEffect(() => {
+    document.documentElement.style.scrollBehavior = 'smooth';
+  }, []);
+
+  return (
+    <>
+      <AnimatePresence>
+        {isLoading && <LoadingScreen />}
+      </AnimatePresence>
+
+      <div className="min-h-screen bg-background text-snow relative">
+        {/* Background Effects */}
+        <BackgroundEffects />
+
+        {/* Main Content */}
+        <div className="relative z-10">
+          {/* Navigation */}
+          <Navigation />
+
+          {/* Hero Section - Full viewport height */}
+          <Hero />
+
+          {/* Main Sections */}
+          <Suspense fallback={<SectionLoader />}>
+            <About />
+          </Suspense>
+
+          <Suspense fallback={<SectionLoader />}>
+            <Skills />
+          </Suspense>
+
+          <Suspense fallback={<SectionLoader />}>
+            <Projects />
+          </Suspense>
+
+          <Suspense fallback={<SectionLoader />}>
+            <Education />
+          </Suspense>
+
+          <Suspense fallback={<SectionLoader />}>
+            <Experience />
+          </Suspense>
+
+          <Suspense fallback={<SectionLoader />}>
+            <ContributionGraph />
+          </Suspense>
+
+          <Suspense fallback={<SectionLoader />}>
+            <Thoughts />
+          </Suspense>
+
+          <Suspense fallback={<SectionLoader />}>
+            <Terminal />
+          </Suspense>
+
+          <Suspense fallback={<SectionLoader />}>
+            <Contact />
+          </Suspense>
+
+          {/* Footer */}
+          <Footer />
+        </div>
+
+        {/* Scroll to Top Button */}
+        <ScrollToTop show={showScrollTop} />
+      </div>
+    </>
   );
 }
 
