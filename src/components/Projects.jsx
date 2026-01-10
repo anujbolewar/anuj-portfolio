@@ -9,38 +9,33 @@ import { projectsData, getCategories } from '../utils/projectsData';
  */
 
 /**
- * Project Card Component
+ * Project Card Component - Compact Design
  */
 const ProjectCard = ({ project, index }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const maxDescriptionLength = 120;
-  const shouldTruncate = project.description.length > maxDescriptionLength;
-  const displayDescription = isExpanded
-    ? project.description
-    : shouldTruncate
-    ? `${project.description.substring(0, maxDescriptionLength)}...`
-    : project.description;
+  const maxTechToShow = 4;
+  const visibleTech = project.tech.slice(0, maxTechToShow);
+  const remainingTech = project.tech.length - maxTechToShow;
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.9 }}
-      transition={{ duration: 0.4, delay: index * 0.1 }}
-      whileHover={{ y: -8 }}
-      className="glass-card group relative overflow-hidden h-full flex flex-col"
+      transition={{ duration: 0.4, delay: index * 0.08 }}
+      whileHover={{ y: -4 }}
+      className="glass-card group relative overflow-hidden flex flex-col max-h-[400px]"
     >
-      {/* Hover Gradient Border Effect */}
+      {/* Hover Gradient Effect */}
       <motion.div
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
         style={{
-          background: 'linear-gradient(135deg, rgba(23, 147, 209, 0.2), rgba(0, 217, 255, 0.2))',
+          background: 'linear-gradient(135deg, rgba(23, 147, 209, 0.15), rgba(0, 217, 255, 0.15))',
         }}
       />
 
-      {/* Thumbnail / Gradient Placeholder */}
-      <div className="relative h-48 overflow-hidden rounded-t-xl bg-gradient-to-br from-arch via-panel to-accent">
-        {/* Geometric Pattern Overlay */}
+      {/* Compact Thumbnail - h-32 */}
+      <div className="relative h-32 overflow-hidden rounded-t-xl bg-gradient-to-br from-arch via-panel to-accent">
+        {/* Geometric Pattern */}
         <div className="absolute inset-0 opacity-10">
           <div
             className="w-full h-full"
@@ -50,22 +45,21 @@ const ProjectCard = ({ project, index }) => {
           />
         </div>
 
-        {/* Project Icon/Logo */}
+        {/* Centered Icon */}
         <div className="absolute inset-0 flex items-center justify-center">
           <motion.div
-            whileHover={{ scale: 1.1, rotate: 5 }}
-            className="w-20 h-20 rounded-2xl glass flex items-center justify-center"
+            whileHover={{ scale: 1.1 }}
+            className="w-16 h-16 rounded-xl glass flex items-center justify-center"
           >
-            <FiCode size={40} className="text-accent" />
+            <FiCode size={28} className="text-accent" />
           </motion.div>
         </div>
 
-        {/* Status Badge */}
-        <div className="absolute top-4 right-4">
-          <motion.div
-            whileHover={{ scale: 1.05 }}
+        {/* Status Badge - Compact */}
+        <div className="absolute top-2 right-2">
+          <div
             className={`
-              flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold backdrop-blur-md
+              flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-semibold backdrop-blur-md
               ${
                 project.status === 'Completed'
                   ? 'bg-green-500/20 text-green-400 border border-green-500/30'
@@ -73,109 +67,88 @@ const ProjectCard = ({ project, index }) => {
               }
             `}
           >
-            {project.status === 'Completed' ? <FiCheck size={14} /> : <FiClock size={14} />}
-            {project.status}
-          </motion.div>
+            {project.status === 'Completed' ? <FiCheck size={10} /> : <FiClock size={10} />}
+            <span className="hidden sm:inline">{project.status}</span>
+          </div>
         </div>
 
-        {/* Featured Star */}
+        {/* Featured Star - Smaller */}
         {project.featured && (
-          <div className="absolute top-4 left-4">
-            <motion.div
-              animate={{ rotate: [0, 10, -10, 0] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="text-yellow-400"
-            >
-              <FiStar size={20} fill="currentColor" />
-            </motion.div>
+          <div className="absolute top-2 left-2">
+            <FiStar size={14} className="text-yellow-400" fill="currentColor" />
           </div>
         )}
       </div>
 
-      {/* Content */}
-      <div className="relative flex-1 flex flex-col p-6 space-y-4">
-        {/* Title & Category */}
+      {/* Compact Content - p-4 */}
+      <div className="relative flex-1 flex flex-col p-4 space-y-3">
+        {/* Title & Meta in one line */}
         <div>
-          <h3 className="text-xl font-bold text-snow mb-2 group-hover:text-accent transition-colors">
-            {project.title}
-          </h3>
-          <div className="flex items-center gap-2 text-xs">
-            <span className="px-2 py-1 rounded-md bg-arch/20 text-arch font-medium">
+          <div className="flex items-start justify-between gap-2 mb-1">
+            <h3 className="text-lg font-bold text-snow leading-tight group-hover:text-accent transition-colors line-clamp-1">
+              {project.title}
+            </h3>
+          </div>
+          <div className="flex items-center gap-2 text-[10px]">
+            <span className="px-2 py-0.5 rounded bg-arch/20 text-arch font-medium">
               {project.category}
-            </span>
-            <span className="px-2 py-1 rounded-md bg-panel text-muted font-medium">
-              {project.difficulty}
             </span>
             <span className="text-muted">{project.year}</span>
           </div>
         </div>
 
-        {/* Description */}
-        <div className="flex-1">
-          <p className="text-muted leading-relaxed">
-            {displayDescription}
-            {shouldTruncate && (
-              <button
-                onClick={() => setIsExpanded(!isExpanded)}
-                className="ml-2 text-accent hover:text-arch font-medium transition-colors"
-              >
-                {isExpanded ? 'Read less' : 'Read more'}
-              </button>
-            )}
-          </p>
-        </div>
+        {/* Description - 2 lines max with line-clamp */}
+        <p className="text-sm text-muted leading-relaxed line-clamp-2">
+          {project.description}
+        </p>
 
-        {/* Highlights */}
+        {/* Compact Highlights - max 2 */}
         {project.highlights && project.highlights.length > 0 && (
-          <div className="space-y-2">
-            <p className="text-xs uppercase tracking-wide text-muted font-semibold">Key Highlights</p>
-            <ul className="space-y-1">
-              {project.highlights.slice(0, 3).map((highlight, idx) => (
-                <li key={idx} className="flex items-start gap-2 text-sm text-muted">
-                  <span className="text-accent mt-1">▸</span>
-                  <span>{highlight}</span>
+          <div className="space-y-1">
+            <p className="text-[10px] uppercase tracking-wide text-muted font-semibold">Highlights</p>
+            <ul className="space-y-0.5">
+              {project.highlights.slice(0, 2).map((highlight, idx) => (
+                <li key={idx} className="flex items-start gap-1.5 text-xs text-muted">
+                  <span className="text-accent mt-0.5 text-[10px]">▸</span>
+                  <span className="line-clamp-1">{highlight}</span>
                 </li>
               ))}
             </ul>
           </div>
         )}
 
-        {/* Tech Stack */}
-        <div className="space-y-2">
-          <p className="text-xs uppercase tracking-wide text-muted font-semibold">Tech Stack</p>
-          <div className="flex flex-wrap gap-2">
-            {project.tech.slice(0, 5).map((tech, idx) => (
-              <motion.span
+        {/* Compact Tech Stack - max 4 tags */}
+        <div className="space-y-1.5">
+          <p className="text-[10px] uppercase tracking-wide text-muted font-semibold">Tech Stack</p>
+          <div className="flex flex-wrap gap-1.5">
+            {visibleTech.map((tech) => (
+              <span
                 key={tech}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: index * 0.1 + idx * 0.05 }}
-                whileHover={{ scale: 1.05, y: -2 }}
-                className="px-3 py-1 text-xs font-medium rounded-full glass border border-slate-700 text-accent"
+                className="px-2 py-0.5 text-[10px] font-medium rounded-full glass border border-slate-700 text-accent"
               >
                 {tech}
-              </motion.span>
+              </span>
             ))}
-            {project.tech.length > 5 && (
-              <span className="px-3 py-1 text-xs font-medium text-muted">
-                +{project.tech.length - 5} more
+            {remainingTech > 0 && (
+              <span className="px-2 py-0.5 text-[10px] font-medium text-muted">
+                +{remainingTech}
               </span>
             )}
           </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex gap-3 pt-4 border-t border-slate-800">
+        {/* Compact Action Buttons */}
+        <div className="flex gap-2 pt-3 border-t border-slate-800/50 mt-auto">
           <motion.a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-arch hover:bg-arch/80 text-white font-medium rounded-lg transition-colors"
+            className="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 bg-arch hover:bg-arch/80 text-white text-xs font-medium rounded-lg transition-colors"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
-            <FiGithub size={18} />
-            <span>View Code</span>
+            <FiGithub size={14} />
+            <span>Code</span>
           </motion.a>
 
           {project.demo && (
@@ -183,12 +156,12 @@ const ProjectCard = ({ project, index }) => {
               href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 px-4 py-2.5 glass border border-accent text-accent hover:bg-accent/10 font-medium rounded-lg transition-colors"
+              className="flex items-center justify-center gap-1.5 px-3 py-1.5 glass border border-accent text-accent hover:bg-accent/10 text-xs font-medium rounded-lg transition-colors"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
-              <FiExternalLink size={18} />
-              <span>Live Demo</span>
+              <FiExternalLink size={14} />
+              <span>Demo</span>
             </motion.a>
           )}
         </div>
@@ -280,7 +253,7 @@ const Projects = () => {
           </div>
         </motion.div>
 
-        {/* Projects Grid */}
+        {/* Projects Grid - Compact 3 columns */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeFilter}
@@ -288,7 +261,7 @@ const Projects = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
           >
             {filteredProjects.length > 0 ? (
               filteredProjects.map((project, index) => (

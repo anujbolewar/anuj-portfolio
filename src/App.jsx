@@ -381,6 +381,16 @@ function App() {
           {/* Hero Section - Full viewport height */}
           <Hero />
 
+          {/* Terminal Section - Interactive Command Line */}
+          <Suspense fallback={<SectionLoader />}>
+            <Terminal />
+          </Suspense>
+
+          {/* Subtle Divider */}
+          <div className="container-page">
+            <div className="h-px bg-gradient-to-r from-transparent via-arch/30 to-transparent" />
+          </div>
+
           {/* Main Sections */}
           <Suspense fallback={<SectionLoader />}>
             <About />
@@ -408,10 +418,6 @@ function App() {
 
           <Suspense fallback={<SectionLoader />}>
             <Thoughts />
-          </Suspense>
-
-          <Suspense fallback={<SectionLoader />}>
-            <Terminal />
           </Suspense>
 
           <Suspense fallback={<SectionLoader />}>
