@@ -1,14 +1,18 @@
 import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { FiGithub, FiActivity } from 'react-icons/fi';
+import { FiGithub, FiActivity, FiRefreshCw, FiAlertCircle } from 'react-icons/fi';
+import useGitHubContributions from '../hooks/useGitHubContributions';
+import { GITHUB_API } from '../config/api';
 
 /**
- * Contribution Graph Component - GitHub-style activity heatmap
- * @description Visualizes coding activity with a year-long contribution calendar
+ * Contribution Graph Component - GitHub-style activity heatmap with REAL data
+ * @description Visualizes actual coding activity from GitHub
  */
 
+const GITHUB_USERNAME = GITHUB_API.username;
+
 const CONTRIBUTION_LEVELS = {
-  NONE: { color: '#161b22', label: 'No contributions', min: 0, max: 0 },
+  NONE: { color: '#0d1117', label: 'No contributions', min: 0, max: 0 },
   LOW: { color: '#0e4429', label: 'Low', min: 1, max: 3 },
   MEDIUM: { color: '#006d32', label: 'Medium', min: 4, max: 6 },
   HIGH: { color: '#26a641', label: 'High', min: 7, max: 10 },
@@ -17,95 +21,6 @@ const CONTRIBUTION_LEVELS = {
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-/**
- * Generate realistic contribution data for a year
- */
-const generateContributionData = (year) => {
-  const data = [];
-  const startDate = new Date(year, 0, 1);
-  const endDate = new Date(year, 11, 31);
-  
-  // Calculate how many days to go back to get to Sunday
-  const startDay = startDate.getDay();
-  const adjustedStart = new Date(startDate);
-  adjustedStart.setDate(startDate.getDate() - startDay);
-  
-  let currentDate = new Date(adjustedStart);
-  let totalContributions = 0;
-  
-  // Create clusters for realistic patterns
-  const projectSprints = [
-    { start: 30, duration: 14, intensity: 'high' },
-    { start: 60, duration: 20, intensity: 'very_high' },
-    { start: 120, duration: 15, intensity: 'medium' },
-    { start: 180, duration: 25, intensity: 'high' },
-    { start: 240, duration: 18, intensity: 'very_high' },
-    { start: 300, duration: 12, intensity: 'medium' },
-  ];
-  
-  let dayIndex = 0;
-  
-  while (currentDate <= endDate || data.length < 371) {
-    const dayOfWeek = currentDate.getDay();
-    const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
-    
-    // Check if in a sprint period
-    const inSprint = projectSprints.find(
-      sprint => dayIndex >= sprint.start && dayIndex < sprint.start + sprint.duration
-    );
-    
-    let contributions = 0;
-    
-    if (inSprint) {
-      // Higher activity during sprints
-      if (inSprint.intensity === 'very_high') {
-        contributions = Math.floor(Math.random() * 15) + 8;
-      } else if (inSprint.intensity === 'high') {
-        contributions = Math.floor(Math.random() * 8) + 5;
-      } else {
-        contributions = Math.floor(Math.random() * 5) + 3;
-      }
-      
-      // Reduce weekend contributions even in sprints
-      if (isWeekend) {
-        contributions = Math.floor(contributions * 0.6);
-      }
-    } else {
-      // Regular activity with more on weekdays
-      const randomChance = Math.random();
-      if (isWeekend) {
-        contributions = randomChance > 0.7 ? Math.floor(Math.random() * 3) + 1 : 0;
-      } else {
-        contributions = randomChance > 0.3 ? Math.floor(Math.random() * 5) + 1 : 0;
-      }
-    }
-    
-    totalContributions += contributions;
-    
-    data.push({
-      date: new Date(currentDate),
-      count: contributions,
-      level: getContributionLevel(contributions),
-    });
-    
-    currentDate.setDate(currentDate.getDate() + 1);
-    dayIndex++;
-  }
-  
-  return { data, totalContributions };
-};
-
-/**
- * Get contribution level based on count
- */
-const getContributionLevel = (count) => {
-  if (count === 0) return 'NONE';
-  if (count <= 3) return 'LOW';
-  if (count <= 6) return 'MEDIUM';
-  if (count <= 10) return 'HIGH';
-  return 'VERY_HIGH';
-};
 
 /**
  * Format date for tooltip
@@ -145,7 +60,7 @@ const ContributionCell = ({ day, index }) => {
         <motion.div
           initial={{ opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
-          className="absolute z-50 bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-surface border border-arch rounded-lg text-xs whitespace-nowrap pointer-events-none"
+          className="absolute z-50 bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-black border border-cyan-500 rounded-lg text-xs whitespace-nowrap pointer-events-none shadow-lg shadow-cyan-500/20"
         >
           <div className="text-snow font-medium">
             {day.count} contribution{day.count !== 1 ? 's' : ''}
@@ -153,7 +68,7 @@ const ContributionCell = ({ day, index }) => {
           <div className="text-muted text-xs">{formatDate(day.date)}</div>
           {/* Arrow */}
           <div className="absolute top-full left-1/2 transform -translate-x-1/2 -mt-px">
-            <div className="border-4 border-transparent border-t-arch" />
+            <div className="border-4 border-transparent border-t-cyan-500" />
           </div>
         </motion.div>
       )}
@@ -162,17 +77,63 @@ const ContributionCell = ({ day, index }) => {
 };
 
 /**
- * Main Contribution Graph Component
+ * Format relative time (e.g., "2 hours ago")
+ */
+const formatRelativeTime = (timestamp) => {
+  if (!timestamp) return 'Never';
+  
+  const seconds = Math.floor((Date.now() - timestamp) / 1000);
+  
+  if (seconds < 60) return 'Just now';
+  if (seconds < 3600) return `${Math.floor(seconds / 60)} minutes ago`;
+  if (seconds < 86400) return `${Math.floor(seconds / 3600)} hours ago`;
+  return `${Math.floor(seconds / 86400)} days ago`;
+};
+
+/**
+ * Loading Skeleton Component
+ */
+const LoadingSkeleton = () => (
+  <div className="glass-card p-6 md:p-8">
+    <div className="flex items-center justify-between mb-6">
+      <div className="flex items-center gap-3">
+        <div className="w-6 h-6 bg-arch/20 rounded animate-pulse" />
+        <div className="h-6 w-32 bg-arch/20 rounded animate-pulse" />
+      </div>
+      <div className="flex gap-2">
+        {[1, 2, 3].map(i => (
+          <div key={i} className="h-10 w-16 bg-arch/20 rounded animate-pulse" />
+        ))}
+      </div>
+    </div>
+    <div className="h-32 bg-arch/10 rounded animate-pulse" />
+    <div className="mt-6 flex justify-between">
+      <div className="h-4 w-24 bg-arch/20 rounded animate-pulse" />
+      <div className="h-4 w-32 bg-arch/20 rounded animate-pulse" />
+    </div>
+  </div>
+);
+
+/**
+ * Main Contribution Graph Component with Real Data
  */
 const ContributionGraph = () => {
   const currentYear = new Date().getFullYear();
   const [selectedYear, setSelectedYear] = useState(currentYear);
   
-  // Generate contribution data
-  const { data: contributionData, totalContributions } = useMemo(
-    () => generateContributionData(selectedYear),
-    [selectedYear]
-  );
+  // Fetch real GitHub contributions
+  const { 
+    data: contributionResult, 
+    loading, 
+    error, 
+    lastUpdated,
+    usingFallback,
+    refresh 
+  } = useGitHubContributions(GITHUB_USERNAME, selectedYear);
+  
+  // Extract contribution data
+  const contributionData = contributionResult?.contributions || [];
+  const totalContributions = contributionResult?.totalContributions || 0;
   
   // Organize data into weeks
   const weeks = useMemo(() => {
@@ -235,31 +196,70 @@ const ContributionGraph = () => {
         {/* Section Header */}
         <motion.div variants={itemVariants} className="mb-12 text-center">
           <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-            <span className="text-gradient-arch">Contribution Activity</span>
+            <span className="text-gradient-arch">GitHub Activity</span>
           </h2>
           <p className="text-lg text-muted max-w-2xl mx-auto">
-            A year of consistent coding, learning, and building
+            Real-time contribution data from GitHub • Updated automatically
           </p>
           <div className="w-24 h-1 bg-gradient-to-r from-arch to-accent rounded-full mx-auto mt-4" />
         </motion.div>
         
+        {/* Loading State */}
+        {loading && (
+          <motion.div variants={itemVariants} className="max-w-5xl mx-auto">
+            <LoadingSkeleton />
+          </motion.div>
+        )}
+        
         {/* Main Graph Container */}
-        <motion.div variants={itemVariants} className="max-w-5xl mx-auto">
-          <div className="glass-card p-6 md:p-8 overflow-x-auto">
-            {/* Header with Year Selector and Stats */}
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+        {!loading && (
+          <motion.div variants={itemVariants} className="max-w-5xl mx-auto">
+            <div className="glass-card p-6 md:p-8 overflow-x-auto">
+              {/* Warning for fallback data */}
+              {usingFallback && (
+                <div className="mb-4 p-3 bg-yellow-500/10 border border-yellow-500/30 rounded-lg flex items-start gap-2">
+                  <FiAlertCircle size={18} className="text-yellow-400 flex-shrink-0 mt-0.5" />
+                  <div className="text-xs text-yellow-400">
+                    <p className="font-semibold">Demo Mode</p>
+                    <p className="text-yellow-300/80">GitHub API unavailable. Showing simulated data for demonstration.</p>
+                  </div>
+                </div>
+              )}
+              
+              {/* Header with Year Selector and Stats */}
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
               <div className="flex items-center gap-3">
                 <FiGithub size={24} className="text-accent" />
                 <div>
                   <h3 className="text-xl font-bold text-snow">
                     {totalContributions.toLocaleString()} contributions
                   </h3>
-                  <p className="text-sm text-muted">in {selectedYear}</p>
+                  <div className="flex items-center gap-2 text-sm text-muted">
+                    <span>in {selectedYear}</span>
+                    {lastUpdated && (
+                      <>
+                        <span>•</span>
+                        <span>Updated {formatRelativeTime(lastUpdated)}</span>
+                      </>
+                    )}
+                  </div>
                 </div>
               </div>
               
-              {/* Year Selector */}
-              <div className="flex gap-2">
+              {/* Year Selector and Refresh Button */}
+              <div className="flex items-center gap-2">
+                {/* Refresh Button */}
+                <motion.button
+                  onClick={refresh}
+                  className="p-2 glass rounded-lg text-muted hover:text-accent transition-colors"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  title="Refresh data"
+                >
+                  <FiRefreshCw size={18} />
+                </motion.button>
+                
+                {/* Year Selector */}
                 {[2024, 2025, 2026].map((year) => (
                   <motion.button
                     key={year}
@@ -341,7 +341,7 @@ const ContributionGraph = () => {
               </div>
               
               <a
-                href="https://github.com/anujbolewar"
+                href={GITHUB_API.profileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-sm text-accent hover:text-arch transition-colors"
@@ -351,29 +351,30 @@ const ContributionGraph = () => {
               </a>
             </div>
           </div>
+          
+          {/* Stats Summary */}
+          <div className="mt-8 grid sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
+            <div className="glass-card text-center">
+              <p className="text-3xl font-bold text-gradient-arch">
+                {totalContributions > 0 ? Math.floor(totalContributions / 12) : 0}
+              </p>
+              <p className="text-sm text-muted mt-1">Avg per month</p>
+            </div>
+            <div className="glass-card text-center">
+              <p className="text-3xl font-bold text-accent">
+                {contributionData.filter(d => d.count > 0).length || 0}
+              </p>
+              <p className="text-sm text-muted mt-1">Active days</p>
+            </div>
+            <div className="glass-card text-center">
+              <p className="text-3xl font-bold text-arch">
+                {contributionData.length > 0 ? Math.max(...contributionData.map(d => d.count)) : 0}
+              </p>
+              <p className="text-sm text-muted mt-1">Max in a day</p>
+            </div>
+          </div>
         </motion.div>
-        
-        {/* Stats Summary */}
-        <motion.div variants={itemVariants} className="mt-8 grid sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
-          <div className="glass-card text-center">
-            <p className="text-3xl font-bold text-gradient-arch">
-              {Math.floor(totalContributions / 12)}
-            </p>
-            <p className="text-sm text-muted mt-1">Avg per month</p>
-          </div>
-          <div className="glass-card text-center">
-            <p className="text-3xl font-bold text-accent">
-              {contributionData.filter(d => d.count > 0).length}
-            </p>
-            <p className="text-sm text-muted mt-1">Active days</p>
-          </div>
-          <div className="glass-card text-center">
-            <p className="text-3xl font-bold text-arch">
-              {Math.max(...contributionData.map(d => d.count))}
-            </p>
-            <p className="text-sm text-muted mt-1">Max in a day</p>
-          </div>
-        </motion.div>
+        )}
       </motion.div>
     </section>
   );

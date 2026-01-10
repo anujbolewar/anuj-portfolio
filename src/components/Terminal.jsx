@@ -210,7 +210,7 @@ const Terminal = () => {
         >
           <div className="terminal overflow-hidden rounded-lg shadow-2xl">
             {/* Terminal Header */}
-            <div className="terminal-header bg-panel/90 backdrop-blur px-4 py-3 flex items-center justify-between border-b border-slate-700/50">
+            <div className="terminal-header bg-[#0a0a0a]/90 backdrop-blur px-4 py-3 flex items-center justify-between border-b border-[#1a1a1a]">
               <div className="flex items-center gap-2">
                 {/* Window Buttons */}
                 <motion.button
@@ -258,7 +258,7 @@ const Terminal = () => {
                   <div
                     ref={outputRef}
                     onClick={() => inputRef.current?.focus()}
-                    className={`font-mono text-sm bg-surface/95 backdrop-blur p-6 overflow-y-auto cursor-text ${
+                    className={`font-mono text-sm bg-black/95 backdrop-blur p-6 overflow-y-auto cursor-text ${
                       isFullscreen ? 'h-[calc(100vh-8rem)]' : 'h-96'
                     }`}
                   >

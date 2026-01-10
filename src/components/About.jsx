@@ -1,16 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { FiDownload, FiCode, FiGithub, FiAward, FiLayers } from 'react-icons/fi';
+import { PERSONAL_INFO, STATS } from '../utils/constants';
 
 /**
  * About Component - Personal introduction with animated statistics
  * @description Showcases background, philosophy, and achievements
  */
 
-const STATS = [
+const STAT_ITEMS = [
   {
     icon: FiCode,
-    value: 500,
+    value: STATS.problemsSolved,
     suffix: '+',
     label: 'Problems Solved',
     description: 'LeetCode/Codeforces',
@@ -18,7 +19,7 @@ const STATS = [
   },
   {
     icon: FiGithub,
-    value: 410,
+    value: STATS.githubContributions,
     suffix: '+',
     label: 'GitHub Contributions',
     description: 'Open Source',
@@ -26,7 +27,7 @@ const STATS = [
   },
   {
     icon: FiLayers,
-    value: 10,
+    value: STATS.projectsBuilt,
     suffix: '+',
     label: 'Projects Built',
     description: 'Production Ready',
@@ -34,7 +35,7 @@ const STATS = [
   },
   {
     icon: FiAward,
-    value: 3,
+    value: STATS.technologiesMastered,
     suffix: '+',
     label: 'Technologies Mastered',
     description: 'Full Stack',
@@ -99,7 +100,7 @@ const StatCard = ({ stat, index }) => {
 
       <div className="relative z-10">
         {/* Icon */}
-        <div className={`w-12 h-12 rounded-lg bg-panel flex items-center justify-center mb-4 ${stat.color}`}>
+        <div className={`w-12 h-12 rounded-lg bg-[#0a0a0a] border border-[#1a1a1a] flex items-center justify-center mb-4 ${stat.color} group-hover:border-cyan-500/50 transition-colors`}>
           <stat.icon size={24} />
         </div>
 
@@ -209,7 +210,7 @@ const About = () => {
             {/* Download Resume Button */}
             <motion.div variants={itemVariants}>
               <motion.a
-                href="/resume.pdf"
+                href={PERSONAL_INFO.resumeLink}
                 download
                 className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-arch to-accent text-white font-semibold rounded-lg group overflow-hidden relative"
                 whileHover={{ scale: 1.05 }}
@@ -250,7 +251,7 @@ const About = () => {
 
           {/* Right Column - Stats Grid */}
           <div className="grid sm:grid-cols-2 gap-6">
-            {STATS.map((stat, index) => (
+            {STAT_ITEMS.map((stat, index) => (
               <StatCard key={stat.label} stat={stat} index={index} />
             ))}
           </div>

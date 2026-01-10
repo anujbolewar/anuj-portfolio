@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FiGithub, FiLinkedin, FiTwitter, FiArrowDown, FiMail } from 'react-icons/fi';
+import { PERSONAL_INFO, SOCIAL_LINKS as SOCIAL_URLS } from '../utils/constants';
 
 /**
  * Hero Component - Landing section with animated introduction
@@ -14,11 +15,11 @@ const TITLES = [
   'AI/ML Student',
 ];
 
-const SOCIAL_LINKS = [
-  { icon: FiGithub, href: 'https://github.com/anujbolewar', label: 'GitHub', color: 'hover:text-purple-400' },
-  { icon: FiLinkedin, href: 'https://www.linkedin.com/in/anujbolewar/', label: 'LinkedIn', color: 'hover:text-blue-400' },
-  { icon: FiTwitter, href: 'https://x.com/Anuj_11_11', label: 'Twitter', color: 'hover:text-cyan-400' },
-  { icon: FiMail, href: 'mailto:bolewara@gmail.com', label: 'Email', color: 'hover:text-accent' },
+const SOCIAL_LINK_ITEMS = [
+  { icon: FiGithub, href: SOCIAL_URLS.github, label: 'GitHub', color: 'hover:text-purple-400' },
+  { icon: FiLinkedin, href: SOCIAL_URLS.linkedin, label: 'LinkedIn', color: 'hover:text-blue-400' },
+  { icon: FiTwitter, href: SOCIAL_URLS.twitter, label: 'Twitter', color: 'hover:text-cyan-400' },
+  { icon: FiMail, href: `mailto:${PERSONAL_INFO.email}`, label: 'Email', color: 'hover:text-accent' },
 ];
 
 const Hero = () => {
@@ -101,12 +102,12 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 px-4 sm:px-6 md:px-8 lg:px-12 scroll-mt-16 sm:scroll-mt-20">
+      {/* Animated Background Elements - Hidden on mobile for performance */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none hidden lg:block">
         {/* Gradient Orbs */}
         <motion.div
-          className="absolute top-1/4 left-1/4 w-96 h-96 bg-arch/20 rounded-full blur-3xl"
+          className="absolute top-1/4 left-1/4 w-64 h-64 lg:w-96 lg:h-96 bg-arch/20 rounded-full blur-3xl"
           animate={{
             scale: [1, 1.2, 1],
             opacity: [0.3, 0.5, 0.3],
@@ -155,18 +156,18 @@ const Hero = () => {
 
       {/* Main Content */}
       <motion.div
-        className="container-page relative z-10"
+        className="max-w-7xl mx-auto relative z-10 w-full"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
       >
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="flex flex-col lg:flex-row gap-8 md:gap-12 items-center lg:items-start text-center lg:text-left">
           {/* Left Column - Text Content */}
-          <motion.div variants={itemVariants} className="space-y-6">
-            {/* Status Badge */}
+          <motion.div variants={itemVariants} className="space-y-4 sm:space-y-6 flex-1 lg:ml-8">
+            {/* Status Badge with intentional rotation - centered on mobile */}
             <motion.div
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-green-500/30 text-sm"
-              whileHover={{ scale: 1.05 }}
+              className="inline-flex items-center gap-2 px-3 py-2 sm:px-4 rounded-full glass border border-green-500/30 text-xs sm:text-sm lg:rotate-[-2deg]"
+              whileHover={{ scale: 1.05, rotate: 0 }}
             >
               <motion.span
                 className="w-2 h-2 bg-green-500 rounded-full"
@@ -184,15 +185,15 @@ const Hero = () => {
 
             {/* Terminal Prompt + Name */}
             <div className="space-y-2">
-              <p className="font-mono text-sm text-muted">visitor@anuj:~$</p>
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold">
-                <span className="text-gradient-arch">Anuj Bolewar</span>
+              <p className="font-mono text-xs sm:text-sm text-muted">visitor@anuj:~$</p>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight">
+                <span className="text-gradient-arch">{PERSONAL_INFO.name}</span>
               </h1>
             </div>
 
             {/* Animated Title */}
-            <div className="h-16 flex items-center">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-accent">
+            <div className="min-h-[3rem] sm:min-h-[4rem] flex items-center justify-center lg:justify-start">
+              <h2 className="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-semibold text-accent">
                 {displayedText}
                 <motion.span
                   className="inline-block w-0.5 h-8 bg-accent ml-1"
@@ -202,19 +203,22 @@ const Hero = () => {
               </h2>
             </div>
 
-            {/* Tagline */}
-            <p className="text-lg sm:text-xl text-muted max-w-xl leading-relaxed">
-              Building secure, intelligent solutions through code. Passionate about cybersecurity, full-stack development, and AI/ML innovation.
+            {/* Tagline with varied font weight for personality */}
+            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-muted max-w-xl mx-auto lg:mx-0 leading-relaxed sm:leading-loose">
+              Building <span className="font-semibold text-zinc-300">secure, intelligent solutions</span> through code. 
+              Passionate about <span className="font-medium text-arch">cybersecurity</span>, 
+              <span className="font-medium text-cyan-400 hidden sm:inline"> full-stack development</span><span className="sm:hidden">, full-stack dev</span>, and 
+              <span className="font-medium text-accent"> AI/ML innovation</span>.
             </p>
 
-            {/* CTA Buttons */}
+            {/* CTA Buttons with bouncy animations */}
             <motion.div
-              className="flex flex-wrap gap-4 pt-4"
+              className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4 w-full sm:w-auto"
               variants={itemVariants}
             >
               <motion.button
                 onClick={() => scrollToSection('projects')}
-                className="px-8 py-3 bg-arch text-white font-medium rounded-lg glow-hover flex items-center gap-2"
+                className="w-full sm:w-auto px-6 py-3 sm:px-8 min-h-[44px] bg-arch text-white font-medium text-sm sm:text-base rounded-lg glow-hover flex items-center justify-center gap-2 transition-bouncy"
                 whileHover={{ scale: 1.05, boxShadow: '0 0 25px rgba(23, 147, 209, 0.6)' }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -223,7 +227,7 @@ const Hero = () => {
 
               <motion.button
                 onClick={() => scrollToSection('contact')}
-                className="px-8 py-3 glass border border-accent text-accent font-medium rounded-lg flex items-center gap-2"
+                className="w-full sm:w-auto px-6 py-3 sm:px-8 min-h-[44px] glass border border-accent text-accent font-medium text-sm sm:text-base rounded-lg flex items-center justify-center gap-2 transition-bouncy"
                 whileHover={{ scale: 1.05, borderColor: 'rgba(0, 217, 255, 0.8)' }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -231,23 +235,23 @@ const Hero = () => {
               </motion.button>
             </motion.div>
 
-            {/* Social Links */}
+            {/* Social Links - hidden on mobile (moved to nav) */}
             <motion.div
-              className="flex gap-4 pt-4"
+              className="hidden sm:flex gap-3 md:gap-4 pt-4 justify-center lg:justify-start"
               variants={itemVariants}
             >
-              {SOCIAL_LINKS.map((social) => (
+              {SOCIAL_LINK_ITEMS.map((social) => (
                 <motion.a
                   key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className={`p-3 glass rounded-lg text-muted transition-colors ${social.color}`}
+                  className={`p-3 min-h-[44px] min-w-[44px] flex items-center justify-center glass rounded-lg text-muted transition-colors ${social.color}`}
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.9 }}
                 >
-                  <social.icon size={22} />
+                  <social.icon size={20} className="sm:w-5 sm:h-5" />
                 </motion.a>
               ))}
             </motion.div>
@@ -256,10 +260,10 @@ const Hero = () => {
           {/* Right Column - Profile Image */}
           <motion.div
             variants={imageVariants}
-            className="flex justify-center lg:justify-end"
+            className="flex justify-center lg:justify-end order-first lg:order-last mt-8 lg:mt-0"
           >
             <motion.div
-              className="relative group"
+              className="relative group lg:rotate-2"
               whileHover={{ scale: 1.02 }}
               transition={{ duration: 0.3 }}
             >
@@ -276,32 +280,42 @@ const Hero = () => {
                 }}
               />
 
-              {/* Profile Image Container */}
-              <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
-                <div className="absolute inset-0 glass rounded-3xl border-2 border-arch/30 group-hover:border-accent/50 transition-colors duration-500 overflow-hidden">
+              {/* Profile Image Container with Blob Animation */}
+              <div className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 lg:w-56 lg:h-56 xl:w-64 xl:h-64">
+                <div className="absolute inset-0 glass blob-shape border-2 border-arch/30 group-hover:border-accent/50 transition-colors duration-500 overflow-hidden">
                   {/* Placeholder for profile image */}
                   <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-panel to-surface">
-                    <div className="text-center space-y-4">
-                      <div className="w-24 h-24 mx-auto bg-arch/20 rounded-full flex items-center justify-center">
+                    <motion.div 
+                      className="text-center space-y-4"
+                      animate={{ 
+                        rotate: [0, 1, -1, 0],
+                      }}
+                      transition={{
+                        duration: 4,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }}
+                    >
+                      <div className="w-24 h-24 mx-auto bg-arch/20 rounded-full flex items-center justify-center blob-shape">
                         <span className="text-5xl">👨‍💻</span>
                       </div>
                       <p className="text-muted text-sm font-mono">
                         Replace with<br />profile.jpg
                       </p>
-                    </div>
+                    </motion.div>
                   </div>
                   
                   {/* Uncomment when profile.jpg is added */}
                   {/* <img
                     src="/profile.jpg"
                     alt="Anuj Bolewar"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover blob-shape"
                   /> */}
                 </div>
 
-                {/* Decorative Corner Elements */}
-                <div className="absolute -top-4 -right-4 w-16 h-16 border-t-2 border-r-2 border-accent rounded-tr-3xl opacity-50" />
-                <div className="absolute -bottom-4 -left-4 w-16 h-16 border-b-2 border-l-2 border-arch rounded-bl-3xl opacity-50" />
+                {/* Decorative Corner Elements - hidden on mobile */}
+                <div className="hidden lg:block absolute -top-4 -right-4 w-12 h-12 lg:w-16 lg:h-16 border-t-2 border-r-2 border-accent rounded-tr-3xl opacity-50 rotate-[-2deg]" />
+                <div className="hidden lg:block absolute -bottom-4 -left-4 w-12 h-12 lg:w-16 lg:h-16 border-b-2 border-l-2 border-arch rounded-bl-3xl opacity-50 rotate-[2deg]" />
               </div>
             </motion.div>
           </motion.div>

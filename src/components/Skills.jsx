@@ -125,7 +125,7 @@ const SkillCard = ({ skill, index }) => {
       <div className="relative z-10 flex flex-col items-center text-center space-y-3">
         {/* Icon */}
         <motion.div
-          className="w-16 h-16 rounded-xl bg-panel flex items-center justify-center"
+          className="w-16 h-16 rounded-xl bg-[#0a0a0a] border border-[#1a1a1a] flex items-center justify-center group-hover:border-cyan-500/50 transition-colors"
           animate={{ rotate: isHovered ? 360 : 0 }}
           transition={{ duration: 0.6 }}
         >
@@ -141,7 +141,7 @@ const SkillCard = ({ skill, index }) => {
             <span className="text-muted">{proficiency.label}</span>
             <span className="text-accent font-medium">{proficiency.value}%</span>
           </div>
-          <div className="w-full h-2 bg-panel rounded-full overflow-hidden">
+          <div className="w-full h-2 bg-[#0a0a0a] border border-[#1a1a1a] rounded-full overflow-hidden">
             <motion.div
               className={`h-full ${proficiency.color} rounded-full`}
               initial={{ width: 0 }}
@@ -158,7 +158,7 @@ const SkillCard = ({ skill, index }) => {
             <div
               key={dot}
               className={`w-2 h-2 rounded-full ${
-                dot * 33 <= proficiency.value ? proficiency.color : 'bg-panel'
+                dot * 33 <= proficiency.value ? proficiency.color : 'bg-[#0a0a0a] border border-[#1a1a1a]'
               }`}
             />
           ))}
@@ -185,53 +185,86 @@ const Skills = () => {
       )
     : activeSkills.skills;
 
+  // Irregular stagger animation for personality
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.1 },
+      transition: { 
+        staggerChildren: 0.08,
+        delayChildren: 0.15,
+      },
     },
   };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+    visible: { 
+      opacity: 1, 
+      y: 0, 
+      transition: { 
+        duration: 0.5,
+        type: "spring",
+        stiffness: 100,
+        damping: 15
+      } 
+    },
   };
 
   return (
-    <section id="skills" className="section-spacing relative overflow-hidden">
-      {/* Background Decoration */}
-      <div className="absolute top-20 right-0 w-96 h-96 bg-arch/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+    <section id="skills" className="py-14 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 md:px-8 relative overflow-hidden scroll-mt-16 sm:scroll-mt-20">
+      {/* Background Decoration with intentional offset - hidden on mobile */}
+      <div className="hidden lg:block absolute top-20 right-0 w-64 h-64 lg:w-96 lg:h-96 bg-arch/5 rounded-full blur-3xl rotate-[15deg]" />
+      <div className="hidden lg:block absolute bottom-20 left-0 w-64 h-64 lg:w-96 lg:h-96 bg-accent/5 rounded-full blur-3xl rotate-[-10deg]" />
 
       <motion.div
-        className="container-page relative z-10"
+        className="max-w-7xl mx-auto relative z-10"
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: '-100px' }}
       >
-        {/* Section Header */}
-        <motion.div variants={itemVariants} className="mb-12 text-center">
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-            <span className="text-gradient-arch">Technical Skills</span>
-          </h2>
-          <p className="text-lg text-muted max-w-2xl mx-auto">
-            A comprehensive toolkit built through continuous learning and hands-on project experience
+        {/* Section Header - Casual */}
+        <motion.div variants={itemVariants} className="mb-12 ml-2 sm:ml-4">
+          <div className="relative inline-block">
+            <h2 className="text-4xl sm:text-5xl font-bold mb-4">
+              <span className="text-gradient-arch hover-bounce">What I Know</span>
+            </h2>
+            {/* Squiggly underline */}
+            <svg
+              className="absolute -bottom-2 left-0 w-full h-3 pointer-events-none"
+              viewBox="0 0 200 10"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <motion.path
+                d="M 0 5 Q 10 2, 20 5 T 40 5 T 60 5 T 80 5 T 100 5 T 120 5 T 140 5 T 160 5 T 180 5 T 200 5"
+                stroke="currentColor"
+                strokeWidth="2"
+                fill="none"
+                className="text-accent opacity-60"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, ease: "easeInOut", delay: 0.2 }}
+              />
+            </svg>
+          </div>
+          <p className="text-lg text-muted max-w-2xl mt-6">
+            Tech stack that I've picked up along the way (still learning every day!)
           </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-arch to-accent rounded-full mx-auto mt-4" />
         </motion.div>
 
         {/* Search Bar */}
-        <motion.div variants={itemVariants} className="mb-8 max-w-md mx-auto">
+        <motion.div variants={itemVariants} className="mb-6 sm:mb-8 w-full max-w-md mx-auto px-4 sm:px-0">
           <div className="relative">
-            <FiSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted" size={20} />
+            <FiSearch className="absolute left-3 sm:left-4 top-1/2 transform -translate-y-1/2 text-muted" size={18} />
             <input
               type="text"
               placeholder="Search skills..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 glass rounded-lg text-snow placeholder-muted focus:outline-none focus:ring-2 focus:ring-accent transition-all"
+              className="w-full pl-10 sm:pl-12 pr-4 py-3 glass rounded-lg text-sm sm:text-base text-snow placeholder-muted focus:outline-none focus:ring-2 focus:ring-accent transition-all"
             />
           </div>
         </motion.div>

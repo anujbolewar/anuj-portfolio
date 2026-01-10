@@ -1,31 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiGithub, FiLinkedin, FiTwitter, FiMenu, FiX, FiDownload } from 'react-icons/fi';
+import { NAVIGATION_ITEMS, SOCIAL_LINKS, PERSONAL_INFO } from '../utils/constants';
 
-/**
- * Navigation menu items configuration
- */
-const NAV_ITEMS = [
-  { id: 'home', label: 'Home', href: '#home' },
-  { id: 'about', label: 'About', href: '#about' },
-  { id: 'skills', label: 'Skills', href: '#skills' },
-  { id: 'projects', label: 'Projects', href: '#projects' },
-  { id: 'education', label: 'Education', href: '#education' },
-  { id: 'experience', label: 'Experience', href: '#experience' },
-  { id: 'thoughts', label: 'Thoughts', href: '#thoughts' },
-  { id: 'contact', label: 'Contact', href: '#contact' },
+const socialLinkItems = [
+  { icon: FiGithub, href: SOCIAL_LINKS.github, label: 'GitHub' },
+  { icon: FiLinkedin, href: SOCIAL_LINKS.linkedin, label: 'LinkedIn' },
+  { icon: FiTwitter, href: SOCIAL_LINKS.twitter, label: 'Twitter' },
 ];
 
-/**
- * Social media links configuration
- */
-const SOCIAL_LINKS = [
-  { icon: FiGithub, href: 'https://github.com/anujbolewar', label: 'GitHub' },
-  { icon: FiLinkedin, href: 'https://www.linkedin.com/in/anujbolewar/', label: 'LinkedIn' },
-  { icon: FiTwitter, href: 'https://x.com/Anuj_11_11', label: 'Twitter' },
-];
-
-const Navigation = () => {
+const Navigation = ({ scrollToSection: lenisScrollToSection }) => {
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -39,7 +23,7 @@ const Navigation = () => {
       setIsScrolled(window.scrollY > 20);
 
       // Detect active section based on scroll position
-      const sections = NAV_ITEMS.map((item) => ({
+      const sections = NAVIGATION_ITEMS.map((item) => ({
         id: item.id,
         element: document.getElementById(item.id),
       }));
@@ -62,20 +46,24 @@ const Navigation = () => {
   }, []);
 
   /**
-   * Smooth scroll to section
+   * Smooth scroll to section using Lenis or fallback
    */
-  const scrollToSection = (href) => {
-    const sectionId = href.replace('#', '');
-    const element = document.getElementById(sectionId);
-
-    if (element) {
-      const offset = 80; // Account for fixed navbar height
-      const elementPosition = element.offsetTop - offset;
-
-      window.scrollTo({
-        top: elementPosition,
-        behavior: 'smooth',
-      });
+  const scrollToSection = (path) => {
+    const sectionId = path.replace('#', '');
+    
+    // Use Lenis smooth scroll if available, otherwise fallback to native
+    if (lenisScrollToSection) {
+      lenisScrollToSection(sectionId);
+    } else {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        const offset = 80;
+        const elementPosition = element.offsetTop - offset;
+        window.scrollTo({
+          top: elementPosition,
+          behavior: 'smooth',
+        });
+      }
     }
 
     setIsMobileMenuOpen(false);
@@ -84,9 +72,9 @@ const Navigation = () => {
   /**
    * Handle link click
    */
-  const handleNavClick = (e, href) => {
+  const handleNavClick = (e, path) => {
     e.preventDefault();
-    scrollToSection(href);
+    scrollToSection(path);
   };
 
   /**
@@ -124,7 +112,7 @@ const Navigation = () => {
         transition={{ duration: 0.5 }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'bg-surface/90 backdrop-blur-md border-b border-slate-800/60 shadow-lg'
+            ? 'bg-black/90 backdrop-blur-md border-b border-[#1a1a1a] shadow-lg shadow-cyan-500/10'
             : 'bg-transparent'
         }`}
       >
@@ -144,11 +132,11 @@ const Navigation = () => {
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-8">
               <ul className="flex items-center gap-6">
-                {NAV_ITEMS.map((item) => (
+                {NAVIGATION_ITEMS.map((item) => (
                   <li key={item.id}>
                     <a
-                      href={item.href}
-                      onClick={(e) => handleNavClick(e, item.href)}
+                      href={item.path}
+                      onClick={(e) => handleNavClick(e, item.path)}
                       className={`relative text-sm font-medium transition-colors duration-200 hover:text-accent ${
                         activeSection === item.id ? 'text-accent' : 'text-muted'
                       }`}
@@ -169,8 +157,8 @@ const Navigation = () => {
               </ul>
 
               {/* Social Links */}
-              <div className="flex items-center gap-4 ml-4 pl-4 border-l border-slate-700">
-                {SOCIAL_LINKS.map((social) => (
+              <div className="flex items-center gap-4 ml-4 pl-4 border-l border-[#1a1a1a]">
+                {socialLinkItems.map((social) => (
                   <motion.a
                     key={social.label}
                     href={social.href}
@@ -188,9 +176,8 @@ const Navigation = () => {
 
               {/* Resume Button */}
               <motion.a
-                href="/resume.pdf"
-                download
-                className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-surface bg-accent rounded-lg hover:bg-arch transition-colors"
+                href={PERSONAL_INFO.resumeLink}
+                className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-black bg-cyan-500 rounded-lg hover:bg-cyan-400 transition-colors shadow-lg shadow-cyan-500/20"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -222,7 +209,7 @@ const Navigation = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 bg-surface/80 backdrop-blur-sm z-40 lg:hidden"
+              className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 lg:hidden"
             />
 
             {/* Mobile Menu */}
@@ -231,7 +218,7 @@ const Navigation = () => {
               initial="hidden"
               animate="visible"
               exit="hidden"
-              className="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-panel border-l border-slate-800 shadow-2xl z-50 lg:hidden overflow-y-auto"
+              className="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-[#0a0a0a] border-l border-[#1a1a1a] shadow-2xl shadow-cyan-500/10 z-50 lg:hidden overflow-y-auto"
             >
               <div className="p-6">
                 {/* Mobile Menu Header */}
@@ -248,11 +235,11 @@ const Navigation = () => {
 
                 {/* Mobile Navigation Links */}
                 <motion.ul className="space-y-4 mb-8">
-                  {NAV_ITEMS.map((item) => (
+                  {NAVIGATION_ITEMS.map((item) => (
                     <motion.li key={item.id} variants={menuItemVariants}>
                       <a
-                        href={item.href}
-                        onClick={(e) => handleNavClick(e, item.href)}
+                        href={item.path}
+                        onClick={(e) => handleNavClick(e, item.path)}
                         className={`block text-lg font-medium transition-colors ${
                           activeSection === item.id ? 'text-accent' : 'text-muted hover:text-accent'
                         }`}
@@ -270,7 +257,7 @@ const Navigation = () => {
                 <motion.div variants={menuItemVariants} className="pt-6 border-t border-slate-700">
                   <p className="text-xs uppercase tracking-wide text-muted mb-4">Connect</p>
                   <div className="flex items-center gap-4 mb-6">
-                    {SOCIAL_LINKS.map((social) => (
+                    {socialLinkItems.map((social) => (
                       <a
                         key={social.label}
                         href={social.href}
@@ -286,7 +273,7 @@ const Navigation = () => {
 
                   {/* Mobile Resume Button */}
                   <a
-                    href="/resume.pdf"
+                    href={PERSONAL_INFO.resumeLink}
                     download
                     className="flex items-center justify-center gap-2 w-full px-4 py-3 text-sm font-medium text-surface bg-accent rounded-lg hover:bg-arch transition-colors"
                   >

@@ -180,26 +180,46 @@ const Experience = () => {
   };
 
   return (
-    <section id="experience" className="section-spacing relative overflow-hidden">
+    <section id="experience" className="py-18 sm:py-20 md:py-22 lg:py-24 px-4 sm:px-6 md:px-8 relative overflow-hidden scroll-mt-16 sm:scroll-mt-20">
       {/* Background Decoration */}
       <div className="absolute top-1/4 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
 
       <motion.div
-        className="container-page relative z-10"
+        className="max-w-7xl mx-auto relative z-10"
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: '-100px' }}
       >
-        {/* Section Header */}
-        <motion.div variants={itemVariants} className="mb-12 text-center">
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-            <span className="text-gradient-arch">Experience</span>
-          </h2>
-          <p className="text-lg text-muted max-w-2xl mx-auto">
-            Building practical skills through hands-on development and continuous learning
+        {/* Section Header - Casual */}
+        <motion.div variants={itemVariants} className="mb-12 ml-2 sm:ml-4">
+          <div className="relative inline-block">
+            <h2 className="text-4xl sm:text-5xl font-bold mb-4">
+              <span className="text-gradient-arch hover-bounce">Where I've Worked</span>
+            </h2>
+            {/* Squiggly underline */}
+            <svg
+              className="absolute -bottom-2 left-0 w-full h-3 pointer-events-none"
+              viewBox="0 0 200 10"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <motion.path
+                d="M 0 5 Q 10 2, 20 5 T 40 5 T 60 5 T 80 5 T 100 5 T 120 5 T 140 5 T 160 5 T 180 5 T 200 5"
+                stroke="currentColor"
+                strokeWidth="2"
+                fill="none"
+                className="text-accent opacity-60"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, ease: "easeInOut", delay: 0.2 }}
+              />
+            </svg>
+          </div>
+          <p className="text-lg text-muted max-w-2xl mt-6">
+            Real-world experience building stuff and breaking things
           </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-arch to-accent rounded-full mx-auto mt-4" />
         </motion.div>
 
         {/* Timeline */}

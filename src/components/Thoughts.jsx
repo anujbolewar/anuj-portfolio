@@ -161,10 +161,10 @@ const Thoughts = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[1, 2, 3].map((i) => (
               <div key={i} className="glass-card p-8 animate-pulse">
-                <div className="w-12 h-12 bg-panel rounded-xl mb-4" />
-                <div className="h-6 bg-panel rounded mb-3" />
-                <div className="h-4 bg-panel rounded mb-2" />
-                <div className="h-4 bg-panel rounded w-3/4" />
+                <div className="w-12 h-12 bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl mb-4" />
+                <div className="h-6 bg-[#0a0a0a] border border-[#1a1a1a] rounded mb-3" />
+                <div className="h-4 bg-[#0a0a0a] border border-[#1a1a1a] rounded mb-2" />
+                <div className="h-4 bg-[#0a0a0a] border border-[#1a1a1a] rounded w-3/4" />
               </div>
             ))}
           </div>

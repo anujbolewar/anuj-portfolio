@@ -1,24 +1,36 @@
+import { PERSONAL_INFO } from "./constants";
+
 /**
  * Interactive Terminal Commands System
- * @description Portfolio terminal with comprehensive command set
- * @author Anuj Bolewar
+ * @description Portfolio terminal with comprehensive command set and personality!
+ * author: Anuj Bolewar
  */
 
 /**
- * Personal information constants
+ * Random welcome messages for terminal personality
  */
-const PERSONAL_INFO = {
-  name: "Anuj Bolewar",
-  role: "Software Engineer & Cybersecurity Enthusiast",
-  education: "B.Tech CSE (AI/ML) at YCCE Nagpur",
-  educationYears: "2023-2027",
-  location: "Nagpur, Maharashtra, India",
-  email: "bolewara@gmail.com",
-  github: "https://github.com/anujbolewar",
-  linkedin: "https://www.linkedin.com/in/anujbolewar/",
-  twitter: "https://x.com/Anuj_11_11",
-  resumeLink: "/resume.pdf", // Update with actual resume link
-};
+const WELCOME_MESSAGES = [
+  `<span class="text-accent">👋 Hey there! Welcome to my terminal.</span>\n\nType <span class="text-arch">'help'</span> to see what I can do, or try <span class="text-arch">'neofetch'</span> for something cool!\n\n<span class="text-muted">Pro tip: I respond to typos with grace 😄</span>`,
+
+  `<span class="text-accent">🚀 Terminal initialized successfully!</span>\n\nReady to explore? Type <span class="text-arch">'help'</span> for available commands.\nFeeling adventurous? Try <span class="text-arch">'neofetch'</span>!\n\n<span class="text-muted">Built with caffeine and React ☕</span>`,
+
+  `<span class="text-accent">💻 Welcome aboard, fellow developer!</span>\n\nNew here? Start with <span class="text-arch">'help'</span> to see all commands.\nWant the full experience? Run <span class="text-arch">'neofetch'</span>!\n\n<span class="text-muted">This terminal has personality (I hope) ✨</span>`,
+
+  `<span class="text-accent">🎉 Terminal v1.0 - Now with 100% more personality!</span>\n\nLost? Type <span class="text-arch">'help'</span> for guidance.\nCurious? Type <span class="text-arch">'neofetch'</span> for a surprise!\n\n<span class="text-muted">No commands were harmed in the making of this terminal</span>`,
+];
+
+/**
+ * Friendly error messages for unknown commands
+ */
+const COMMAND_NOT_FOUND_MESSAGES = [
+  `<span class="text-yellow-400">🤔 Hmm, I don't know that command...</span>\n\nBut I won't judge! Try <span class="text-arch">'help'</span> to see what I can actually do.`,
+
+  `<span class="text-yellow-400">😅 Oops! That's not a valid command.</span>\n\nNo worries though! Type <span class="text-arch">'help'</span> for a list of my superpowers.`,
+
+  `<span class="text-yellow-400">🔍 Command not found!</span>\n\nEither you're testing me, or you need <span class="text-arch">'help'</span>. (It's probably the latter)`,
+
+  `<span class="text-yellow-400">💡 Nice try, but that's not a command I know.</span>\n\nWant to see what I can do? Type <span class="text-arch">'help'</span>!`,
+];
 
 /**
  * Skills organized by category
@@ -235,24 +247,35 @@ Type <span class="text-arch">'social'</span> for social media links.
 
 <span class="text-arch">→</span> Download: <a href="${PERSONAL_INFO.resumeLink}" target="_blank" class="text-accent hover:underline">resume.pdf</a>
 
-<span class="text-muted">Note: Update the resume link in terminalCommands.js</span>
+<span class="text-muted">Note: Resume link is managed in shared constants.</span>
 `;
   },
 
   neofetch: () => {
     return `
-<span class="text-arch">                   -\`                    </span><span class="text-accent">${PERSONAL_INFO.name}</span>
+<span class="text-arch">                   -\`                    </span><span class="text-accent">${
+      PERSONAL_INFO.name
+    }</span>
 <span class="text-arch">                  .o+\`                   </span>──────────────────────────
 <span class="text-arch">                 \`ooo/                   </span><span class="text-arch">OS:</span> Arch Linux btw 🐧
-<span class="text-arch">                \`+oooo:                  </span><span class="text-arch">Role:</span> ${PERSONAL_INFO.role}
-<span class="text-arch">               \`+oooooo:                 </span><span class="text-arch">Education:</span> ${PERSONAL_INFO.education}
-<span class="text-arch">               -+oooooo+:                </span><span class="text-arch">Location:</span> ${PERSONAL_INFO.location}
+<span class="text-arch">                \`+oooo:                  </span><span class="text-arch">Role:</span> ${
+      PERSONAL_INFO.role
+    }
+<span class="text-arch">               \`+oooooo:                 </span><span class="text-arch">Education:</span> ${
+      PERSONAL_INFO.education
+    }
+<span class="text-arch">               -+oooooo+:                </span><span class="text-arch">Location:</span> ${
+      PERSONAL_INFO.location
+    }
 <span class="text-arch">             \`/:-:++oooo+:               </span><span class="text-arch">Shell:</span> portfolio.sh
 <span class="text-arch">            \`/++++/+++++++:              </span><span class="text-arch">Theme:</span> Arch Blue
 <span class="text-arch">           \`/++++++++++++++:             </span><span class="text-arch">Uptime:</span> Building amazing projects
 <span class="text-arch">          \`/+++ooooooooooooo/\`           </span><span class="text-arch">Packages:</span> React, FastAPI, ML
 <span class="text-arch">         ./ooosssso++osssssso+\`          </span><span class="text-arch">Terminal:</span> Interactive Portfolio
-<span class="text-arch">        .oossssso-\`\`\`\`/ossssss+\`         </span><span class="text-arch">GitHub:</span> anujbolewar
+<span class="text-arch">        .oossssso-\`\`\`\`/ossssss+\`         </span><span class="text-arch">GitHub:</span> ${PERSONAL_INFO.github.replace(
+      "https://github.com/",
+      ""
+    )}
 <span class="text-arch">       -osssssso.      :ssssssso.        </span>
 <span class="text-arch">      :osssssss/        osssso+++.       </span><span class="text-muted">Fun fact: I use Arch... in my terminal!</span>
 <span class="text-arch">     /ossssssss/        +ssssooo/-       </span>
@@ -284,12 +307,13 @@ export const processCommand = (input) => {
     return commands[trimmedInput]();
   }
 
-  // Handle unknown commands
-  return `
-<span class="text-red-400">Command not found: ${input}</span>
+  // Handle unknown commands with personality
+  const randomError =
+    COMMAND_NOT_FOUND_MESSAGES[
+      Math.floor(Math.random() * COMMAND_NOT_FOUND_MESSAGES.length)
+    ];
 
-Type <span class="text-arch">'help'</span> to see available commands.
-`;
+  return randomError;
 };
 
 /**
@@ -311,17 +335,13 @@ export const getCommandSuggestions = (partial) => {
 };
 
 /**
- * Welcome message for terminal initialization
+ * Welcome message for terminal initialization with personality
  */
 export const getWelcomeMessage = () => {
-  return `
-<span class="text-accent">Welcome to Anuj's Interactive Terminal</span>
-
-Type <span class="text-arch">'help'</span> to see available commands.
-Type <span class="text-arch">'neofetch'</span> for a cool surprise!
-
-<span class="text-muted">Portfolio v1.0.0 | Built with React + Vite</span>
-`;
+  // Return a random welcome message each time
+  const randomWelcome =
+    WELCOME_MESSAGES[Math.floor(Math.random() * WELCOME_MESSAGES.length)];
+  return randomWelcome;
 };
 
 /**

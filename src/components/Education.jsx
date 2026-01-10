@@ -36,26 +36,46 @@ const Education = () => {
   };
 
   return (
-    <section id="education" className="section-spacing relative overflow-hidden">
+    <section id="education" className="py-14 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 md:px-8 relative overflow-hidden scroll-mt-16 sm:scroll-mt-20">
       {/* Background Decoration */}
       <div className="absolute top-1/4 right-0 w-96 h-96 bg-arch/5 rounded-full blur-3xl" />
 
       <motion.div
-        className="container-page relative z-10"
+        className="max-w-7xl mx-auto relative z-10"
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: '-100px' }}
       >
-        {/* Section Header */}
-        <motion.div variants={itemVariants} className="mb-12 text-center">
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-            <span className="text-gradient-arch">Education</span>
-          </h2>
-          <p className="text-lg text-muted max-w-2xl mx-auto">
-            Academic foundation in Computer Science with specialization in AI/ML
+        {/* Section Header - Casual */}
+        <motion.div variants={itemVariants} className="mb-12 ml-2 sm:ml-4">
+          <div className="relative inline-block">
+            <h2 className="text-4xl sm:text-5xl font-bold mb-4">
+              <span className="text-gradient-arch hover-bounce">Where I Learned Things</span>
+            </h2>
+            {/* Squiggly underline */}
+            <svg
+              className="absolute -bottom-2 left-0 w-full h-3 pointer-events-none"
+              viewBox="0 0 200 10"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <motion.path
+                d="M 0 5 Q 10 2, 20 5 T 40 5 T 60 5 T 80 5 T 100 5 T 120 5 T 140 5 T 160 5 T 180 5 T 200 5"
+                stroke="currentColor"
+                strokeWidth="2"
+                fill="none"
+                className="text-accent opacity-60"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, ease: "easeInOut", delay: 0.2 }}
+              />
+            </svg>
+          </div>
+          <p className="text-lg text-muted max-w-2xl mt-6">
+            Academic adventures in Computer Science and AI/ML
           </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-arch to-accent rounded-full mx-auto mt-4" />
         </motion.div>
 
         {/* Education Card */}
@@ -150,25 +170,25 @@ const Education = () => {
                   </div>
 
                   {/* Achievements */}
-                  <div className="pt-4 border-t border-slate-800">
+                  <div className="pt-4 border-t border-[#1a1a1a]">
                     <div className="grid sm:grid-cols-3 gap-4">
                       <motion.div
                         whileHover={{ scale: 1.05 }}
-                        className="text-center p-4 rounded-lg bg-panel/50"
+                        className="text-center p-4 rounded-lg bg-[#0a0a0a] border border-[#1a1a1a] hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-500/10 transition-all"
                       >
                         <p className="text-2xl font-bold text-accent">4</p>
                         <p className="text-xs text-muted mt-1">Years Program</p>
                       </motion.div>
                       <motion.div
                         whileHover={{ scale: 1.05 }}
-                        className="text-center p-4 rounded-lg bg-panel/50"
+                        className="text-center p-4 rounded-lg bg-[#0a0a0a] border border-[#1a1a1a] hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-500/10 transition-all"
                       >
                         <p className="text-2xl font-bold text-arch">AI/ML</p>
                         <p className="text-xs text-muted mt-1">Specialization</p>
                       </motion.div>
                       <motion.div
                         whileHover={{ scale: 1.05 }}
-                        className="text-center p-4 rounded-lg bg-panel/50"
+                        className="text-center p-4 rounded-lg bg-[#0a0a0a] border border-[#1a1a1a] hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-500/10 transition-all"
                       >
                         <p className="text-2xl font-bold text-green-400">Active</p>
                         <p className="text-xs text-muted mt-1">Currently Pursuing</p>

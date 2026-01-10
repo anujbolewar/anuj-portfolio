@@ -1,6 +1,8 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiArrowUp, FiGithub, FiLinkedin, FiTwitter, FiHeart, FiCoffee } from 'react-icons/fi';
+import { NAVIGATION_ITEMS, SOCIAL_LINKS, PERSONAL_INFO } from './utils/constants';
+import { useLenis } from './hooks/useLenis';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -69,11 +71,7 @@ const LoadingScreen = () => {
 /**
  * Scroll to top button component
  */
-const ScrollToTop = ({ show }) => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
+const ScrollToTop = ({ show, scrollToTop }) => {
   return (
     <AnimatePresence>
       {show && (
@@ -99,11 +97,14 @@ const ScrollToTop = ({ show }) => {
  */
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  
+  const quickLinks = NAVIGATION_ITEMS.filter((item) =>
+    ['about', 'projects', 'skills', 'experience', 'contact'].includes(item.id)
+  );
+
   const socialLinks = [
-    { icon: FiGithub, url: 'https://github.com/anujbolewar', label: 'GitHub' },
-    { icon: FiLinkedin, url: 'https://www.linkedin.com/in/anujbolewar/', label: 'LinkedIn' },
-    { icon: FiTwitter, url: 'https://x.com/Anuj_11_11', label: 'Twitter' },
+    { icon: FiGithub, url: SOCIAL_LINKS.github, label: 'GitHub' },
+    { icon: FiLinkedin, url: SOCIAL_LINKS.linkedin, label: 'LinkedIn' },
+    { icon: FiTwitter, url: SOCIAL_LINKS.twitter, label: 'Twitter' },
   ];
 
   return (
@@ -112,7 +113,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           {/* Branding */}
           <div>
-            <h3 className="text-xl font-bold text-gradient-arch mb-3">Anuj Bolewar</h3>
+            <h3 className="text-xl font-bold text-gradient-arch mb-3">{PERSONAL_INFO.name}</h3>
             <p className="text-muted text-sm leading-relaxed">
               Building secure, scalable, and impactful solutions with code and creativity.
             </p>
@@ -122,13 +123,13 @@ const Footer = () => {
           <div>
             <h4 className="text-snow font-semibold mb-3">Quick Links</h4>
             <nav className="flex flex-col gap-2">
-              {['About', 'Projects', 'Skills', 'Experience', 'Contact'].map((link) => (
+              {quickLinks.map((link) => (
                 <a
-                  key={link}
-                  href={`#${link.toLowerCase()}`}
+                  key={link.id}
+                  href={link.path}
                   className="text-muted hover:text-accent transition-colors text-sm"
                 >
-                  {link}
+                  {link.label}
                 </a>
               ))}
             </nav>
@@ -159,7 +160,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-muted text-sm text-center md:text-left">
-            © {currentYear} Anuj Bolewar. All rights reserved.
+            © {currentYear} {PERSONAL_INFO.name}. All rights reserved.
           </p>
           
           <div className="flex items-center gap-6 text-sm text-muted">
@@ -250,6 +251,9 @@ function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [konamiProgress, setKonamiProgress] = useState(0);
 
+  // Initialize Lenis smooth scroll
+  const { scrollToSection, scrollToTop, lenisInstance } = useLenis();
+
   // Konami code sequence: ↑ ↑ ↓ ↓ ← → ← → B A
   const konamiCode = [
     'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
@@ -257,19 +261,32 @@ function App() {
     'KeyB', 'KeyA'
   ];
 
-  // Console message for developers
+  // Console easter eggs for developers with personality
   useEffect(() => {
     const styles = [
       'color: #1793D1',
-      'font-size: 16px',
+      'font-size: 18px',
       'font-weight: bold',
       'text-shadow: 2px 2px 0 rgba(0, 217, 255, 0.3)',
+      'padding: 8px',
     ].join(';');
 
-    console.log('%c👋 Hey there, fellow developer!', styles);
-    console.log('%cWelcome to my portfolio. Feel free to explore the code!', 'color: #00D9FF; font-size: 14px;');
-    console.log('%c💡 Pro tip: Try the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) for a surprise!', 'color: #71717a; font-size: 12px;');
-    console.log('%c🔗 GitHub: https://github.com/anujbolewar', 'color: #e4e4e7; font-size: 12px;');
+    // Fun console messages
+    console.log('%c👋 Hey there, curious developer!', styles);
+    console.log('%c🔍 Inspecting the code, are we? I like your style!', 'color: #00D9FF; font-size: 14px; font-weight: bold;');
+    console.log('%c📚 Built with React, Vite, Tailwind, and a lot of coffee ☕', 'color: #71717a; font-size: 13px;');
+    console.log(' ');
+    console.log('%c💡 Pro Tips:', 'color: #FFD700; font-size: 15px; font-weight: bold;');
+    console.log('%c  • Try the terminal section - type "neofetch" for something cool!', 'color: #1793D1; font-size: 12px;');
+    console.log('%c  • Use the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) for a surprise 🎮', 'color: #1793D1; font-size: 12px;');
+    console.log('%c  • Press Ctrl/Cmd + K for quick navigation', 'color: #1793D1; font-size: 12px;');
+    console.log(' ');
+    console.log('%c🚀 Want to build something together?', 'color: #00FF88; font-size: 14px; font-weight: bold;');
+    console.log(`%c🔗 GitHub: ${SOCIAL_LINKS.github}`, 'color: #e4e4e7; font-size: 12px;');
+    console.log(`%c💼 LinkedIn: ${SOCIAL_LINKS.linkedin}`, 'color: #e4e4e7; font-size: 12px;');
+    console.log(`%c📧 Email: ${PERSONAL_INFO.email}`, 'color: #e4e4e7; font-size: 12px;');
+    console.log(' ');
+    console.log('%c❤️ Thanks for checking out my portfolio! Have an awesome day!', 'color: #FF6B9D; font-size: 13px; font-style: italic;');
   }, []);
 
   // Initial loading screen
@@ -358,10 +375,7 @@ function App() {
     return () => style.remove();
   }, []);
 
-  // Smooth scroll behavior
-  useEffect(() => {
-    document.documentElement.style.scrollBehavior = 'smooth';
-  }, []);
+  // Lenis is handling smooth scroll - no need for CSS scroll-behavior
 
   return (
     <>
@@ -375,8 +389,8 @@ function App() {
 
         {/* Main Content */}
         <div className="relative z-10">
-          {/* Navigation */}
-          <Navigation />
+          {/* Navigation - Pass Lenis scroll function */}
+          <Navigation scrollToSection={scrollToSection} />
 
           {/* Hero Section - Full viewport height */}
           <Hero />
@@ -428,8 +442,8 @@ function App() {
           <Footer />
         </div>
 
-        {/* Scroll to Top Button */}
-        <ScrollToTop show={showScrollTop} />
+        {/* Scroll to Top Button - Pass Lenis scroll function */}
+        <ScrollToTop show={showScrollTop} scrollToTop={scrollToTop} />
       </div>
     </>
   );

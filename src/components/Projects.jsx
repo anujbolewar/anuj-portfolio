@@ -2,28 +2,78 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiGithub, FiExternalLink, FiCheck, FiClock, FiStar, FiCode } from 'react-icons/fi';
 import { projectsData, getCategories } from '../utils/projectsData';
+import { SOCIAL_LINKS } from '../utils/constants';
+import { getRandomRotation } from '../utils/helpers';
 
 /**
  * Projects Component - Showcase portfolio projects
- * @description Filterable project gallery with detailed cards
+ * @description Filterable project gallery with detailed cards and mouse parallax
  */
 
 /**
- * Project Card Component - Compact Design
+ * Project Card Component - Compact Design with Parallax
  */
 const ProjectCard = ({ project, index }) => {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [isHovering, setIsHovering] = useState(false);
+  
   const maxTechToShow = 4;
   const visibleTech = project.tech.slice(0, maxTechToShow);
   const remainingTech = project.tech.length - maxTechToShow;
 
+  // Random rotation for organic feel
+  const randomRotation = getRandomRotation(1.5);
+
+  // Mouse move handler for parallax effect
+  const handleMouseMove = (e) => {
+    if (!isHovering) return;
+    
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    
+    const tiltX = (y - centerY) / 20;
+    const tiltY = (centerX - x) / 20;
+    
+    setTilt({ x: tiltX, y: tiltY });
+  };
+
+  const handleMouseEnter = () => setIsHovering(true);
+  
+  const handleMouseLeave = () => {
+    setIsHovering(false);
+    setTilt({ x: 0, y: 0 });
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
+      animate={{ 
+        opacity: 1, 
+        y: 0,
+        rotateX: tilt.x,
+        rotateY: tilt.y,
+        rotate: isHovering ? 0 : randomRotation,
+      }}
       exit={{ opacity: 0, scale: 0.9 }}
-      transition={{ duration: 0.4, delay: index * 0.08 }}
+      transition={{ 
+        duration: 0.4, 
+        delay: index * 0.08,
+        rotate: { type: "spring", stiffness: 300, damping: 20 }
+      }}
       whileHover={{ y: -4 }}
-      className="glass-card group relative overflow-hidden flex flex-col max-h-[400px]"
+      onMouseMove={handleMouseMove}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      className="glass-card group relative overflow-hidden flex flex-col max-h-[400px] transition-bouncy"
+      style={{
+        transformStyle: "preserve-3d",
+        perspective: 1000
+      }}
     >
       {/* Hover Gradient Effect */}
       <motion.div
@@ -197,33 +247,52 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="section-spacing relative overflow-hidden">
-      {/* Background Decoration */}
-      <div className="absolute top-1/4 left-0 w-96 h-96 bg-arch/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+    <section id="projects" className="py-14 sm:py-16 md:py-18 lg:py-20 px-4 sm:px-6 md:px-8 relative overflow-hidden scroll-mt-16 sm:scroll-mt-20">
+      {/* Background Decoration - hidden on mobile */}
+      <div className="hidden lg:block absolute top-1/4 left-0 w-64 h-64 lg:w-96 lg:h-96 bg-arch/5 rounded-full blur-3xl" />
+      <div className="hidden lg:block absolute bottom-1/4 right-0 w-64 h-64 lg:w-96 lg:h-96 bg-accent/5 rounded-full blur-3xl" />
 
       <motion.div
-        className="container-page relative z-10"
+        className="max-w-7xl mx-auto relative z-10"
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: '-100px' }}
       >
-        {/* Section Header */}
-        <motion.div variants={itemVariants} className="mb-12 text-center">
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-            <span className="text-gradient-arch">Featured Projects</span>
-          </h2>
-          <p className="text-lg text-muted max-w-2xl mx-auto">
-            A collection of production-ready applications showcasing full-stack development, 
-            machine learning, and cybersecurity expertise
+        {/* Section Header - Casual & Personalized */}
+        <motion.div variants={itemVariants} className="mb-12 ml-2 sm:ml-4">
+          <div className="relative inline-block">
+            <h2 className="text-4xl sm:text-5xl font-bold mb-4">
+              <span className="text-gradient-arch hover-bounce">Stuff I've Built</span>
+            </h2>
+            {/* Squiggly underline */}
+            <svg
+              className="absolute -bottom-2 left-0 w-full h-3 pointer-events-none"
+              viewBox="0 0 200 10"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <motion.path
+                d="M 0 5 Q 10 2, 20 5 T 40 5 T 60 5 T 80 5 T 100 5 T 120 5 T 140 5 T 160 5 T 180 5 T 200 5"
+                stroke="currentColor"
+                strokeWidth="2"
+                fill="none"
+                className="text-accent opacity-60"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, ease: "easeInOut", delay: 0.2 }}
+              />
+            </svg>
+          </div>
+          <p className="text-lg text-muted max-w-2xl mt-6">
+            Projects that actually work (most of the time). From ML models to full-stack apps.
           </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-arch to-accent rounded-full mx-auto mt-4" />
         </motion.div>
 
-        {/* Filter Buttons */}
-        <motion.div variants={itemVariants} className="mb-12">
-          <div className="flex flex-wrap justify-center gap-3">
+        {/* Filter Buttons - Horizontal scroll on mobile */}
+        <motion.div variants={itemVariants} className="mb-8 sm:mb-12">
+          <div className="flex gap-3 overflow-x-auto scrollbar-hide pb-2 sm:pb-0 sm:flex-wrap sm:justify-center -mx-4 px-4 sm:mx-0 sm:px-0">
             {categories.map((category) => {
               const isActive = category === activeFilter;
               return (
@@ -231,7 +300,7 @@ const Projects = () => {
                   key={category}
                   onClick={() => setActiveFilter(category)}
                   className={`
-                    px-6 py-3 rounded-lg font-medium transition-all
+                    flex-shrink-0 px-5 py-2.5 sm:px-6 sm:py-3 rounded-lg font-medium text-sm sm:text-base transition-all min-h-[44px]
                     ${
                       isActive
                         ? 'bg-arch text-white shadow-lg glow-arch'
@@ -286,10 +355,10 @@ const Projects = () => {
           className="mt-16 text-center"
         >
           <motion.a
-            href="https://github.com/anujbolewar"
+            href={SOCIAL_LINKS.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-arch to-accent text-white font-semibold rounded-lg group relative overflow-hidden"
+            className="inline-flex items-center justify-center gap-3 w-full sm:w-auto px-6 py-3 sm:px-8 sm:py-4 min-h-[44px] bg-gradient-to-r from-arch to-accent text-white font-semibold text-sm sm:text-base rounded-lg group relative overflow-hidden"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >

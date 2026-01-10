@@ -2,6 +2,8 @@ import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMail, FiMapPin, FiSend, FiCheck, FiAlertCircle, FiGithub, FiLinkedin, FiTwitter } from 'react-icons/fi';
 // import emailjs from '@emailjs/browser'; // Uncomment after installing: npm install @emailjs/browser
+import { PERSONAL_INFO, SOCIAL_LINKS } from '../utils/constants';
+import { EMAILJS_CONFIG } from '../config/api';
 
 /**
  * Contact Component - Form with EmailJS and Google Sheets integration
@@ -32,13 +34,6 @@ import { FiMail, FiMapPin, FiSend, FiCheck, FiAlertCircle, FiGithub, FiLinkedin,
  *    - Copy the Web App URL and replace GOOGLE_SHEETS_URL below
  */
 
-// EmailJS Configuration
-const EMAILJS_CONFIG = {
-  serviceId: 'service_xxxxx', // Replace with your EmailJS Service ID
-  templateId: 'template_xxxxx', // Replace with your EmailJS Template ID
-  publicKey: 'xxxxx', // Replace with your EmailJS Public Key
-};
-
 // Google Sheets Web App URL
 const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec'; // Replace with your Web App URL
 
@@ -46,34 +41,34 @@ const CONTACT_INFO = [
   {
     icon: FiMail,
     label: 'Email',
-    value: 'bolewara@gmail.com',
-    link: 'mailto:bolewara@gmail.com',
+    value: PERSONAL_INFO.email,
+    link: `mailto:${PERSONAL_INFO.email}`,
   },
   {
     icon: FiMapPin,
     label: 'Location',
-    value: 'Nagpur, Maharashtra, India',
+    value: PERSONAL_INFO.location,
     link: null,
   },
 ];
 
-const SOCIAL_LINKS = [
+const SOCIAL_LINK_ITEMS = [
   {
     icon: FiGithub,
     label: 'GitHub',
-    url: 'https://github.com/anujbolewar',
+    url: SOCIAL_LINKS.github,
     color: 'hover:text-purple-400',
   },
   {
     icon: FiLinkedin,
     label: 'LinkedIn',
-    url: 'https://www.linkedin.com/in/anujbolewar/',
+    url: SOCIAL_LINKS.linkedin,
     color: 'hover:text-blue-400',
   },
   {
     icon: FiTwitter,
     label: 'Twitter',
-    url: 'https://x.com/Anuj_11_11',
+    url: SOCIAL_LINKS.twitter,
     color: 'hover:text-cyan-400',
   },
 ];
@@ -277,34 +272,54 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="section-spacing relative overflow-hidden">
+    <section id="contact" className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 md:px-8 relative overflow-hidden scroll-mt-16 sm:scroll-mt-20">
       {/* Background Decoration */}
       <div className="absolute top-1/4 left-0 w-96 h-96 bg-arch/5 rounded-full blur-3xl" />
       <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
 
       <motion.div
-        className="container-page relative z-10"
+        className="max-w-7xl mx-auto relative z-10"
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: '-100px' }}
       >
-        {/* Section Header */}
-        <motion.div variants={itemVariants} className="mb-12 text-center">
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-            <span className="text-gradient-arch">Get In Touch</span>
-          </h2>
-          <p className="text-lg text-muted max-w-2xl mx-auto">
-            Have a project in mind or want to collaborate? Drop me a message and let's build something amazing together
+        {/* Section Header - Casual & Friendly */}
+        <motion.div variants={itemVariants} className="mb-12 ml-2 sm:ml-4">
+          <div className="relative inline-block">
+            <h2 className="text-4xl sm:text-5xl font-bold mb-4">
+              <span className="text-gradient-arch hover-bounce">Let's Talk!</span>
+            </h2>
+            {/* Squiggly underline */}
+            <svg
+              className="absolute -bottom-2 left-0 w-full h-3 pointer-events-none"
+              viewBox="0 0 200 10"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <motion.path
+                d="M 0 5 Q 10 2, 20 5 T 40 5 T 60 5 T 80 5 T 100 5 T 120 5 T 140 5 T 160 5 T 180 5 T 200 5"
+                stroke="currentColor"
+                strokeWidth="2"
+                fill="none"
+                className="text-accent opacity-60"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, ease: "easeInOut", delay: 0.2 }}
+              />
+            </svg>
+          </div>
+          <p className="text-lg text-muted max-w-2xl mt-6">
+            Got a project idea? Want to collaborate? Or just want to say hi? I'm all ears!
           </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-arch to-accent rounded-full mx-auto mt-4" />
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Contact Form */}
-          <motion.div variants={itemVariants}>
-            <form ref={formRef} onSubmit={handleSubmit} className="glass-card p-6 md:p-8 space-y-6">
-              <h3 className="text-2xl font-bold text-snow mb-6">Send a Message</h3>
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 max-w-6xl mx-auto">
+          {/* Contact Form - Full width on mobile */}
+          <motion.div variants={itemVariants} className="w-full lg:w-2/3 lg:order-2">
+            <form ref={formRef} onSubmit={handleSubmit} className="glass-card p-5 sm:p-6 md:p-8 space-y-5 sm:space-y-6">
+              <h3 className="text-xl sm:text-2xl font-bold text-snow mb-4 sm:mb-6">Send a Message</h3>
 
               {/* Name Field */}
               <div className="relative">
@@ -323,7 +338,7 @@ const Contact = () => {
                 />
                 <label
                   htmlFor="name"
-                  className="absolute left-4 -top-2.5 bg-panel px-2 text-sm text-muted transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-accent"
+                  className="absolute left-4 -top-2.5 bg-black px-2 text-sm text-muted transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-accent"
                 >
                   Your Name *
                 </label>
@@ -356,7 +371,7 @@ const Contact = () => {
                 />
                 <label
                   htmlFor="email"
-                  className="absolute left-4 -top-2.5 bg-panel px-2 text-sm text-muted transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-accent"
+                  className="absolute left-4 -top-2.5 bg-black px-2 text-sm text-muted transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-accent"
                 >
                   Your Email *
                 </label>
@@ -389,7 +404,7 @@ const Contact = () => {
                 />
                 <label
                   htmlFor="subject"
-                  className="absolute left-4 -top-2.5 bg-panel px-2 text-sm text-muted transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-accent"
+                  className="absolute left-4 -top-2.5 bg-black px-2 text-sm text-muted transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-accent"
                 >
                   Subject *
                 </label>
@@ -422,7 +437,7 @@ const Contact = () => {
                 />
                 <label
                   htmlFor="message"
-                  className="absolute left-4 -top-2.5 bg-panel px-2 text-sm text-muted transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-accent"
+                  className="absolute left-4 -top-2.5 bg-black px-2 text-sm text-muted transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-accent"
                 >
                   Your Message *
                 </label>
@@ -517,7 +532,7 @@ const Contact = () => {
               <div className="pt-6 border-t border-slate-800">
                 <p className="text-sm text-muted mb-4">Follow me on</p>
                 <div className="flex gap-4">
-                  {SOCIAL_LINKS.map((social) => (
+                  {SOCIAL_LINK_ITEMS.map((social) => (
                     <motion.a
                       key={social.label}
                       href={social.url}
