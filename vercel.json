@@ -1,8 +1,10 @@
 {
+  "version": 2,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "installCommand": "npm install",
+  "installCommand": "npm ci --prefer-offline --no-audit",
   "framework": "vite",
+  "regions": ["iad1"],
   "rewrites": [
     {
       "source": "/(.*)",
