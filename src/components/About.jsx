@@ -174,7 +174,7 @@ const About = () => {
             {/* Main Description */}
             <div className="glass-card space-y-4">
               <p className="text-lg leading-relaxed text-snow">
-                Computer Science Engineering student specializing in{' '}
+                Computer Science Engineering Graduate specializing in{' '}
                 <span className="text-accent font-semibold">Artificial Intelligence and Machine Learning</span>{' '}
                 at YCCE Nagpur. Passionate about software development, cybersecurity, and building 
                 practical, real-world solutions.

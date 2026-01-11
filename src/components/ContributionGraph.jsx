@@ -94,7 +94,7 @@ const formatRelativeTime = (timestamp) => {
  * Loading Skeleton Component
  */
 const LoadingSkeleton = () => (
-  <div className="glass-card p-6 md:p-8">
+  <div className="glass-card p-4 sm:p-6 lg:p-8">
     <div className="flex items-center justify-between mb-6">
       <div className="flex items-center gap-3">
         <div className="w-6 h-6 bg-arch/20 rounded animate-pulse" />
@@ -182,7 +182,7 @@ const ContributionGraph = () => {
   };
   
   return (
-    <section id="contributions" className="section-spacing relative overflow-hidden">
+    <section id="contributions" className="py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       {/* Background Decoration */}
       <div className="absolute top-1/4 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
       
@@ -194,14 +194,14 @@ const ContributionGraph = () => {
         viewport={{ once: true, margin: '-100px' }}
       >
         {/* Section Header */}
-        <motion.div variants={itemVariants} className="mb-12 text-center">
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4">
+        <motion.div variants={itemVariants} className="mb-8 sm:mb-12 text-center">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3">
             <span className="text-gradient-arch">GitHub Activity</span>
           </h2>
-          <p className="text-lg text-muted max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base lg:text-lg text-muted max-w-2xl mx-auto">
             Real-time contribution data from GitHub • Updated automatically
           </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-arch to-accent rounded-full mx-auto mt-4" />
+          <div className="w-16 sm:w-24 h-1 bg-gradient-to-r from-arch to-accent rounded-full mx-auto mt-3 sm:mt-4" />
         </motion.div>
         
         {/* Loading State */}
@@ -214,7 +214,7 @@ const ContributionGraph = () => {
         {/* Main Graph Container */}
         {!loading && (
           <motion.div variants={itemVariants} className="max-w-5xl mx-auto">
-            <div className="glass-card p-6 md:p-8 overflow-x-auto">
+            <div className="glass-card p-4 sm:p-6 lg:p-8 overflow-x-auto touch-scroll">
               {/* Warning for fallback data */}
               {usingFallback && (
                 <div className="mb-4 p-3 bg-yellow-500/10 border border-yellow-500/30 rounded-lg flex items-start gap-2">

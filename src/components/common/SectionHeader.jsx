@@ -29,13 +29,13 @@ const SectionHeader = ({
 }) => {
   return (
     <motion.div
-      className={`mb-16 ${centered ? 'text-center' : 'ml-2 sm:ml-4'} ${className}`}
+      className={`mb-8 ${centered ? 'text-center' : ''} ${className}`}
       variants={variants}
     >
       {/* Title with squiggly underline */}
       <div className="relative inline-block">
-        <h2 className="text-4xl sm:text-5xl font-bold mb-4 relative">
-          <span className="text-gradient-arch hover-bounce">{title}</span>
+        <h2 className="text-3xl sm:text-4xl font-bold mb-3 relative">
+          <span className="text-gradient-arch">{title}</span>
         </h2>
         
         {/* Hand-drawn squiggly underline SVG */}

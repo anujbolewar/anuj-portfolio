@@ -11,7 +11,8 @@ export const PERSONAL_INFO = {
   github: "https://github.com/anujbolewar",
   linkedin: "https://www.linkedin.com/in/anujbolewar/",
   twitter: "https://x.com/Anuj_11_11",
-  resumeLink: "/resume.pdf",
+  resumeLink:
+    "https://drive.google.com/file/d/1iazGZFyJ1cDqopNSDPUMSRI576KGR9zT/view?usp=drive_link",
   education: "B.Tech CSE (AI/ML) at YCCE Nagpur",
   educationYears: "2023-2027",
   description:
@@ -35,13 +36,7 @@ export const SOCIAL_LINKS = {
 export const NAVIGATION_ITEMS = [
   { id: "home", label: "Home", path: "#home" },
   { id: "terminal", label: "Terminal", path: "#terminal" },
-  { id: "about", label: "About", path: "#about" },
-  { id: "skills", label: "Skills", path: "#skills" },
   { id: "projects", label: "Projects", path: "#projects" },
-  { id: "education", label: "Education", path: "#education" },
-  { id: "experience", label: "Experience", path: "#experience" },
-  { id: "thoughts", label: "Thoughts", path: "#thoughts" },
-  { id: "contact", label: "Contact", path: "#contact" },
 ];
 
 /**

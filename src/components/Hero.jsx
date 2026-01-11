@@ -1,345 +1,159 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiTwitter, FiArrowDown, FiMail } from 'react-icons/fi';
-import { PERSONAL_INFO, SOCIAL_LINKS as SOCIAL_URLS } from '../utils/constants';
+import React from 'react';
 
 /**
- * Hero Component - Landing section with animated introduction
- * @description Showcases profile, rotating job titles, and call-to-action buttons
+ * Hero Component - Bento Grid Layout
+ * @description Landing section with bento grid layout featuring profile, location, socials, terminal preview, education, and mission
  */
 
-const TITLES = [
-  'Software Engineer',
-  'Cybersecurity Enthusiast',
-  'Full-Stack Developer',
-  'AI/ML Student',
-];
-
-const SOCIAL_LINK_ITEMS = [
-  { icon: FiGithub, href: SOCIAL_URLS.github, label: 'GitHub', color: 'hover:text-purple-400' },
-  { icon: FiLinkedin, href: SOCIAL_URLS.linkedin, label: 'LinkedIn', color: 'hover:text-blue-400' },
-  { icon: FiTwitter, href: SOCIAL_URLS.twitter, label: 'Twitter', color: 'hover:text-cyan-400' },
-  { icon: FiMail, href: `mailto:${PERSONAL_INFO.email}`, label: 'Email', color: 'hover:text-accent' },
-];
-
 const Hero = () => {
-  const [titleIndex, setTitleIndex] = useState(0);
-  const [displayedText, setDisplayedText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  /**
-   * Typing animation effect for rotating titles
-   */
-  useEffect(() => {
-    const currentTitle = TITLES[titleIndex];
-    const typingSpeed = isDeleting ? 50 : 100;
-
-    const timeout = setTimeout(() => {
-      if (!isDeleting) {
-        // Typing forward
-        if (displayedText.length < currentTitle.length) {
-          setDisplayedText(currentTitle.substring(0, displayedText.length + 1));
-        } else {
-          // Pause before deleting
-          setTimeout(() => setIsDeleting(true), 2000);
-        }
-      } else {
-        // Deleting backward
-        if (displayedText.length > 0) {
-          setDisplayedText(currentTitle.substring(0, displayedText.length - 1));
-        } else {
-          setIsDeleting(false);
-          setTitleIndex((prev) => (prev + 1) % TITLES.length);
-        }
-      }
-    }, typingSpeed);
-
-    return () => clearTimeout(timeout);
-  }, [displayedText, isDeleting, titleIndex]);
-
-  /**
-   * Scroll to section handler
-   */
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const offset = 80;
-      const elementPosition = element.offsetTop - offset;
-      window.scrollTo({ top: elementPosition, behavior: 'smooth' });
-    }
-  };
-
-  /**
-   * Animation variants
-   */
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: 'easeOut' },
-    },
-  };
-
-  const imageVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 0.8, ease: 'easeOut' },
-    },
-  };
-
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 px-4 sm:px-6 md:px-8 lg:px-12 scroll-mt-16 sm:scroll-mt-20">
-      {/* Animated Background Elements - Hidden on mobile for performance */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none hidden lg:block">
-        {/* Gradient Orbs */}
-        <motion.div
-          className="absolute top-1/4 left-1/4 w-64 h-64 lg:w-96 lg:h-96 bg-arch/20 rounded-full blur-3xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.5, 0.3],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        />
-        <motion.div
-          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl"
-          animate={{
-            scale: [1.2, 1, 1.2],
-            opacity: [0.3, 0.5, 0.3],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: 'easeInOut',
-            delay: 1,
-          }}
-        />
+    <section id="home" className="min-h-screen bg-black pt-24 pb-12 px-4 md:px-6 lg:px-8">
+      <div className="max-w-[950px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
+          
+          {/* Left Column: Profile + Education + Mission */}
+          <div className="lg:col-span-5 space-y-3">
+            
+            {/* Profile Card */}
+            <div className="bg-[#0f0f0f] border border-white/5 rounded-xl p-4 flex flex-col items-center text-center">
+              {/* Profile image with blob animation */}
+              <div className="relative w-20 h-20 md:w-24 md:h-24 mb-2.5">
+                <img 
+                  src="/profile.jpg" 
+                  alt="Anuj Bolewar"
+                  className="w-full h-full object-cover rounded-full profile-blob"
+                  style={{ borderRadius: '45% 55% 52% 48% / 48% 45% 55% 52%' }}
+                />
+              </div>
+              
+              {/* Name */}
+              <h1 className="text-2xl md:text-3xl font-bold tracking-tight mb-1">
+                Anuj Bolewar
+              </h1>
+              
+              {/* Subtitle */}
+              <p className="text-sm text-gray-400 mb-3">
+                21 • engineer • researcher
+              </p>
+              
+              {/* Bio */}
+              <p className="text-xs md:text-sm text-gray-300 leading-relaxed mb-3">
+                Computer Science Engineer specializing in AI/ML, building secure, scalable, and intelligent full-stack solutions
+              </p>
+              
+              {/* Available badge */}
+              <button className="w-full py-2 px-4 bg-emerald-500/10 border border-emerald-500/30 rounded-full text-emerald-400 text-xs flex items-center justify-center gap-2 hover:bg-emerald-500/20 transition">
+                <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
+                Available for work
+              </button>
+            </div>
 
-        {/* Floating Particles (CSS Grid Pattern) */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="grid grid-cols-12 grid-rows-12 h-full w-full gap-8 p-8">
-            {[...Array(20)].map((_, i) => (
-              <motion.div
-                key={i}
-                className="w-1 h-1 bg-accent rounded-full"
-                animate={{
-                  y: [0, -20, 0],
-                  opacity: [0.2, 0.8, 0.2],
-                }}
-                transition={{
-                  duration: 3 + Math.random() * 2,
-                  repeat: Infinity,
-                  delay: Math.random() * 2,
-                }}
+            {/* Education Card */}
+            <div className="bg-[#0f0f0f] border border-white/5 rounded-xl p-3">
+              <div className="flex items-center gap-2 mb-3">
+                <div className="w-7 h-7 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center">
+                  <svg className="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                  </svg>
+                </div>
+                <span className="text-[10px] text-gray-500 uppercase tracking-wider font-medium">Education</span>
+              </div>
+              <div className="flex items-start gap-1.5 mb-2">
+                <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1"></div>
+                <div>
+                  <h3 className="text-sm font-semibold text-white leading-tight mb-0.5">
+                    Yeshwantrao Chavan College of Engineering
+                  </h3>
+                  <p className="text-[10px] text-emerald-400 uppercase font-medium mb-0.5">Current</p>
+                  <p className="text-[10px] text-gray-400 font-mono mb-1">
+                    B.TECH. IN COMPUTER SCIENCE ENGINEERING<br/>(IOT SPECIALIZATION)
+                  </p>
+                  <p className="text-[10px] text-gray-500">JULY 2023 - JUNE 2027</p>
+                </div>
+              </div>
+              <div className="mt-2 pt-2 border-t border-white/5">
+                <p className="text-[10px] text-gray-400 leading-relaxed">
+                  Relevant Courses: Advanced DBMS, DSA, Distributed Systems, OOP, Algorithms, Game Tech
+                </p>
+              </div>
+            </div>
+
+            {/* Mission Card */}
+            <div className="bg-[#0f0f0f] border border-white/5 rounded-xl p-3">
+              <div className="flex items-center gap-2 mb-3">
+                <div className="w-7 h-7 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-center">
+                  <svg className="w-4 h-4 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <span className="text-[10px] text-gray-500 uppercase tracking-wider font-medium">Mission</span>
+              </div>
+              <p className="text-xs text-gray-300 leading-relaxed italic">
+                "Building the open-source infrastructure for the next generation of space exploration."
+              </p>
+            </div>
+            
+          </div>
+
+          {/* Right Side Grid - Location + Social Icons */}
+          <div className="lg:col-span-7 grid grid-cols-2 gap-3">
+            
+            {/* Location Card */}
+            <div className="col-span-2 bg-[#0f0f0f] border border-white/5 rounded-xl overflow-hidden relative h-32 md:h-36">
+              <img 
+                src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800" 
+                alt="Nagpur" 
+                className="w-full h-full object-cover opacity-60"
               />
-            ))}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+              <div className="absolute bottom-4 left-4">
+                <div className="flex items-center gap-2 text-white mb-1">
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd"/>
+                  </svg>
+                  <span className="text-base font-semibold">Nagpur, India</span>
+                </div>
+                <div className="flex items-center gap-2 text-gray-400 text-xs">
+                  <span className="w-1.5 h-1.5 bg-orange-400 rounded-full"></span>
+                  <span>{new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true })} (IST)</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Social Icons Grid (2x2) */}
+            <a href="https://github.com/anujbolewar" target="_blank" rel="noopener noreferrer" 
+               className="aspect-square bg-[#0f0f0f] border border-white/5 rounded-xl flex items-center justify-center hover:border-white/20 transition group">
+              <svg className="w-6 h-6 text-gray-400 group-hover:text-white transition" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </a>
+
+            <a href="https://x.com/Anuj_11_11" target="_blank" rel="noopener noreferrer"
+               className="aspect-square bg-[#0f0f0f] border border-white/5 rounded-xl flex items-center justify-center hover:border-white/20 transition group">
+              <svg className="w-6 h-6 text-gray-400 group-hover:text-white transition" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+
+            <a href="https://www.linkedin.com/in/anujbolewar/" target="_blank" rel="noopener noreferrer"
+               className="aspect-square bg-[#0f0f0f] border border-white/5 rounded-xl flex items-center justify-center hover:border-white/20 transition group">
+              <svg className="w-6 h-6 text-gray-400 group-hover:text-white transition" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </a>
+
+            <a href="mailto:bolewara@gmail.com"
+               className="aspect-square bg-[#0f0f0f] border border-white/5 rounded-xl flex items-center justify-center hover:border-white/20 transition group">
+              <svg className="w-6 h-6 text-gray-400 group-hover:text-white transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </a>
+
           </div>
         </div>
       </div>
-
-      {/* Main Content */}
-      <motion.div
-        className="max-w-7xl mx-auto relative z-10 w-full"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <div className="flex flex-col lg:flex-row gap-8 md:gap-12 items-center lg:items-start text-center lg:text-left">
-          {/* Left Column - Text Content */}
-          <motion.div variants={itemVariants} className="space-y-4 sm:space-y-6 flex-1 lg:ml-8">
-            {/* Status Badge with intentional rotation - centered on mobile */}
-            <motion.div
-              className="inline-flex items-center gap-2 px-3 py-2 sm:px-4 rounded-full glass border border-green-500/30 text-xs sm:text-sm lg:rotate-[-2deg]"
-              whileHover={{ scale: 1.05, rotate: 0 }}
-            >
-              <motion.span
-                className="w-2 h-2 bg-green-500 rounded-full"
-                animate={{
-                  scale: [1, 1.2, 1],
-                  opacity: [1, 0.5, 1],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                }}
-              />
-              <span className="text-green-400 font-medium">Open to Opportunities</span>
-            </motion.div>
-
-            {/* Terminal Prompt + Name */}
-            <div className="space-y-2">
-              <p className="font-mono text-xs sm:text-sm text-muted">visitor@anuj:~$</p>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight">
-                <span className="text-gradient-arch">{PERSONAL_INFO.name}</span>
-              </h1>
-            </div>
-
-            {/* Animated Title */}
-            <div className="min-h-[3rem] sm:min-h-[4rem] flex items-center justify-center lg:justify-start">
-              <h2 className="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-semibold text-accent">
-                {displayedText}
-                <motion.span
-                  className="inline-block w-0.5 h-8 bg-accent ml-1"
-                  animate={{ opacity: [1, 0, 1] }}
-                  transition={{ duration: 0.8, repeat: Infinity }}
-                />
-              </h2>
-            </div>
-
-            {/* Tagline with varied font weight for personality */}
-            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-muted max-w-xl mx-auto lg:mx-0 leading-relaxed sm:leading-loose">
-              Building <span className="font-semibold text-zinc-300">secure, intelligent solutions</span> through code. 
-              Passionate about <span className="font-medium text-arch">cybersecurity</span>, 
-              <span className="font-medium text-cyan-400 hidden sm:inline"> full-stack development</span><span className="sm:hidden">, full-stack dev</span>, and 
-              <span className="font-medium text-accent"> AI/ML innovation</span>.
-            </p>
-
-            {/* CTA Buttons with bouncy animations */}
-            <motion.div
-              className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4 w-full sm:w-auto"
-              variants={itemVariants}
-            >
-              <motion.button
-                onClick={() => scrollToSection('projects')}
-                className="w-full sm:w-auto px-6 py-3 sm:px-8 min-h-[44px] bg-arch text-white font-medium text-sm sm:text-base rounded-lg glow-hover flex items-center justify-center gap-2 transition-bouncy"
-                whileHover={{ scale: 1.05, boxShadow: '0 0 25px rgba(23, 147, 209, 0.6)' }}
-                whileTap={{ scale: 0.95 }}
-              >
-                View Projects
-              </motion.button>
-
-              <motion.button
-                onClick={() => scrollToSection('contact')}
-                className="w-full sm:w-auto px-6 py-3 sm:px-8 min-h-[44px] glass border border-accent text-accent font-medium text-sm sm:text-base rounded-lg flex items-center justify-center gap-2 transition-bouncy"
-                whileHover={{ scale: 1.05, borderColor: 'rgba(0, 217, 255, 0.8)' }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Get In Touch
-              </motion.button>
-            </motion.div>
-
-            {/* Social Links - hidden on mobile (moved to nav) */}
-            <motion.div
-              className="hidden sm:flex gap-3 md:gap-4 pt-4 justify-center lg:justify-start"
-              variants={itemVariants}
-            >
-              {SOCIAL_LINK_ITEMS.map((social) => (
-                <motion.a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className={`p-3 min-h-[44px] min-w-[44px] flex items-center justify-center glass rounded-lg text-muted transition-colors ${social.color}`}
-                  whileHover={{ scale: 1.1, y: -2 }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <social.icon size={20} className="sm:w-5 sm:h-5" />
-                </motion.a>
-              ))}
-            </motion.div>
-          </motion.div>
-
-          {/* Right Column - Profile Image */}
-          <motion.div
-            variants={imageVariants}
-            className="flex justify-center lg:justify-end order-first lg:order-last mt-8 lg:mt-0"
-          >
-            <motion.div
-              className="relative group lg:rotate-2"
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.3 }}
-            >
-              {/* Glow Effect Background */}
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-br from-arch via-accent to-arch rounded-3xl blur-2xl opacity-30 group-hover:opacity-60 transition-opacity duration-500"
-                animate={{
-                  rotate: [0, 360],
-                }}
-                transition={{
-                  duration: 20,
-                  repeat: Infinity,
-                  ease: 'linear',
-                }}
-              />
-
-              {/* Profile Image Container with Blob Animation */}
-              <div className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 lg:w-56 lg:h-56 xl:w-64 xl:h-64">
-                <div className="absolute inset-0 glass blob-shape border-2 border-arch/30 group-hover:border-accent/50 transition-colors duration-500 overflow-hidden">
-                  {/* Placeholder for profile image */}
-                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-panel to-surface">
-                    <motion.div 
-                      className="text-center space-y-4"
-                      animate={{ 
-                        rotate: [0, 1, -1, 0],
-                      }}
-                      transition={{
-                        duration: 4,
-                        repeat: Infinity,
-                        ease: "easeInOut"
-                      }}
-                    >
-                      <div className="w-24 h-24 mx-auto bg-arch/20 rounded-full flex items-center justify-center blob-shape">
-                        <span className="text-5xl">👨‍💻</span>
-                      </div>
-                      <p className="text-muted text-sm font-mono">
-                        Replace with<br />profile.jpg
-                      </p>
-                    </motion.div>
-                  </div>
-                  
-                  {/* Uncomment when profile.jpg is added */}
-                  {/* <img
-                    src="/profile.jpg"
-                    alt="Anuj Bolewar"
-                    className="w-full h-full object-cover blob-shape"
-                  /> */}
-                </div>
-
-                {/* Decorative Corner Elements - hidden on mobile */}
-                <div className="hidden lg:block absolute -top-4 -right-4 w-12 h-12 lg:w-16 lg:h-16 border-t-2 border-r-2 border-accent rounded-tr-3xl opacity-50 rotate-[-2deg]" />
-                <div className="hidden lg:block absolute -bottom-4 -left-4 w-12 h-12 lg:w-16 lg:h-16 border-b-2 border-l-2 border-arch rounded-bl-3xl opacity-50 rotate-[2deg]" />
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
-
-        {/* Scroll Down Indicator */}
-        <motion.div
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2, duration: 0.8 }}
-        >
-          <motion.button
-            onClick={() => scrollToSection('about')}
-            className="flex flex-col items-center gap-2 text-muted hover:text-accent transition-colors group"
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            aria-label="Scroll down"
-          >
-            <span className="text-sm font-medium">Scroll Down</span>
-            <FiArrowDown size={24} className="group-hover:text-accent" />
-          </motion.button>
-        </motion.div>
-      </motion.div>
     </section>
   );
 };

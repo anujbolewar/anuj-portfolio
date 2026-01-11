@@ -50,8 +50,8 @@ const STAT_ITEMS = [
 
 const About = () => {
   return (
-    <section id="about" className="pt-16 sm:pt-20 md:pt-24 pb-12 sm:pb-14 md:pb-16 px-4 sm:px-6 md:px-8 scroll-mt-16 sm:scroll-mt-20">
-      <div className="max-w-7xl mx-auto">
+    <section id="about" className="py-10 sm:py-12 md:py-14 px-4 sm:px-6 md:px-8 scroll-mt-16 sm:scroll-mt-20">
+      <div className="max-w-6xl mx-auto">
         <SectionHeader
           title="Who Am I?"
           description="A developer who breaks things and (usually) fixes them"
@@ -59,75 +59,38 @@ const About = () => {
 
         {/* Bio Section */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="max-w-3xl mx-auto text-center mb-12 sm:mb-16 px-4"
+          transition={{ duration: 0.4 }}
+          className="max-w-3xl mx-auto mb-10"
         >
-          <p className="text-zinc-300 text-sm sm:text-base md:text-lg leading-relaxed sm:leading-loose mb-4 sm:mb-6">
-            I'm a passionate <span className="text-arch font-semibold">Software Engineer</span> and{' '}
-            <span className="text-arch font-semibold">Cybersecurity Enthusiast</span> pursuing B.Tech in Computer Science 
-            with specialization in AI/ML at YCCE Nagpur.
+          <p className="text-white text-base leading-normal mb-4">
+            I'm a <span className="text-emerald-400 font-medium">Software Engineer</span> and{' '}
+            <span className="text-emerald-400 font-medium">Cybersecurity Enthusiast</span> pursuing B.Tech in Computer Science 
+            with AI/ML specialization at YCCE Nagpur.
           </p>
-          <p className="text-zinc-400 leading-relaxed mb-6">
-            I love building scalable web applications and exploring cybersecurity challenges. 
-            My expertise spans full-stack development, machine learning, and creating secure, 
-            user-centric solutions that make a real impact.
-          </p>
-          <p className="text-zinc-400 leading-relaxed">
-            When I'm not coding, you'll find me solving algorithmic problems, contributing to open source, 
-            or exploring the latest in tech and security.
+          <p className="text-zinc-400 text-sm leading-relaxed">
+            Building scalable applications and secure solutions. Passionate about full-stack development, 
+            machine learning, and contributing to open source.
           </p>
 
-const About = () => {
-  return (
-    <section id="about" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 md:px-8 lg:px-12 scroll-mt-16 sm:scroll-mt-20">
-      <div className="max-w-7xl mx-auto">
-        <SectionHeader
-          title="Who Am I?"
-          description="A developer who breaks things and (usually) fixes them"
-        />
-
-        {/* Bio Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="max-w-3xl mx-auto lg:mr-auto lg:ml-0 text-center lg:text-left mb-12 sm:mb-16"
-        >
-          <p className="text-zinc-300 text-sm sm:text-base md:text-lg leading-relaxed mb-4 sm:mb-6">
-            I'm a passionate <span className="text-arch font-semibold">Software Engineer</span> and{' '}
-            <span className="text-arch font-semibold">Cybersecurity Enthusiast</span> pursuing B.Tech in Computer Science 
-            with specialization in AI/ML at YCCE Nagpur.
-          </p>
-          <p className="text-zinc-400 text-sm sm:text-base leading-relaxed mb-4 sm:mb-6">
-            I love building scalable web applications and exploring cybersecurity challenges. 
-            My expertise spans full-stack development, machine learning, and creating secure, 
-            user-centric solutions that make a real impact.
-          </p>
-          <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
-            When I'm not coding, you'll find me solving algorithmic problems, contributing to open source, 
-            or exploring the latest in tech and security.
-          </p>
-
-          {/* Resume Button with bouncy effect */}
+          {/* Resume Button */}
           <motion.a
             href={PERSONAL_INFO.resumeLink}
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-8 min-h-[44px] mt-8 bg-arch/10 border border-arch text-arch rounded-lg font-medium text-sm sm:text-base hover:bg-arch/20 transition-bouncy hover-bounce w-full sm:w-auto"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 mt-6 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-lg font-medium text-sm hover:bg-emerald-500/20 hover:border-emerald-500/50 transition-all"
           >
-            <FiDownload />
+            <FiDownload size={16} />
             Download Resume
           </motion.a>
         </motion.div>
 
-        {/* Stats Grid - responsive columns with irregular gap */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
+        {/* Stats Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
           {STAT_ITEMS.map((stat, index) => (
             <StatCard key={index} stat={stat} index={index} />
           ))}

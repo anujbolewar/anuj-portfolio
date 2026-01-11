@@ -13,6 +13,12 @@ const Navigation = ({ scrollToSection: lenisScrollToSection }) => {
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMac, setIsMac] = useState(false);
+
+  // Detect macOS
+  useEffect(() => {
+    setIsMac(navigator.platform.toUpperCase().indexOf('MAC') >= 0);
+  }, []);
 
   /**
    * Handle scroll events to update active section and navbar state
@@ -116,13 +122,13 @@ const Navigation = ({ scrollToSection: lenisScrollToSection }) => {
             : 'bg-transparent'
         }`}
       >
-        <nav className="container-page">
-          <div className="flex items-center justify-between h-20">
+        <nav className="px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
+          <div className="flex items-center justify-between h-16 sm:h-20">
             {/* Logo */}
             <motion.a
               href="#home"
               onClick={(e) => handleNavClick(e, '#home')}
-              className="font-mono text-lg font-semibold text-arch hover:text-accent transition-colors cursor-pointer"
+              className="font-mono text-base sm:text-lg font-semibold text-arch hover:text-accent transition-colors cursor-pointer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -174,9 +180,24 @@ const Navigation = ({ scrollToSection: lenisScrollToSection }) => {
                 ))}
               </div>
 
+              {/* Command Palette Shortcut - Docs style */}
+              <div className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800/50 border border-slate-700/50 rounded-lg text-slate-400 text-xs font-medium">
+                <span className="text-slate-500">Search</span>
+                <div className="flex items-center gap-1 ml-2">
+                  <kbd className="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-[10px] min-w-0">
+                    {isMac ? '⌘' : '⊞'}
+                  </kbd>
+                  <kbd className="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-[10px] min-w-0">
+                    K
+                  </kbd>
+                </div>
+              </div>
+
               {/* Resume Button */}
               <motion.a
                 href={PERSONAL_INFO.resumeLink}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-black bg-cyan-500 rounded-lg hover:bg-cyan-400 transition-colors shadow-lg shadow-cyan-500/20"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -189,7 +210,7 @@ const Navigation = ({ scrollToSection: lenisScrollToSection }) => {
             {/* Mobile Menu Button */}
             <motion.button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden text-accent p-2"
+              className="lg:hidden text-accent p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center"
               aria-label="Toggle menu"
               whileTap={{ scale: 0.9 }}
             >
@@ -218,15 +239,15 @@ const Navigation = ({ scrollToSection: lenisScrollToSection }) => {
               initial="hidden"
               animate="visible"
               exit="hidden"
-              className="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-[#0a0a0a] border-l border-[#1a1a1a] shadow-2xl shadow-cyan-500/10 z-50 lg:hidden overflow-y-auto"
+              className="fixed top-0 right-0 bottom-0 w-full max-w-xs bg-[#0a0a0a] border-l border-[#1a1a1a] shadow-2xl shadow-cyan-500/10 z-50 lg:hidden overflow-y-auto"
             >
-              <div className="p-6">
+              <div className="p-5">
                 {/* Mobile Menu Header */}
-                <div className="flex items-center justify-between mb-8">
-                  <span className="font-mono text-lg font-semibold text-arch">anuj@arch:~$</span>
+                <div className="flex items-center justify-between mb-6">
+                  <span className="font-mono text-base font-semibold text-arch">anuj@arch:~$</span>
                   <button
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-accent p-2"
+                    className="text-accent p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center"
                     aria-label="Close menu"
                   >
                     <FiX size={24} />
@@ -234,18 +255,18 @@ const Navigation = ({ scrollToSection: lenisScrollToSection }) => {
                 </div>
 
                 {/* Mobile Navigation Links */}
-                <motion.ul className="space-y-4 mb-8">
+                <motion.ul className="space-y-1 mb-6">
                   {NAVIGATION_ITEMS.map((item) => (
                     <motion.li key={item.id} variants={menuItemVariants}>
                       <a
                         href={item.path}
                         onClick={(e) => handleNavClick(e, item.path)}
-                        className={`block text-lg font-medium transition-colors ${
-                          activeSection === item.id ? 'text-accent' : 'text-muted hover:text-accent'
+                        className={`flex items-center min-h-[48px] px-3 py-2 text-base font-medium rounded-lg transition-colors ${
+                          activeSection === item.id ? 'text-accent bg-cyan-500/10' : 'text-muted hover:text-accent hover:bg-slate-800/50'
                         }`}
                       >
                         {activeSection === item.id && (
-                          <span className="inline-block w-2 h-2 bg-accent rounded-full mr-3" />
+                          <span className="inline-block w-1.5 h-1.5 bg-accent rounded-full mr-3" />
                         )}
                         {item.label}
                       </a>
@@ -254,9 +275,9 @@ const Navigation = ({ scrollToSection: lenisScrollToSection }) => {
                 </motion.ul>
 
                 {/* Mobile Social Links */}
-                <motion.div variants={menuItemVariants} className="pt-6 border-t border-slate-700">
-                  <p className="text-xs uppercase tracking-wide text-muted mb-4">Connect</p>
-                  <div className="flex items-center gap-4 mb-6">
+                <motion.div variants={menuItemVariants} className="pt-5 border-t border-slate-700/50">
+                  <p className="text-xs uppercase tracking-wide text-muted mb-3">Connect</p>
+                  <div className="flex items-center gap-3 mb-5">
                     {socialLinkItems.map((social) => (
                       <a
                         key={social.label}
@@ -264,9 +285,9 @@ const Navigation = ({ scrollToSection: lenisScrollToSection }) => {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={social.label}
-                        className="text-muted hover:text-accent transition-colors"
+                        className="text-muted hover:text-accent transition-colors p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-slate-800/50"
                       >
-                        <social.icon size={24} />
+                        <social.icon size={22} />
                       </a>
                     ))}
                   </div>
@@ -274,11 +295,12 @@ const Navigation = ({ scrollToSection: lenisScrollToSection }) => {
                   {/* Mobile Resume Button */}
                   <a
                     href={PERSONAL_INFO.resumeLink}
-                    download
-                    className="flex items-center justify-center gap-2 w-full px-4 py-3 text-sm font-medium text-surface bg-accent rounded-lg hover:bg-arch transition-colors"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 w-full px-4 py-3 min-h-[48px] text-sm font-medium text-black bg-cyan-500 rounded-lg hover:bg-cyan-400 transition-colors shadow-lg shadow-cyan-500/20"
                   >
-                    <FiDownload size={16} />
-                    Download Resume
+                    <FiDownload size={18} />
+                    Open Resume
                   </a>
                 </motion.div>
               </div>

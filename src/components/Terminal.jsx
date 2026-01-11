@@ -7,6 +7,7 @@ import {
   getCommandSuggestions,
   getAvailableCommands,
 } from '../utils/terminalCommands';
+import DigitalGlobe from './DigitalGlobe';
 
 /**
  * Terminal Component - Interactive Linux-style terminal
@@ -177,68 +178,60 @@ const Terminal = () => {
   };
 
   return (
-    <section id="terminal" className="section-spacing relative overflow-hidden">
-      {/* Background Decoration */}
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
-
-      <div className="container-page relative z-10">
+    <section id="terminal" className="py-8 px-4">
+      <div className="max-w-6xl mx-auto">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-12 text-center"
+          className="mb-6 text-center"
         >
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-            <span className="text-gradient-arch">Interactive Terminal</span>
+          <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">
+            Interactive Terminal
           </h2>
-          <p className="text-lg text-muted max-w-2xl mx-auto">
-            Explore my portfolio through a Linux-style terminal interface
+          <p className="text-sm text-gray-400">
+            Explore my portfolio through commands
           </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-arch to-accent rounded-full mx-auto mt-4" />
         </motion.div>
 
-        {/* Terminal Window */}
-        <motion.div
+        {/* Terminal + Globe Layout */}
+        <div className="flex flex-col lg:flex-row items-start justify-center gap-6 lg:gap-12">
+          {/* Terminal Window */}
+          <motion.div
           ref={terminalRef}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className={`mx-auto transition-all duration-300 ${
-            isFullscreen ? 'fixed inset-4 z-50 max-w-none' : 'max-w-4xl'
+          className={`transition-all duration-300 flex-shrink-0 w-full ${
+            isFullscreen ? 'fixed inset-4 z-50 max-w-none' : 'lg:w-auto lg:max-w-3xl'
           }`}
         >
-          <div className="terminal overflow-hidden rounded-lg shadow-2xl">
+          <div className="bg-[#1a1a1a] border border-white/10 rounded-2xl overflow-hidden shadow-lg">
             {/* Terminal Header */}
-            <div className="terminal-header bg-[#0a0a0a]/90 backdrop-blur px-4 py-3 flex items-center justify-between border-b border-[#1a1a1a]">
+            <div className="bg-[#0f0f0f] px-4 py-3 flex items-center justify-between border-b border-white/5">
               <div className="flex items-center gap-2">
                 {/* Window Buttons */}
-                <motion.button
+                <button
                   onClick={toggleMinimize}
-                  whileHover={{ scale: 1.2 }}
-                  whileTap={{ scale: 0.9 }}
-                  className="w-3 h-3 rounded-full bg-yellow-500 hover:bg-yellow-400 transition-colors"
+                  className="w-3 h-3 rounded-full bg-red-500/80 hover:bg-red-500 active:scale-90 transition-all"
+                  aria-label="Close"
+                />
+                <button
+                  onClick={toggleMinimize}
+                  className="w-3 h-3 rounded-full bg-yellow-500/80 hover:bg-yellow-500 active:scale-90 transition-all"
                   aria-label="Minimize"
                 />
-                <motion.button
+                <button
                   onClick={toggleFullscreen}
-                  whileHover={{ scale: 1.2 }}
-                  whileTap={{ scale: 0.9 }}
-                  className="w-3 h-3 rounded-full bg-green-500 hover:bg-green-400 transition-colors"
+                  className="w-3 h-3 rounded-full bg-green-500/80 hover:bg-green-500 active:scale-90 transition-all"
                   aria-label="Maximize"
-                />
-                <motion.button
-                  whileHover={{ scale: 1.2 }}
-                  whileTap={{ scale: 0.9 }}
-                  className="w-3 h-3 rounded-full bg-red-500 hover:bg-red-400 transition-colors"
-                  aria-label="Close"
-                  onClick={() => setIsMinimized(true)}
                 />
               </div>
 
-              <div className="flex items-center gap-2 font-mono text-sm text-accent">
-                <FiTerminal size={16} />
-                <span>anuj@arch:~$</span>
+              <div className="flex items-center gap-2 font-mono text-xs text-gray-400">
+                <FiTerminal size={14} />
+                <span>terminal</span>
               </div>
 
               <div className="w-20" /> {/* Spacer for centering */}
@@ -258,17 +251,27 @@ const Terminal = () => {
                   <div
                     ref={outputRef}
                     onClick={() => inputRef.current?.focus()}
-                    className={`font-mono text-sm bg-black/95 backdrop-blur p-6 overflow-y-auto cursor-text ${
-                      isFullscreen ? 'h-[calc(100vh-8rem)]' : 'h-96'
+                    className={`font-mono text-xs bg-black/90 p-4 overflow-y-auto overflow-x-hidden cursor-text leading-relaxed ${
+                      isFullscreen ? 'h-[calc(100vh-8rem)]' : 'h-64 sm:h-80'
                     }`}
+                    style={{ WebkitOverflowScrolling: 'touch' }}
                   >
                     {/* Command History */}
                     {history.map((item, index) => (
-                      <div key={index} className="mb-4 group">
+                      <div key={index} className="mb-2 group">
                         {item.type === 'command' ? (
-                          <div className="flex items-start gap-2">
+                          <div className="flex items-center gap-2" style={{ height: '1.5rem' }}>
                             <span className="terminal-prompt select-none">visitor@anuj:~$</span>
-                            <span className="text-snow">{item.content}</span>
+                            <span className="text-snow" style={{
+                              fontFamily: "ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace",
+                              fontSize: '0.75rem',
+                              lineHeight: '1.5rem',
+                              height: '1.5rem',
+                              padding: 0,
+                              margin: 0,
+                              display: 'inline-flex',
+                              alignItems: 'center'
+                            }}>{item.content}</span>
                           </div>
                         ) : (
                           <div className="relative">
@@ -296,29 +299,40 @@ const Terminal = () => {
                     ))}
 
                     {/* Command Input */}
-                    <form onSubmit={handleSubmit} className="flex items-start gap-2">
+                    <form onSubmit={handleSubmit} className="flex items-center gap-2" style={{ height: '1.5rem' }}>
                       <span className="terminal-prompt select-none">visitor@anuj:~$</span>
-                      <div className="flex-1 relative">
+                      <div className="flex-1 flex items-center" style={{ height: '1.5rem' }}>
                         <input
                           ref={inputRef}
                           type="text"
                           value={input}
                           onChange={handleInputChange}
                           onKeyDown={handleKeyDown}
-                          className="w-full bg-transparent text-snow outline-none font-mono"
+                          className="w-full bg-transparent text-snow outline-none"
+                          style={{
+                            fontFamily: "ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace",
+                            fontSize: '0.75rem',
+                            lineHeight: '1.5rem',
+                            height: '1.5rem',
+                            padding: 0,
+                            margin: 0,
+                            border: 'none'
+                          }}
                           spellCheck="false"
                           autoComplete="off"
                           autoFocus
                         />
                         {/* Command Suggestion */}
                         {suggestion && input && (
-                          <span className="absolute left-0 top-0 text-muted pointer-events-none">
+                          <span className="absolute left-0 top-0 text-muted pointer-events-none" style={{
+                            fontFamily: "ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace",
+                            fontSize: '0.75rem',
+                            lineHeight: '1.5rem'
+                          }}>
                             {input}
                             <span className="opacity-50">{suggestion}</span>
                           </span>
                         )}
-                        {/* Blinking Cursor */}
-                        <span className="terminal-cursor" />
                       </div>
                     </form>
 
@@ -343,18 +357,26 @@ const Terminal = () => {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="mt-4 text-center text-sm text-muted font-mono"
+              transition={{ delay: 0.3 }}
+              className="mt-3 text-xs text-gray-500 font-mono px-1"
             >
-              <p>
-                Type <span className="text-arch">'help'</span> for commands •{' '}
-                <span className="text-arch">↑↓</span> for history •{' '}
-                <span className="text-arch">Tab</span> for suggestions •{' '}
-                <span className="text-arch">Ctrl+L</span> to clear
+              <p className="leading-relaxed">
+                Type <span className="text-emerald-400">'help'</span> for commands •{' '}
+                <span className="text-emerald-400 hidden sm:inline">↑↓</span>
+                <span className="text-emerald-400 sm:hidden">swipe</span> history •{' '}
+                <span className="text-emerald-400">Tab</span> suggestions
               </p>
             </motion.div>
           )}
         </motion.div>
+
+        {/* Digital Globe - Hidden in fullscreen mode */}
+        {!isFullscreen && (
+          <div className="hidden lg:flex items-center justify-center flex-shrink-0">
+            <DigitalGlobe />
+          </div>
+        )}
+      </div>
       </div>
     </section>
   );

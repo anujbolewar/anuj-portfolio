@@ -61,36 +61,36 @@ const StatCard = ({ stat, index }) => {
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 15 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
+      transition={{ duration: 0.4, delay: index * 0.08 }}
       whileHover={{ 
-        y: -5, 
-        boxShadow: '0 10px 40px rgba(23, 147, 209, 0.3)' 
+        y: -3, 
+        boxShadow: '0 4px 20px rgba(16, 185, 129, 0.15)' 
       }}
-      className="glass-card group relative overflow-hidden"
+      className="bg-[#0f0f0f] border border-white/5 rounded-xl p-4 group relative overflow-hidden hover:border-emerald-500/20 transition-all"
     >
-      {/* Background Glow Effect */}
+      {/* Subtle Background Glow */}
       <div 
-        className={`absolute inset-0 bg-gradient-to-br ${stat.color.replace('text-', 'from-')}/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500`} 
+        className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" 
       />
 
       <div className="relative z-10">
         {/* Icon */}
-        <div className="flex items-center justify-center mb-4">
+        <div className="flex items-center justify-center mb-3">
           <motion.div
-            whileHover={{ rotate: 360, scale: 1.1 }}
-            transition={{ duration: 0.5 }}
-            className={`p-3 rounded-lg bg-${stat.color.replace('text-', '')}/10 ${stat.color}`}
+            whileHover={{ rotate: 360, scale: 1.05 }}
+            transition={{ duration: 0.4 }}
+            className={`p-2 rounded-lg bg-emerald-500/10 ${stat.color}`}
           >
-            <Icon size={24} />
+            <Icon size={20} />
           </motion.div>
         </div>
 
         {/* Counter */}
-        <div className="text-center mb-2">
-          <h3 className={`text-4xl font-bold ${stat.color}`}>
+        <div className="text-center mb-1.5">
+          <h3 className={`text-3xl font-bold ${stat.color}`}>
             {count}
             {stat.suffix}
           </h3>
@@ -98,16 +98,16 @@ const StatCard = ({ stat, index }) => {
 
         {/* Label */}
         <div className="text-center">
-          <p className="text-white font-medium mb-1">{stat.label}</p>
-          <p className="text-xs text-zinc-500">{stat.description}</p>
+          <p className="text-white text-sm font-medium mb-0.5">{stat.label}</p>
+          <p className="text-[11px] text-zinc-500">{stat.description}</p>
         </div>
 
-        {/* Progress Bar */}
+        {/* Subtle Progress Bar */}
         <motion.div
           initial={{ width: 0 }}
           animate={isInView ? { width: '100%' } : { width: 0 }}
-          transition={{ duration: 1, delay: 0.5 + index * 0.1 }}
-          className={`absolute bottom-0 left-0 h-1 ${stat.color.replace('text-', 'bg-')}/50`}
+          transition={{ duration: 0.8, delay: 0.3 + index * 0.08 }}
+          className="absolute bottom-0 left-0 h-0.5 bg-emerald-500/30"
         />
       </div>
     </motion.div>

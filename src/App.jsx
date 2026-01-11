@@ -4,18 +4,13 @@ import { FiArrowUp, FiGithub, FiLinkedin, FiTwitter, FiHeart, FiCoffee } from 'r
 import { NAVIGATION_ITEMS, SOCIAL_LINKS, PERSONAL_INFO } from './utils/constants';
 import { useLenis } from './hooks/useLenis';
 import Navigation from './components/Navigation';
-import Hero from './components/Hero';
-import About from './components/About';
+import BentoDashboard from './components/BentoDashboard';
+import CommandPalette from './components/CommandPalette';
 
 // Lazy load below-fold components for better performance
-const Skills = lazy(() => import('./components/Skills'));
 const Projects = lazy(() => import('./components/Projects'));
-const Education = lazy(() => import('./components/Education'));
-const Experience = lazy(() => import('./components/Experience'));
-const ContributionGraph = lazy(() => import('./components/ContributionGraph'));
-const Thoughts = lazy(() => import('./components/Thoughts'));
 const Terminal = lazy(() => import('./components/Terminal'));
-const Contact = lazy(() => import('./components/Contact'));
+const ContributionGraph = lazy(() => import('./components/ContributionGraph'));
 
 /**
  * Loading fallback component
@@ -97,9 +92,7 @@ const ScrollToTop = ({ show, scrollToTop }) => {
  */
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const quickLinks = NAVIGATION_ITEMS.filter((item) =>
-    ['about', 'projects', 'skills', 'experience', 'contact'].includes(item.id)
-  );
+  const quickLinks = NAVIGATION_ITEMS;
 
   const socialLinks = [
     { icon: FiGithub, url: SOCIAL_LINKS.github, label: 'GitHub' },
@@ -392,50 +385,25 @@ function App() {
           {/* Navigation - Pass Lenis scroll function */}
           <Navigation scrollToSection={scrollToSection} />
 
-          {/* Hero Section - Full viewport height */}
-          <Hero />
+          {/* Command Palette - Fast navigation with Cmd/Win + K */}
+          <CommandPalette scrollToSection={scrollToSection} />
+
+          {/* Unified Bento Dashboard - All sections in one cohesive grid */}
+          <BentoDashboard />
 
           {/* Terminal Section - Interactive Command Line */}
           <Suspense fallback={<SectionLoader />}>
             <Terminal />
           </Suspense>
 
-          {/* Subtle Divider */}
-          <div className="container-page">
-            <div className="h-px bg-gradient-to-r from-transparent via-arch/30 to-transparent" />
-          </div>
-
-          {/* Main Sections */}
-          <Suspense fallback={<SectionLoader />}>
-            <About />
-          </Suspense>
-
-          <Suspense fallback={<SectionLoader />}>
-            <Skills />
-          </Suspense>
-
+          {/* Projects Section - Showcase work */}
           <Suspense fallback={<SectionLoader />}>
             <Projects />
           </Suspense>
 
-          <Suspense fallback={<SectionLoader />}>
-            <Education />
-          </Suspense>
-
-          <Suspense fallback={<SectionLoader />}>
-            <Experience />
-          </Suspense>
-
+          {/* Contribution Graph */}
           <Suspense fallback={<SectionLoader />}>
             <ContributionGraph />
-          </Suspense>
-
-          <Suspense fallback={<SectionLoader />}>
-            <Thoughts />
-          </Suspense>
-
-          <Suspense fallback={<SectionLoader />}>
-            <Contact />
           </Suspense>
 
           {/* Footer */}

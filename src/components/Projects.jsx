@@ -69,7 +69,7 @@ const ProjectCard = ({ project, index }) => {
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="glass-card group relative overflow-hidden flex flex-col max-h-[400px] transition-bouncy"
+      className="glass-card group relative overflow-hidden flex flex-col rounded-2xl transition-bouncy"
       style={{
         transformStyle: "preserve-3d",
         perspective: 1000
@@ -83,8 +83,8 @@ const ProjectCard = ({ project, index }) => {
         }}
       />
 
-      {/* Compact Thumbnail - h-32 */}
-      <div className="relative h-32 overflow-hidden rounded-t-xl bg-gradient-to-br from-arch via-panel to-accent">
+      {/* Thumbnail - Responsive height */}
+      <div className="relative h-36 sm:h-32 overflow-hidden rounded-t-2xl bg-gradient-to-br from-arch via-panel to-accent">
         {/* Geometric Pattern */}
         <div className="absolute inset-0 opacity-10">
           <div
@@ -99,9 +99,9 @@ const ProjectCard = ({ project, index }) => {
         <div className="absolute inset-0 flex items-center justify-center">
           <motion.div
             whileHover={{ scale: 1.1 }}
-            className="w-16 h-16 rounded-xl glass flex items-center justify-center"
+            className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl glass flex items-center justify-center"
           >
-            <FiCode size={28} className="text-accent" />
+            <FiCode size={24} className="sm:w-7 sm:h-7 text-accent" />
           </motion.div>
         </div>
 
@@ -130,16 +130,16 @@ const ProjectCard = ({ project, index }) => {
         )}
       </div>
 
-      {/* Compact Content - p-4 */}
-      <div className="relative flex-1 flex flex-col p-4 space-y-3">
-        {/* Title & Meta in one line */}
+      {/* Content - Mobile-first padding */}
+      <div className="relative flex-1 flex flex-col p-4 sm:p-5 space-y-3">
+        {/* Title & Meta */}
         <div>
-          <div className="flex items-start justify-between gap-2 mb-1">
-            <h3 className="text-lg font-bold text-snow leading-tight group-hover:text-accent transition-colors line-clamp-1">
+          <div className="flex items-start justify-between gap-2 mb-1.5">
+            <h3 className="text-base sm:text-lg font-bold text-snow leading-tight group-hover:text-accent transition-colors line-clamp-1">
               {project.title}
             </h3>
           </div>
-          <div className="flex items-center gap-2 text-[10px]">
+          <div className="flex items-center gap-2 text-[10px] sm:text-xs">
             <span className="px-2 py-0.5 rounded bg-arch/20 text-arch font-medium">
               {project.category}
             </span>
@@ -147,8 +147,8 @@ const ProjectCard = ({ project, index }) => {
           </div>
         </div>
 
-        {/* Description - 2 lines max with line-clamp */}
-        <p className="text-sm text-muted leading-relaxed line-clamp-2">
+        {/* Description - Better line height for mobile */}
+        <p className="text-xs sm:text-sm text-muted leading-relaxed line-clamp-2">
           {project.description}
         </p>
 
@@ -187,17 +187,17 @@ const ProjectCard = ({ project, index }) => {
           </div>
         </div>
 
-        {/* Compact Action Buttons */}
+        {/* Action Buttons - Touch-friendly */}
         <div className="flex gap-2 pt-3 border-t border-slate-800/50 mt-auto">
           <motion.a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 bg-arch hover:bg-arch/80 text-white text-xs font-medium rounded-lg transition-colors"
+            className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[44px] bg-arch hover:bg-arch/80 text-white text-xs sm:text-sm font-medium rounded-lg transition-colors"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
-            <FiGithub size={14} />
+            <FiGithub size={16} />
             <span>Code</span>
           </motion.a>
 
@@ -206,11 +206,11 @@ const ProjectCard = ({ project, index }) => {
               href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 px-3 py-1.5 glass border border-accent text-accent hover:bg-accent/10 text-xs font-medium rounded-lg transition-colors"
+              className="flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[44px] glass border border-accent text-accent hover:bg-accent/10 text-xs sm:text-sm font-medium rounded-lg transition-colors"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
-              <FiExternalLink size={14} />
+              <FiExternalLink size={16} />
               <span>Demo</span>
             </motion.a>
           )}
@@ -247,7 +247,7 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="py-14 sm:py-16 md:py-18 lg:py-20 px-4 sm:px-6 md:px-8 relative overflow-hidden scroll-mt-16 sm:scroll-mt-20">
+    <section id="projects" className="py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden scroll-mt-16 sm:scroll-mt-20">
       {/* Background Decoration - hidden on mobile */}
       <div className="hidden lg:block absolute top-1/4 left-0 w-64 h-64 lg:w-96 lg:h-96 bg-arch/5 rounded-full blur-3xl" />
       <div className="hidden lg:block absolute bottom-1/4 right-0 w-64 h-64 lg:w-96 lg:h-96 bg-accent/5 rounded-full blur-3xl" />
@@ -260,9 +260,9 @@ const Projects = () => {
         viewport={{ once: true, margin: '-100px' }}
       >
         {/* Section Header - Casual & Personalized */}
-        <motion.div variants={itemVariants} className="mb-12 ml-2 sm:ml-4">
+        <motion.div variants={itemVariants} className="mb-8 sm:mb-12 ml-2">
           <div className="relative inline-block">
-            <h2 className="text-4xl sm:text-5xl font-bold mb-4">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-3">
               <span className="text-gradient-arch hover-bounce">Stuff I've Built</span>
             </h2>
             {/* Squiggly underline */}
@@ -285,14 +285,14 @@ const Projects = () => {
               />
             </svg>
           </div>
-          <p className="text-lg text-muted max-w-2xl mt-6">
+          <p className="text-base sm:text-lg text-muted max-w-2xl mt-4 sm:mt-6">
             Projects that actually work (most of the time). From ML models to full-stack apps.
           </p>
         </motion.div>
 
         {/* Filter Buttons - Horizontal scroll on mobile */}
-        <motion.div variants={itemVariants} className="mb-8 sm:mb-12">
-          <div className="flex gap-3 overflow-x-auto scrollbar-hide pb-2 sm:pb-0 sm:flex-wrap sm:justify-center -mx-4 px-4 sm:mx-0 sm:px-0">
+        <motion.div variants={itemVariants} className="mb-6 sm:mb-8">
+          <div className="flex gap-2.5 overflow-x-auto scrollbar-hide pb-2 sm:pb-0 sm:flex-wrap sm:justify-center -mx-4 px-4 sm:mx-0 sm:px-0">
             {categories.map((category) => {
               const isActive = category === activeFilter;
               return (
@@ -300,7 +300,7 @@ const Projects = () => {
                   key={category}
                   onClick={() => setActiveFilter(category)}
                   className={`
-                    flex-shrink-0 px-5 py-2.5 sm:px-6 sm:py-3 rounded-lg font-medium text-sm sm:text-base transition-all min-h-[44px]
+                    flex-shrink-0 px-4 py-2.5 sm:px-5 sm:py-3 rounded-lg font-medium text-sm transition-all min-h-[44px] whitespace-nowrap
                     ${
                       isActive
                         ? 'bg-arch text-white shadow-lg glow-arch'
@@ -312,7 +312,7 @@ const Projects = () => {
                 >
                   {category}
                   {isActive && category !== 'All' && (
-                    <span className="ml-2 px-2 py-0.5 text-xs bg-accent/20 rounded-full">
+                    <span className="ml-1.5 px-1.5 py-0.5 text-xs bg-accent/20 rounded-full">
                       {projectsData.filter((p) => p.category === category).length}
                     </span>
                   )}
@@ -322,7 +322,7 @@ const Projects = () => {
           </div>
         </motion.div>
 
-        {/* Projects Grid - Compact 3 columns */}
+        {/* Projects Grid - Mobile-first single column */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeFilter}
@@ -330,7 +330,7 @@ const Projects = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
           >
             {filteredProjects.length > 0 ? (
               filteredProjects.map((project, index) => (
@@ -352,13 +352,13 @@ const Projects = () => {
         {/* View All on GitHub */}
         <motion.div
           variants={itemVariants}
-          className="mt-16 text-center"
+          className="mt-12 sm:mt-16 text-center"
         >
           <motion.a
             href={SOCIAL_LINKS.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 w-full sm:w-auto px-6 py-3 sm:px-8 sm:py-4 min-h-[44px] bg-gradient-to-r from-arch to-accent text-white font-semibold text-sm sm:text-base rounded-lg group relative overflow-hidden"
+            className="inline-flex items-center justify-center gap-2 sm:gap-3 w-full sm:w-auto px-5 py-3 sm:px-8 sm:py-4 min-h-[48px] bg-gradient-to-r from-arch to-accent text-white font-semibold text-sm sm:text-base rounded-xl group relative overflow-hidden"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
@@ -370,10 +370,11 @@ const Projects = () => {
               transition={{ duration: 0.3 }}
             />
 
-            <span className="relative z-10 flex items-center gap-3">
-              <FiGithub size={24} />
-              View All Projects on GitHub
-              <FiExternalLink size={20} />
+            <span className="relative z-10 flex items-center gap-2 sm:gap-3">
+              <FiGithub size={20} className="sm:w-6 sm:h-6" />
+              <span className="hidden sm:inline">View All Projects on GitHub</span>
+              <span className="sm:hidden">All Projects on GitHub</span>
+              <FiExternalLink size={18} className="sm:w-5 sm:h-5" />
             </span>
           </motion.a>
         </motion.div>
@@ -381,28 +382,28 @@ const Projects = () => {
         {/* Project Stats */}
         <motion.div
           variants={itemVariants}
-          className="mt-16 glass-card"
+          className="mt-12 sm:mt-16 glass-card"
         >
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 text-center">
             <div>
-              <p className="text-3xl font-bold text-gradient-arch">{projectsData.length}</p>
-              <p className="text-sm text-muted mt-1">Total Projects</p>
+              <p className="text-2xl sm:text-3xl font-bold text-gradient-arch">{projectsData.length}</p>
+              <p className="text-xs sm:text-sm text-muted mt-1">Total Projects</p>
             </div>
             <div>
-              <p className="text-3xl font-bold text-green-400">
+              <p className="text-2xl sm:text-3xl font-bold text-green-400">
                 {projectsData.filter((p) => p.status === 'Completed').length}
               </p>
-              <p className="text-sm text-muted mt-1">Completed</p>
+              <p className="text-xs sm:text-sm text-muted mt-1">Completed</p>
             </div>
             <div>
-              <p className="text-3xl font-bold text-accent">
+              <p className="text-2xl sm:text-3xl font-bold text-accent">
                 {projectsData.filter((p) => p.featured).length}
               </p>
-              <p className="text-sm text-muted mt-1">Featured</p>
+              <p className="text-xs sm:text-sm text-muted mt-1">Featured</p>
             </div>
             <div>
-              <p className="text-3xl font-bold text-arch">{getCategories().length}</p>
-              <p className="text-sm text-muted mt-1">Categories</p>
+              <p className="text-2xl sm:text-3xl font-bold text-arch">{getCategories().length}</p>
+              <p className="text-xs sm:text-sm text-muted mt-1">Categories</p>
             </div>
           </div>
         </motion.div>
