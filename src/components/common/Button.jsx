@@ -2,9 +2,9 @@ const isExternal = (href) => /^https?:\/\//.test(href ?? "");
 
 const VARIANTS = {
   filled:
-    "btn-filled inline-flex min-h-[44px] items-center justify-center px-[22px] text-[17px] transition-opacity hover:opacity-90",
+    "btn-filled magnetic inline-flex min-h-[44px] items-center justify-center px-[22px] text-[17px] hover:opacity-90",
   "filled-sm":
-    "btn-filled inline-flex min-h-[32px] items-center justify-center px-4 text-[14px] transition-opacity hover:opacity-90",
+    "btn-filled magnetic inline-flex min-h-[32px] items-center justify-center px-4 text-[14px] hover:opacity-90",
   link: "inline-flex min-h-[44px] items-center text-[17px] text-accent hover:underline",
 };
 

@@ -24,5 +24,8 @@ export default defineConfig({
   build: {
     sourcemap: false,
     outDir: "dist",
+    // three.js (the hero chip) is one lazily loaded chunk of about 540 kB,
+    // 136 kB gzipped. It never blocks the first paint.
+    chunkSizeWarningLimit: 600,
   },
 });

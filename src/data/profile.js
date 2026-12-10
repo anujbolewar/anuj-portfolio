@@ -71,6 +71,21 @@ export const hero = {
   },
   primaryCta: { label: "See my work", target: "open-source" },
   secondaryCta: { label: "Download resume", href: person.resume },
+  // Interactive 3D processor beside the headline.
+  chip: {
+    lidText: "AB-01",
+    lidSub: "LINUX · AI · INFRA",
+    labels: {
+      lid: "Heat spreader",
+      die: "Silicon die",
+      substrate: "Substrate",
+      balls: "Solder balls",
+    },
+    explode: "Take it apart",
+    assemble: "Put it back",
+    caption: "Drag to rotate. Click to take it apart.",
+    alt: "An interactive 3D model of a processor chip. It can be rotated and taken apart into its heat spreader, silicon die, substrate and solder balls.",
+  },
 };
 
 export const highlights = [

@@ -59,7 +59,8 @@ const Highlights = () => (
               {...(/^https?:\/\//.test(item.href)
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
-              className="group block text-center"
+              className="tilt group block text-center"
+              data-tilt="14"
             >
               <span className="sr-only">{item.value}</span>
               <span

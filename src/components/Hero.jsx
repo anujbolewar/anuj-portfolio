@@ -3,6 +3,7 @@ import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { hero, person } from "../data/profile";
 import Badge from "./common/Badge";
 import Button from "./common/Button";
+import Hero3D from "./Hero3D";
 
 const EASE = [0.22, 1, 0.36, 1];
 // Hidden states use 0.01 rather than 0: browsers skip fully transparent text
@@ -76,6 +77,17 @@ const Hero = () => {
   const shrink = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
   const cueFade = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
 
+  // Below lg the chip sits under the text, so a fade tied to the whole hero
+  // would dim it before it is seen. Sink and fade on wide screens only.
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1024px)");
+    const update = () => setWide(media.matches);
+    update();
+    media.addEventListener?.("change", update);
+    return () => media.removeEventListener?.("change", update);
+  }, []);
+
   return (
     <section
       id="top"
@@ -83,11 +95,11 @@ const Hero = () => {
       className="relative flex min-h-[90vh] items-center overflow-hidden bg-bg px-6 pb-24 pt-[calc(52px+64px)] md:px-8"
     >
       <m.div
-        className="wrap-text"
-        style={reduce ? undefined : { y: sink, opacity: fade, scale: shrink }}
+        className="mx-auto grid w-full max-w-text items-center gap-12 lg:max-w-grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10"
+        style={reduce || !wide ? undefined : { y: sink, opacity: fade, scale: shrink }}
       >
         <m.div
-          className="flex flex-col items-center text-center"
+          className="flex flex-col items-center text-center lg:items-start lg:text-left"
           variants={column}
           initial={reduce ? false : "hidden"}
           animate="show"
@@ -105,7 +117,7 @@ const Hero = () => {
           <m.p variants={rise} className="t-caption mb-4 text-ink-2">
             {hero.eyebrow}
           </m.p>
-          <m.h1 variants={words} className="t-display">
+          <m.h1 variants={words} className="t-display lg:text-[68px]">
             {headline.map((item, index) => (
               <Fragment key={index}>
                 <m.span variants={word} className="inline-block">
@@ -125,7 +137,7 @@ const Hero = () => {
 
           <m.ul
             variants={rise}
-            className="mt-6 flex flex-wrap justify-center gap-3"
+            className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start"
           >
             {hero.chips.map((chip) => (
               <li key={chip.label}>
@@ -136,7 +148,7 @@ const Hero = () => {
 
           <m.div
             variants={rise}
-            className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2"
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 lg:justify-start"
           >
             <Button href={`#${hero.primaryCta.target}`}>
               {hero.primaryCta.label}
@@ -156,6 +168,14 @@ const Hero = () => {
             />
             {person.status}
           </m.p>
+        </m.div>
+
+        <m.div
+          initial={reduce ? false : { opacity: 0.01, scale: 0.92, y: 24 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
+        >
+          <Hero3D />
         </m.div>
       </m.div>
 

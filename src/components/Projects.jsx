@@ -38,7 +38,7 @@ const ProjectMedia = ({ project }) => {
   const Illustration = ILLUSTRATIONS[project.id];
   return (
     <figure>
-      <div className="overflow-hidden rounded-xl border border-hairline bg-bg-alt">
+      <div className="tilt overflow-hidden rounded-xl border border-hairline bg-bg-alt" data-tilt="5">
         <div className="flex h-8 items-center gap-1.5 border-b border-hairline px-3">
           {[0, 1, 2].map((dot) => (
             <span key={dot} className="h-2 w-2 rounded-full bg-chip" />
@@ -142,7 +142,7 @@ const Projects = () => (
       <ul className="grid gap-6 md:grid-cols-3">
         {otherWork.map((item) => (
           <Reveal as="li" key={item.name}>
-            <Card className="spotlight flex h-full flex-col p-6">
+            <Card className="spotlight tilt flex h-full flex-col p-6" data-tilt="8">
               <h4 className="text-[19px] font-semibold">{item.name}</h4>
               <p className="mt-1 flex-1 text-ink-2">{item.description}</p>
               <Button
