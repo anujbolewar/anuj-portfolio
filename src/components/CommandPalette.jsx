@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { nav, person, projects } from "../data/profile";
+import { STYLES } from "../hooks/useTheme";
 import Modal from "./common/Modal";
 
 const SECTIONS = [
@@ -24,7 +25,14 @@ const buildCommands = () => [
     href: `mailto:${person.email}`,
     sameTab: true,
   },
-  { id: "theme", label: "Switch theme", group: "Actions", action: "theme" },
+  { id: "theme", label: "Switch light / dark mode", group: "Actions", action: "theme" },
+  ...STYLES.map((item) => ({
+    id: `style-${item.id}`,
+    label: `Theme: ${item.label}`,
+    group: "Theme",
+    action: "style",
+    value: item.id,
+  })),
   { id: "terminal", label: "Open terminal", group: "Actions", action: "terminal" },
   ...projects.map((project) => ({
     id: `project-${project.id}`,
@@ -37,7 +45,13 @@ const buildCommands = () => [
   { id: "x", label: "X", group: "Social", href: person.x },
 ];
 
-const CommandPalette = ({ onClose, onNavigate, onToggleTheme, onOpenTerminal }) => {
+const CommandPalette = ({
+  onClose,
+  onNavigate,
+  onToggleTheme,
+  onSetStyle,
+  onOpenTerminal,
+}) => {
   const commands = useMemo(buildCommands, []);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -73,6 +87,7 @@ const CommandPalette = ({ onClose, onNavigate, onToggleTheme, onOpenTerminal }) 
     window.setTimeout(() => {
       if (command.section) onNavigate(command.section);
       else if (command.action === "theme") onToggleTheme();
+      else if (command.action === "style") onSetStyle(command.value);
       else if (command.action === "terminal") onOpenTerminal();
       else if (command.sameTab) window.location.href = command.href;
       else if (command.href)
@@ -100,7 +115,7 @@ const CommandPalette = ({ onClose, onNavigate, onToggleTheme, onOpenTerminal }) 
       label="Command palette"
       onClose={onClose}
       align="top"
-      className="glass-nav max-w-[560px] !bg-glass"
+      className="max-w-[560px]"
     >
       <input
         ref={inputRef}

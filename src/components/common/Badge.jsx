@@ -2,7 +2,7 @@
  * Small grey pill chip. Becomes a link when href is given.
  */
 const Badge = ({ href, className = "", children, ...props }) => {
-  const base = `inline-flex items-center rounded-pill bg-chip px-3 text-[16px] text-ink md:text-[14px] ${className}`;
+  const base = `inline-flex items-center chip rounded-pill px-3 text-[16px] text-ink md:text-[14px] ${className}`;
 
   if (href) {
     const external = /^https?:\/\//.test(href);

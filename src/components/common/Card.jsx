@@ -1,10 +1,10 @@
 /**
- * Surface for grouped content: card background, 18px radius, soft shadow in
- * light mode.
+ * Surface for grouped content. Background, border, shadow, radius and blur
+ * come from the active theme style (see .surface in index.css).
  */
 const Card = ({ as: Tag = "div", className = "", children, ...props }) => (
   <Tag
-    className={`rounded-card bg-card shadow-card ${className}`}
+    className={`surface ${className}`}
     {...props}
   >
     {children}

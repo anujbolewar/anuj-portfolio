@@ -25,7 +25,7 @@ const OpenSource = () => (
           <Reveal key={entry.id}>
             <Card
               as="article"
-              className="border border-hairline p-6 md:p-12 dark:border-transparent"
+              className="p-6 md:p-12"
             >
               <div className="flex flex-wrap items-center gap-3">
                 <h3 className="t-title mr-1">{entry.name}</h3>

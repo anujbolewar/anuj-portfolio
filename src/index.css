@@ -2,7 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design tokens. Light is the default; .dark is set on <html>. */
+/* Design tokens.
+   Minimal light is the default. <html> gets .dark for dark mode and
+   data-style="minimal|glass|neumorph|brutal" for the theme style.
+   The ".light" / " .dark" descendant selectors let /styleguide show both
+   modes side by side. */
 :root,
 .light {
   --bg: #ffffff;
@@ -13,9 +17,23 @@
   --hairline: rgba(0, 0, 0, 0.08);
   --accent: #0071e3;
   --accent-fill: #0071e3;
+  --on-accent: #ffffff;
   --chip: rgba(0, 0, 0, 0.05);
+  --chip-border: 1px solid transparent;
+  --chip-shadow: none;
   --glass: rgba(255, 255, 255, 0.72);
+  --sheet: #ffffff;
+  --card-border: 1px solid rgba(0, 0, 0, 0.08);
   --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --card-blur: none;
+  --btn-border: 0 solid transparent;
+  --btn-shadow: none;
+  --nav-border: 1px solid rgba(0, 0, 0, 0.08);
+  --nav-blur: saturate(180%) blur(20px);
+  --nav-shadow: none;
+  --radius-card: 18px;
+  --radius-pill: 980px;
+  --page-image: none;
   --nav-h: 52px;
   color-scheme: light;
 }
@@ -28,16 +46,224 @@
   --text-2: #a1a1a6;
   --hairline: rgba(255, 255, 255, 0.12);
   --accent: #2997ff;
+  /* White on #2997FF is only ~3:1, so filled buttons keep the deeper blue. */
+  --accent-fill: #0071e3;
+  --on-accent: #ffffff;
   --chip: rgba(255, 255, 255, 0.1);
+  --chip-border: 1px solid transparent;
+  --chip-shadow: none;
   --glass: rgba(22, 22, 23, 0.72);
+  --sheet: #000000;
+  --card-border: 1px solid transparent;
   --card-shadow: none;
+  --card-blur: none;
+  --btn-border: 0 solid transparent;
+  --btn-shadow: none;
+  --nav-border: 1px solid rgba(255, 255, 255, 0.12);
+  --nav-blur: saturate(180%) blur(20px);
+  --nav-shadow: none;
+  --radius-card: 18px;
+  --radius-pill: 980px;
+  --page-image: none;
   color-scheme: dark;
+}
+
+/* Glassmorphism: frosted, translucent panels over a soft colour field. */
+[data-style="glass"],
+[data-style="glass"] .light {
+  --bg: transparent;
+  --bg-alt: rgba(255, 255, 255, 0.35);
+  --card: rgba(255, 255, 255, 0.6);
+  --text: #1d1d1f;
+  --text-2: #4a4a52;
+  --hairline: rgba(0, 0, 0, 0.08);
+  --accent: #0062c4;
+  --accent-fill: #0062c4;
+  --on-accent: #ffffff;
+  --chip: rgba(255, 255, 255, 0.55);
+  --chip-border: 1px solid rgba(255, 255, 255, 0.75);
+  --chip-shadow: none;
+  --glass: rgba(255, 255, 255, 0.55);
+  --sheet: rgba(245, 247, 255, 0.94);
+  --card-border: 1px solid rgba(255, 255, 255, 0.75);
+  --card-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+  --card-blur: saturate(180%) blur(24px);
+  --btn-border: 0 solid transparent;
+  --btn-shadow: 0 4px 16px rgba(0, 98, 196, 0.25);
+  --nav-border: 1px solid rgba(255, 255, 255, 0.6);
+  --nav-blur: saturate(180%) blur(20px);
+  --nav-shadow: none;
+  --radius-card: 24px;
+  --radius-pill: 980px;
+  --page-image: radial-gradient(at 12% 8%, #c7d2fe 0, transparent 45%),
+    radial-gradient(at 88% 18%, #fbcfe8 0, transparent 42%),
+    radial-gradient(at 70% 70%, #a7f3d0 0, transparent 40%),
+    radial-gradient(at 20% 92%, #bae6fd 0, transparent 45%),
+    linear-gradient(#f5f7ff, #f5f7ff);
+}
+[data-style="glass"].dark,
+[data-style="glass"] .dark {
+  --bg: transparent;
+  --bg-alt: rgba(255, 255, 255, 0.03);
+  --card: rgba(255, 255, 255, 0.07);
+  --text: #f5f5f7;
+  --text-2: #b4b4bb;
+  --hairline: rgba(255, 255, 255, 0.14);
+  --accent: #7cbcff;
+  --accent-fill: #0071e3;
+  --on-accent: #ffffff;
+  --chip: rgba(255, 255, 255, 0.1);
+  --chip-border: 1px solid rgba(255, 255, 255, 0.14);
+  --chip-shadow: none;
+  --glass: rgba(20, 20, 28, 0.55);
+  --sheet: rgba(10, 10, 16, 0.94);
+  --card-border: 1px solid rgba(255, 255, 255, 0.14);
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --card-blur: saturate(180%) blur(24px);
+  --btn-border: 0 solid transparent;
+  --btn-shadow: 0 4px 16px rgba(0, 113, 227, 0.35);
+  --nav-border: 1px solid rgba(255, 255, 255, 0.12);
+  --nav-blur: saturate(180%) blur(20px);
+  --nav-shadow: none;
+  --radius-card: 24px;
+  --radius-pill: 980px;
+  --page-image: radial-gradient(at 12% 8%, #312e81 0, transparent 45%),
+    radial-gradient(at 88% 22%, #581c87 0, transparent 40%),
+    radial-gradient(at 70% 72%, #064e3b 0, transparent 40%),
+    radial-gradient(at 20% 92%, #0c4a6e 0, transparent 45%),
+    linear-gradient(#05060a, #05060a);
+}
+
+/* Neumorphism: one soft surface, shapes raised or pressed with paired shadows. */
+[data-style="neumorph"],
+[data-style="neumorph"] .light {
+  --bg: #e6e9ef;
+  --bg-alt: #e6e9ef;
+  --card: #e6e9ef;
+  --text: #2d3035;
+  --text-2: #55585e;
+  --hairline: rgba(0, 0, 0, 0.08);
+  --accent: #0058b0;
+  --accent-fill: #0058b0;
+  --on-accent: #ffffff;
+  --chip: transparent;
+  --chip-border: 1px solid transparent;
+  --chip-shadow: inset 2px 2px 5px #c4c7cc, inset -2px -2px 5px #ffffff;
+  --glass: rgba(230, 233, 239, 0.88);
+  --sheet: #e6e9ef;
+  --card-border: 1px solid transparent;
+  --card-shadow: 9px 9px 18px #c4c7cc, -9px -9px 18px #ffffff;
+  --card-blur: none;
+  --btn-border: 0 solid transparent;
+  --btn-shadow: 4px 4px 10px #c4c7cc, -4px -4px 10px #ffffff;
+  --nav-border: 1px solid transparent;
+  --nav-blur: saturate(140%) blur(12px);
+  --nav-shadow: 0 6px 14px #c4c7cc;
+  --radius-card: 28px;
+  --radius-pill: 980px;
+  --page-image: none;
+}
+[data-style="neumorph"].dark,
+[data-style="neumorph"] .dark {
+  --bg: #1f2228;
+  --bg-alt: #1f2228;
+  --card: #1f2228;
+  --text: #e8eaed;
+  --text-2: #a3a7ae;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --accent: #5aa9ff;
+  --accent-fill: #0071e3;
+  --on-accent: #ffffff;
+  --chip: transparent;
+  --chip-border: 1px solid transparent;
+  --chip-shadow: inset 2px 2px 5px #15171b, inset -2px -2px 5px #2b2f37;
+  --glass: rgba(31, 34, 40, 0.88);
+  --sheet: #1f2228;
+  --card-border: 1px solid transparent;
+  --card-shadow: 8px 8px 16px #15171b, -8px -8px 16px #2b2f37;
+  --card-blur: none;
+  --btn-border: 0 solid transparent;
+  --btn-shadow: 4px 4px 10px #15171b, -4px -4px 10px #2b2f37;
+  --nav-border: 1px solid transparent;
+  --nav-blur: saturate(140%) blur(12px);
+  --nav-shadow: 0 6px 14px #15171b;
+  --radius-card: 28px;
+  --radius-pill: 980px;
+  --page-image: none;
+}
+
+/* Neubrutalism: thick borders, hard offset shadows, flat bold colour. */
+[data-style="brutal"],
+[data-style="brutal"] .light {
+  --bg: #fffdf5;
+  --bg-alt: #c9f2e0;
+  --card: #ffffff;
+  --text: #000000;
+  --text-2: #3a3a3a;
+  --hairline: #000000;
+  --accent: #1d3fd8;
+  --accent-fill: #ffd84d;
+  --on-accent: #000000;
+  --chip: #ffffff;
+  --chip-border: 2px solid #000000;
+  --chip-shadow: none;
+  --glass: #fffdf5;
+  --sheet: #fffdf5;
+  --card-border: 2px solid #000000;
+  --card-shadow: 5px 5px 0 #000000;
+  --card-blur: none;
+  --btn-border: 2px solid #000000;
+  --btn-shadow: 3px 3px 0 #000000;
+  --nav-border: 2px solid #000000;
+  --nav-blur: none;
+  --nav-shadow: none;
+  --radius-card: 6px;
+  --radius-pill: 6px;
+  --page-image: none;
+}
+[data-style="brutal"].dark,
+[data-style="brutal"] .dark {
+  --bg: #121212;
+  --bg-alt: #1b1b1b;
+  --card: #1e1e1e;
+  --text: #f5f5f7;
+  --text-2: #c4c4c4;
+  --hairline: #f5f5f7;
+  --accent: #8ab4ff;
+  --accent-fill: #ffd84d;
+  --on-accent: #000000;
+  --chip: #1e1e1e;
+  --chip-border: 2px solid #f5f5f7;
+  --chip-shadow: none;
+  --glass: #121212;
+  --sheet: #121212;
+  --card-border: 2px solid #f5f5f7;
+  --card-shadow: 5px 5px 0 #ffd84d;
+  --card-blur: none;
+  --btn-border: 2px solid #f5f5f7;
+  --btn-shadow: 3px 3px 0 #f5f5f7;
+  --nav-border: 2px solid #f5f5f7;
+  --nav-blur: none;
+  --nav-shadow: none;
+  --radius-card: 6px;
+  --radius-pill: 6px;
+  --page-image: none;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: var(--nav-h);
+  }
+
+  /* Glassmorphism's colour field sits behind every section. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--page-image);
+    pointer-events: none;
   }
 
   body {
@@ -59,7 +285,7 @@
 
   ::selection {
     background: var(--accent-fill);
-    color: #fff;
+    color: var(--on-accent);
   }
 }
 
@@ -129,20 +355,61 @@
     @apply mx-auto w-full max-w-grid;
   }
 
-  /* Frosted glass: only for things that float above content. */
+  /* Floating bar. Frosted in Minimal and Glass; solid in the other styles. */
   .glass-nav {
     background: var(--glass);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    backdrop-filter: saturate(180%) blur(20px);
-    border-bottom: 1px solid var(--hairline);
+    -webkit-backdrop-filter: var(--nav-blur);
+    backdrop-filter: var(--nav-blur);
+    border-bottom: var(--nav-border);
+    box-shadow: var(--nav-shadow);
+  }
+
+  /* Cards, dialogs and popovers. */
+  .surface {
+    background: var(--card);
+    border: var(--card-border);
+    box-shadow: var(--card-shadow);
+    border-radius: var(--radius-card);
+    -webkit-backdrop-filter: var(--card-blur);
+    backdrop-filter: var(--card-blur);
+  }
+
+  .chip {
+    background: var(--chip);
+    border: var(--chip-border);
+    box-shadow: var(--chip-shadow);
+  }
+
+  .btn-filled {
+    background: var(--accent-fill);
+    color: var(--on-accent);
+    border: var(--btn-border);
+    box-shadow: var(--btn-shadow);
+    border-radius: var(--radius-pill);
   }
 
   .skip-link {
-    @apply fixed left-4 top-2 z-[100] -translate-y-20 rounded-pill bg-accent-fill px-5 py-3 text-white;
+    @apply fixed left-4 top-2 z-[100] -translate-y-20 rounded-pill bg-accent-fill px-5 py-3 text-on-accent;
   }
   .skip-link:focus {
     @apply translate-y-0;
   }
+}
+
+/* Neubrutalism type: heavier headlines, uppercase eyebrows. */
+[data-style="brutal"] .t-display,
+[data-style="brutal"] .t-headline {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+[data-style="brutal"] .t-caption {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+[data-style="brutal"] .btn-filled:hover {
+  opacity: 1;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--text);
 }
 
 /* Lenis smooth scroll */

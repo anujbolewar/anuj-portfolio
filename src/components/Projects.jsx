@@ -48,7 +48,7 @@ const ProjectTile = ({ project, flip }) => (
   <Reveal>
     <Card
       as="article"
-      className="grid items-center gap-10 border border-hairline p-6 md:grid-cols-2 md:gap-16 md:p-16 dark:border-transparent"
+      className="grid items-center gap-10 p-6 md:grid-cols-2 md:gap-16 md:p-16"
     >
       <div className={flip ? "md:order-2" : ""}>
         <h3 className="t-title">{project.name}</h3>
@@ -125,7 +125,7 @@ const Projects = () => (
       <ul className="grid gap-6 md:grid-cols-3">
         {otherWork.map((item) => (
           <Reveal as="li" key={item.name}>
-            <Card className="flex h-full flex-col border border-hairline p-6 dark:border-transparent">
+            <Card className="flex h-full flex-col p-6">
               <h4 className="text-[19px] font-semibold">{item.name}</h4>
               <p className="mt-1 flex-1 text-ink-2">{item.description}</p>
               <Button

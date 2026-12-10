@@ -21,7 +21,7 @@ npm run preview  # serve the build
 
 - **Content:** `src/data/profile.js` is the single source of truth. Sections, the terminal and the command palette all read from it. Edit text, links and lists there, not in components.
 - **Resume:** `public/Anuj_Bolewar_Resume.pdf`. Replace the file to update it.
-- **Design tokens:** CSS variables in `src/index.css` (light on `:root`, dark on `.dark`), mapped to Tailwind colours in `tailwind.config.js`. `/styleguide` shows every token and component in both themes.
+- **Design tokens and themes:** CSS variables in `src/index.css`, mapped to Tailwind in `tailwind.config.js`. Light/dark mode is the `.dark` class on `<html>`; the theme style is `data-style` on `<html>` (`minimal`, `glass`, `neumorph` or `brutal`), and each style defines both modes. Visitors pick a style from the layers icon in the nav (or the command palette), and both choices are remembered. The style list is `STYLES` in `src/hooks/useTheme.js`. `/styleguide` shows every token and component in both modes for the current style.
 - **Sections:** `src/components/`, in page order in `src/App.jsx`. Shared pieces are in `src/components/common/`.
 - **Project screenshots:** add `public/projects/fitquest.webp`, `katalyst.webp` and `secondbrain.webp` (1600 × 1000 px, 16:10). Each replaces its placeholder frame on the next build.
 - **SEO:** meta tags and JSON-LD are in `index.html`; `public/og.png` is the social preview image.

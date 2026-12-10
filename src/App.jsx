@@ -19,7 +19,7 @@ const CommandPalette = lazy(() => import("./components/CommandPalette"));
 
 const App = () => {
   const { scrollToSection, stopScroll, startScroll } = useLenis();
-  const { theme, toggle } = useTheme();
+  const { theme, toggle, style, setStyle } = useTheme();
   const [overlay, setOverlay] = useState(null); // "palette" | "terminal" | null
   const [menuOpen, setMenuOpen] = useState(false);
   const scrollLocked = useRef(false);
@@ -86,6 +86,8 @@ const App = () => {
       <Navigation
         theme={theme}
         onToggleTheme={toggle}
+        style={style}
+        onSelectStyle={setStyle}
         onLockScroll={setMenuOpen}
       />
 
@@ -109,6 +111,7 @@ const App = () => {
             onClose={closeOverlay}
             onNavigate={scrollToSection}
             onToggleTheme={toggle}
+            onSetStyle={setStyle}
             onOpenTerminal={openTerminal}
           />
         )}

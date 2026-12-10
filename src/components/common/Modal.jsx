@@ -53,7 +53,7 @@ const Modal = ({ label, onClose, align = "center", className = "", children }) =
         aria-modal="true"
         aria-label={label}
         data-lenis-prevent
-        className={`w-full overflow-hidden rounded-card border border-hairline bg-card shadow-2xl ${className}`}
+        className={`surface w-full overflow-hidden ${className}`}
       >
         {children}
       </div>

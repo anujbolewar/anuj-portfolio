@@ -13,6 +13,8 @@ export default {
         hairline: "var(--hairline)",
         accent: "var(--accent)",
         "accent-fill": "var(--accent-fill)",
+        "on-accent": "var(--on-accent)",
+        sheet: "var(--sheet)",
         chip: "var(--chip)",
         glass: "var(--glass)",
       },
@@ -29,8 +31,8 @@ export default {
         mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       borderRadius: {
-        card: "18px",
-        pill: "980px",
+        card: "var(--radius-card)",
+        pill: "var(--radius-pill)",
       },
       maxWidth: {
         text: "980px",

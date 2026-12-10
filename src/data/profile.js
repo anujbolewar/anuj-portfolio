@@ -72,9 +72,9 @@ export const highlights = [
   },
   { value: "5+", label: "Merged upstream PRs", href: LINKS.allPrs },
   {
-    value: "~13k req/s",
-    label: "FitQuest load test",
-    href: LINKS.fitquestCode,
+    value: "2 papers",
+    label: "Published on SSRN",
+    href: "#research",
   },
   {
     value: "Top 50",
@@ -138,7 +138,7 @@ export const projects = [
     stack: ["Kotlin", "FastAPI", "MongoDB", "AWS"],
     bullets: [
       "Runners claim map territory stored as H3 hexagonal cells.",
-      "JWT, bcrypt and rate limiting; load-tested at ~13,000 req/s with no high or medium OWASP ZAP alerts.",
+      "JWT, bcrypt and rate limiting; load-tested, with no high or medium OWASP ZAP alerts.",
       "On AWS EC2 Graviton with automatic HTTPS; co-authored paper.",
     ],
     demo: LINKS.fitquestDemo,

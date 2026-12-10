@@ -13,8 +13,9 @@ const Highlights = () => (
           <Reveal as="li" key={item.value} delay={index * 0.05}>
             <a
               href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(/^https?:\/\//.test(item.href)
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
               className="group block text-center"
             >
               <span className="block whitespace-nowrap text-[26px] font-bold leading-[1.1] tracking-[-0.01em] text-ink transition-colors group-hover:text-accent md:text-[clamp(32px,3.6vw,48px)]">

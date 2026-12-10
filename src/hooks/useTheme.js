@@ -1,39 +1,84 @@
 import { useCallback, useEffect, useState } from "react";
 
-const KEY = "theme";
+const MODE_KEY = "theme";
+const STYLE_KEY = "style";
 
-const readStored = () => {
+/** Theme styles. Each works in light and dark mode. */
+export const STYLES = [
+  {
+    id: "minimal",
+    label: "Minimal",
+    description: "Clean and quiet. The default.",
+  },
+  {
+    id: "glass",
+    label: "Glassmorphism",
+    description: "Frosted panels layered over colour.",
+  },
+  {
+    id: "neumorph",
+    label: "Neumorphism",
+    description: "Soft shapes raised from one surface.",
+  },
+  {
+    id: "brutal",
+    label: "Neubrutalism",
+    description: "Thick borders, hard shadows, flat colour.",
+  },
+];
+
+const STYLE_IDS = STYLES.map((style) => style.id);
+
+const read = (key) => {
   try {
-    const value = window.localStorage.getItem(KEY);
-    return value === "light" || value === "dark" ? value : null;
+    return window.localStorage.getItem(key);
   } catch {
     return null;
   }
 };
 
-const systemTheme = () =>
+const write = (key, value) => {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    /* storage unavailable: the choice lasts for this visit only */
+  }
+};
+
+const storedMode = () => {
+  const value = read(MODE_KEY);
+  return value === "light" || value === "dark" ? value : null;
+};
+
+const systemMode = () =>
   window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 
-const apply = (theme) => {
-  document.documentElement.classList.toggle("dark", theme === "dark");
+const storedStyle = () => {
+  const value = read(STYLE_KEY);
+  return STYLE_IDS.includes(value) ? value : "minimal";
 };
 
 /**
- * Follows the system setting until the visitor picks a theme, then
- * remembers the choice. The initial class is set by an inline script in
- * index.html so there is no flash before React mounts.
+ * Light/dark mode plus theme style. Mode follows the system setting until
+ * the visitor picks one; both choices are remembered. index.html applies
+ * them before React mounts so there is no flash.
  */
 export const useTheme = () => {
-  const [theme, setTheme] = useState(() => readStored() ?? systemTheme());
+  const [theme, setTheme] = useState(() => storedMode() ?? systemMode());
+  const [style, setStyleState] = useState(storedStyle);
 
   useEffect(() => {
-    apply(theme);
+    document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.dataset.style = style;
+  }, [style]);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = () => {
-      if (!readStored()) setTheme(systemTheme());
+      if (!storedMode()) setTheme(systemMode());
     };
     query.addEventListener("change", onChange);
     return () => query.removeEventListener("change", onChange);
@@ -42,16 +87,18 @@ export const useTheme = () => {
   const toggle = useCallback(() => {
     setTheme((current) => {
       const next = current === "dark" ? "light" : "dark";
-      try {
-        window.localStorage.setItem(KEY, next);
-      } catch {
-        /* storage unavailable: the choice lasts for this visit only */
-      }
+      write(MODE_KEY, next);
       return next;
     });
   }, []);
 
-  return { theme, toggle };
+  const setStyle = useCallback((next) => {
+    if (!STYLE_IDS.includes(next)) return;
+    write(STYLE_KEY, next);
+    setStyleState(next);
+  }, []);
+
+  return { theme, toggle, style, setStyle };
 };
 
 export default useTheme;

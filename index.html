@@ -66,7 +66,7 @@
       }
     </script>
 
-    <!-- Set the theme before first paint to avoid a flash. -->
+    <!-- Set light/dark mode and theme style before first paint to avoid a flash. -->
     <script>
       (function () {
         var theme = null;
@@ -77,6 +77,12 @@
           theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
         if (theme === "dark") document.documentElement.classList.add("dark");
+        var style = null;
+        try {
+          style = localStorage.getItem("style");
+        } catch (e) {}
+        if (["minimal", "glass", "neumorph", "brutal"].indexOf(style) === -1) style = "minimal";
+        document.documentElement.setAttribute("data-style", style);
       })();
     </script>
 

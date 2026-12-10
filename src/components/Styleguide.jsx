@@ -1,4 +1,5 @@
 import useTheme from "../hooks/useTheme";
+import ThemeMenu from "./ThemeMenu";
 import Badge from "./common/Badge";
 import Button from "./common/Button";
 import Card from "./common/Card";
@@ -13,6 +14,8 @@ const COLOURS = [
   ["hairline", "--hairline"],
   ["accent", "--accent"],
   ["accent-fill", "--accent-fill"],
+  ["on-accent", "--on-accent"],
+  ["sheet", "--sheet"],
   ["chip", "--chip"],
   ["glass", "--glass"],
 ];
@@ -27,7 +30,10 @@ const TYPE = [
 ];
 
 const Samples = () => (
-  <div className="bg-bg p-6 text-ink md:p-12">
+  <div
+    className="bg-bg p-6 text-ink md:p-12"
+    style={{ backgroundImage: "var(--page-image)" }}
+  >
     <SectionHeader
       eyebrow="Eyebrow"
       headline="Section headline"
@@ -81,21 +87,22 @@ const Samples = () => (
       </Card>
     </div>
 
-    <h3 className="t-caption mb-4 text-ink-2">Glass (nav only)</h3>
+    <h3 className="t-caption mb-4 text-ink-2">Nav bar</h3>
     <div className="glass-nav flex h-[52px] items-center rounded-xl px-6">
-      <span className="font-semibold">Glass bar</span>
+      <span className="font-semibold">Nav bar</span>
     </div>
   </div>
 );
 
 /** Renders every token and component in both themes, side by side. */
 const Styleguide = () => {
-  const { theme, toggle } = useTheme();
+  const { theme, toggle, style, setStyle } = useTheme();
   return (
     <main className="bg-bg text-ink">
       <div className="flex items-center justify-between p-6 md:px-12">
         <h1 className="t-title">Styleguide</h1>
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4">
+          <ThemeMenu style={style} onSelect={setStyle} />
           <Button variant="link" href="/">
             Back to site
           </Button>
