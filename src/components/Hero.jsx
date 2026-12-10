@@ -1,7 +1,8 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { FiCheckCircle } from "react-icons/fi";
 import { hero, person } from "../data/profile";
-import Badge from "./common/Badge";
+import { hostOf } from "../utils/links";
 import Button from "./common/Button";
 import Hero3D from "./Hero3D";
 
@@ -18,48 +19,6 @@ const words = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
 const word = {
   hidden: { opacity: 0.01, y: "0.35em" },
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
-};
-
-/** Types and deletes each phrase in turn. Static under reduced motion. */
-const TypingLine = ({ label, phrases }) => {
-  const reduce = useReducedMotion();
-  const [index, setIndex] = useState(0);
-  const [text, setText] = useState("");
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    if (reduce) return undefined;
-    const full = phrases[index];
-    let delay = deleting ? 22 : 45;
-    if (!deleting && text === full) delay = 1900;
-    if (deleting && text === "") delay = 350;
-
-    const timer = setTimeout(() => {
-      if (!deleting && text === full) setDeleting(true);
-      else if (deleting && text === "") {
-        setDeleting(false);
-        setIndex((current) => (current + 1) % phrases.length);
-      } else {
-        setText(
-          deleting ? full.slice(0, text.length - 1) : full.slice(0, text.length + 1)
-        );
-      }
-    }, delay);
-    return () => clearTimeout(timer);
-  }, [text, deleting, index, phrases, reduce]);
-
-  return (
-    <p className="min-h-[3.2em] font-mono text-[16px] leading-[1.6] text-ink-2 md:min-h-[1.6em] md:text-[15px]">
-      <span className="sr-only">
-        {label} {phrases.join("; ")}.
-      </span>
-      <span aria-hidden="true">
-        {label}{" "}
-        <span className="text-ink">{reduce ? phrases[0] : text}</span>
-        <span className="caret" />
-      </span>
-    </p>
-  );
 };
 
 const Hero = () => {
@@ -127,24 +86,39 @@ const Hero = () => {
               </Fragment>
             ))}
           </m.h1>
-          <m.p variants={rise} className="t-body-lg mt-6 max-w-prose text-ink-2">
-            {hero.sub}
-          </m.p>
-
-          <m.div variants={rise} className="mt-6">
-            <TypingLine label={hero.now.label} phrases={hero.now.phrases} />
+          <m.div variants={rise} className="mt-8 w-full max-w-[560px] text-left">
+            <h2 className="t-caption text-ink-2">{hero.proof.label}</h2>
+            <ul className="mt-3 divide-y divide-hairline border-y border-hairline">
+              {hero.proof.items.map((item) => {
+                const host = hostOf(item.href);
+                return (
+                  <li key={item.fact}>
+                    <a
+                      href={item.href}
+                      {...(host ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="group flex min-h-[52px] items-center gap-3 py-2.5"
+                    >
+                      <FiCheckCircle
+                        aria-hidden="true"
+                        className="shrink-0 text-[var(--success)]"
+                      />
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-semibold text-ink group-hover:text-accent">
+                          {item.fact}
+                        </span>
+                        <span className="block font-mono text-[13px] text-ink-2">
+                          {item.detail}
+                        </span>
+                      </span>
+                      <span className="shrink-0 font-mono text-[13px] text-ink-2 group-hover:text-accent">
+                        {host ? `${host} ↗` : "below ↓"}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </m.div>
-
-          <m.ul
-            variants={rise}
-            className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start"
-          >
-            {hero.chips.map((chip) => (
-              <li key={chip.label}>
-                <Badge href={chip.href}>{chip.label}</Badge>
-              </li>
-            ))}
-          </m.ul>
 
           <m.div
             variants={rise}

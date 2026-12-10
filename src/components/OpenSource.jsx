@@ -19,7 +19,7 @@ const OpenSource = () => (
     <div className="wrap-text">
       <SectionHeader
         eyebrow="Open source"
-        headline="Code merged where it matters."
+        headline="Merged pull requests and patches."
       />
 
       <div className="space-y-6">

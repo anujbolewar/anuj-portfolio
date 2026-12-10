@@ -1,6 +1,6 @@
 # Anuj Bolewar
 
-> Software engineer in Nagpur, India, building backend, full-stack and AI products from idea to production. Code merged into the Linux kernel, vLLM and OpenClaw. Graduating May 2027 (B.Tech Computer Science, AI/ML, YCCE Nagpur) and open to software engineer (SDE) roles, including remote.
+> Software engineer in Nagpur, India. Fix merged into the Linux kernel (CVE-2026-99510), PRs merged into vLLM and OpenClaw, two apps live on AWS. Graduating May 2027 (B.Tech Computer Science, AI/ML, YCCE Nagpur) and open to software engineer (SDE) roles, including remote.
 
 ## Open source
 

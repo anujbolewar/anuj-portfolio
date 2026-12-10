@@ -21,7 +21,7 @@ const Leadership = () => (
     <div className="wrap-text">
       <SectionHeader
         eyebrow="Leadership & awards"
-        headline="Leading and competing."
+        headline="Roles, awards and certifications."
       />
 
       <div className="grid gap-12 md:grid-cols-2 md:gap-16">

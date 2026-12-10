@@ -125,7 +125,7 @@ const Projects = () => (
     <div className="wrap-grid">
       <SectionHeader
         eyebrow="Projects"
-        headline="Built, deployed, measured."
+        headline="Live demos, source code and papers."
       />
 
       <div className="space-y-6">

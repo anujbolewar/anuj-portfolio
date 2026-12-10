@@ -6,7 +6,7 @@ import SectionHeader from "./common/SectionHeader";
 const Skills = () => (
   <Section id="skills">
     <div className="wrap-text">
-      <SectionHeader eyebrow="Skills" headline="What I work with." />
+      <SectionHeader eyebrow="Skills" headline="Languages and tools." />
       <dl className="space-y-8">
         {skills.map((row) => (
           <div

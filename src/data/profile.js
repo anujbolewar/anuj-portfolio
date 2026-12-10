@@ -12,6 +12,8 @@ const LINKS = {
     "https://patch.msgid.link/20260802-virtio-gpu-reclaim-vbufs-v2-1-5767fb860691@gmail.com",
   vllmPr: "https://github.com/vllm-project/vllm/pull/50867",
   openclaw: "https://github.com/openclaw/openclaw/pull",
+  openclawMerged:
+    "https://github.com/openclaw/openclaw/pulls?q=is%3Apr+author%3Aanujbolewar+is%3Amerged",
   allPrs: "https://github.com/pulls?q=author%3Aanujbolewar+is%3Apr",
   fitquestDemo: "https://app.16.176.89.134.nip.io",
   fitquestPaper: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7233140",
@@ -55,23 +57,26 @@ export const nav = [
 
 export const hero = {
   eyebrow: `${person.role} · ${person.location}`,
-  headline: "I build software that ships.",
-  sub: "Software engineer who takes products from idea to production: APIs, web apps and AI features. My code is merged into the Linux kernel, vLLM and OpenClaw.",
-  chips: [
-    { label: "Linux kernel · CVE-2026-99510", href: LINKS.cve },
-    { label: "vLLM · PR merged", href: LINKS.vllmPr },
-    { label: "HackNagpur 2.0 · Winner", href: "#about-leadership" },
-  ],
-  now: {
-    label: "Lately:",
-    phrases: [
-      "fixed a use-after-free in the Linux kernel",
-      "got an RMSNorm fix merged into vLLM",
-      "shipped an AI agent platform on AWS Bedrock",
-      "gave Claude Desktop a private memory over MCP",
+  headline: person.name,
+  // Each item is a fact with a link to where it can be checked.
+  proof: {
+    label: "Proof of work",
+    items: [
+      {
+        fact: "Fix merged into the Linux kernel",
+        detail: "CVE-2026-99510",
+        href: LINKS.kernelCommit,
+      },
+      { fact: "PR merged into vLLM", detail: "#50867", href: LINKS.vllmPr },
+      {
+        fact: "3 PRs merged into OpenClaw",
+        detail: "#120226 · #116987 · #116971",
+        href: LINKS.openclawMerged,
+      },
+      { fact: "2 apps live on AWS", detail: "FitQuest · katalyst", href: "#projects" },
     ],
   },
-  primaryCta: { label: "See my work", target: "projects" },
+  primaryCta: { label: "See projects", target: "projects" },
   secondaryCta: { label: "Download resume", href: person.resume },
   recruiterLink: { label: "Hiring? Read the 30-second version", target: "glance" },
   // Interactive 3D processor beside the headline.
@@ -149,9 +154,9 @@ export const openSource = [
 /** Exploded view of a software stack, bottom layer first. */
 export const stack = {
   eyebrow: "Exploded view",
-  headline: "Code at every layer.",
-  sub: "A modern software stack, taken apart. Scroll to separate the layers, or pick one to see what I've shipped there.",
-  workLabel: "My work:",
+  headline: "Where each contribution lands.",
+  sub: "A software stack, taken apart. Scroll to separate the layers, or pick one to see the merged work in it.",
+  workLabel: "Proof:",
   layers: [
     {
       id: "hardware",
@@ -481,13 +486,12 @@ export const glance = {
 };
 
 export const about = [
-  "I'm looking for software engineer (SDE) roles, building backend, full-stack and AI products, and I'm open to remote. I graduate in May 2027.",
-  "I ship to production, test against regressions and explain my work clearly.",
+  "Looking for software engineer (SDE) roles in backend, full-stack and AI products. Open to remote. Graduating May 2027.",
   `${education.degree} at ${education.school}, ${education.dates}. CGPA ${education.cgpa}.`,
 ];
 
 export const contact = {
-  headline: "Let's build something.",
+  headline: "Get in touch.",
   cta: "Email me",
 };
 
