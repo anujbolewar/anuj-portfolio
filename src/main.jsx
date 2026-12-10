@@ -1,108 +1,64 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
-import App from './App';
-import './index.css';
+import React, { lazy, Suspense } from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import { person } from "./data/profile";
+import "./index.css";
 
-/**
- * Error Boundary Component
- * Catches React errors and displays fallback UI
- */
+const Styleguide = lazy(() => import("./components/Styleguide"));
+
 class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
-    this.state = { hasError: false, error: null };
+    this.state = { failed: false };
   }
 
-  static getDerivedStateFromError(error) {
-    return { hasError: true, error };
+  static getDerivedStateFromError() {
+    return { failed: true };
   }
 
-  componentDidCatch(error, errorInfo) {
-    console.error('React Error:', error, errorInfo);
+  componentDidCatch(error, info) {
+    console.error(error, info);
   }
 
   render() {
-    if (this.state.hasError) {
-      return (
-        <div style={{
-          minHeight: '100vh',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: '#0a0e27',
-          color: '#e4e4e7',
-          fontFamily: 'Inter, system-ui, sans-serif',
-          padding: '2rem',
-          textAlign: 'center'
-        }}>
-          <div>
-            <h1 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '1rem', color: '#1793D1' }}>
-              Oops! Something went wrong
-            </h1>
-            <p style={{ color: '#71717a', marginBottom: '1.5rem' }}>
-              Don't worry, we're working on it. Please refresh the page.
-            </p>
-            <button
-              onClick={() => window.location.reload()}
-              style={{
-                padding: '0.75rem 2rem',
-                background: 'linear-gradient(to right, #1793D1, #00D9FF)',
-                color: 'white',
-                border: 'none',
-                borderRadius: '0.5rem',
-                fontSize: '1rem',
-                fontWeight: '600',
-                cursor: 'pointer',
-                transition: 'transform 0.2s'
-              }}
-              onMouseOver={(e) => e.target.style.transform = 'scale(1.05)'}
-              onMouseOut={(e) => e.target.style.transform = 'scale(1)'}
-            >
-              Refresh Page
-            </button>
-          </div>
-        </div>
-      );
-    }
-
-    return this.props.children;
+    if (!this.state.failed) return this.props.children;
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-bg px-6 text-center text-ink">
+        <h1 className="t-title">Something went wrong.</h1>
+        <p className="text-ink-2">
+          Reload the page, or email{" "}
+          <a className="text-accent" href={`mailto:${person.email}`}>
+            {person.email}
+          </a>
+          .
+        </p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="inline-flex min-h-[44px] items-center rounded-pill bg-accent-fill px-[22px] text-white"
+        >
+          Reload
+        </button>
+      </div>
+    );
   }
 }
 
-// Development console messages
-if (import.meta.env.DEV) {
-  console.log('%c🚀 Development Mode', 'color: #1793D1; font-size: 16px; font-weight: bold;');
-  console.log('%cReact StrictMode is enabled for better debugging', 'color: #00D9FF; font-size: 12px;');
-}
+const isStyleguide = window.location.pathname.replace(/\/$/, "") === "/styleguide";
 
-// Performance monitoring
-if (import.meta.env.PROD) {
-  console.log('%c⚡ Production Build', 'color: #1793D1; font-size: 16px; font-weight: bold;');
-  
-  // Log performance metrics
-  window.addEventListener('load', () => {
-    const perfData = performance.getEntriesByType('navigation')[0];
-    if (perfData) {
-      console.log(`%c📊 Load Time: ${Math.round(perfData.loadEventEnd - perfData.fetchStart)}ms`, 'color: #00D9FF; font-size: 12px;');
-    }
-  });
-}
+console.log(`${person.name} · ${person.role}`);
+console.log(`Source: ${person.github}/anuj-portfolio · press Ctrl/Cmd+K for the command palette`);
 
-// Get root element
-const rootElement = document.getElementById('root');
-
-if (!rootElement) {
-  throw new Error('Failed to find the root element. Make sure there is a div with id="root" in your HTML.');
-}
-
-// Render application
-ReactDOM.createRoot(rootElement).render(
+ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <ErrorBoundary>
-      <BrowserRouter>
+      {isStyleguide ? (
+        <Suspense fallback={null}>
+          <Styleguide />
+        </Suspense>
+      ) : (
         <App />
-      </BrowserRouter>
+      )}
     </ErrorBoundary>
   </React.StrictMode>
 );
