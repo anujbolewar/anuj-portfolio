@@ -1,55 +1,56 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+const isExternal = (href) => /^https?:\/\//.test(href ?? "");
+
+const VARIANTS = {
+  filled:
+    "inline-flex min-h-[44px] items-center justify-center rounded-pill bg-accent-fill px-[22px] text-[17px] text-white transition-opacity hover:opacity-90",
+  "filled-sm":
+    "inline-flex min-h-[32px] items-center justify-center rounded-pill bg-accent-fill px-4 text-[14px] text-white transition-opacity hover:opacity-90",
+  link: "inline-flex min-h-[44px] items-center text-[17px] text-accent hover:underline",
+};
 
 /**
- * Reusable Button Component
- * 
- * @component
- * @description A customizable button component with variants (primary, secondary, outline)
- * Includes hover animations and loading states
- * 
- * @param {Object} props
- * @param {string} props.variant - Button style variant: 'primary', 'secondary', 'outline'
- * @param {string} props.size - Button size: 'sm', 'md', 'lg'
- * @param {boolean} props.loading - Loading state
- * @param {boolean} props.disabled - Disabled state
- * @param {React.ReactNode} props.children - Button content
- * @param {React.ReactNode} props.icon - Optional icon component
- * @param {Function} props.onClick - Click handler
- * 
- * @example
- * <Button variant="primary" size="md" onClick={handleClick}>
- *   Click Me
- * </Button>
+ * Button or link. Variants: "filled" (accent pill), "filled-sm" (small pill)
+ * and "link" (plain text link with a chevron).
+ * Renders an <a> when href is given, otherwise a <button>.
  */
 const Button = ({
-  variant = 'primary',
-  size = 'md',
-  loading = false,
-  disabled = false,
+  variant = "filled",
+  href,
+  newTab,
+  className = "",
   children,
-  icon,
-  onClick,
-  className = '',
   ...props
 }) => {
-  // TODO: Implement button variants and styles
-  return (
-    <motion.button
-      whileHover={{ scale: disabled ? 1 : 1.05 }}
-      whileTap={{ scale: disabled ? 1 : 0.95 }}
-      onClick={onClick}
-      disabled={disabled || loading}
-      className={`btn btn-${variant} btn-${size} ${className}`}
-      {...props}
-    >
-      {loading ? 'Loading...' : (
-        <>
-          {icon && <span className="btn-icon">{icon}</span>}
-          {children}
-        </>
+  const classes = `${VARIANTS[variant] ?? VARIANTS.filled} ${className}`;
+  const content = (
+    <>
+      {children}
+      {variant === "link" && (
+        <span aria-hidden="true" className="ml-1">
+          ›
+        </span>
       )}
-    </motion.button>
+    </>
+  );
+
+  if (href) {
+    const external = newTab ?? isExternal(href);
+    return (
+      <a
+        href={href}
+        className={classes}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        {...props}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <button type="button" className={classes} {...props}>
+      {content}
+    </button>
   );
 };
 
