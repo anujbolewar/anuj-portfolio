@@ -41,7 +41,12 @@ export const useLenis = () => {
     const target = document.getElementById(id);
     if (!target) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: NAV_OFFSET, ...options });
+      // force: still scroll if Lenis is momentarily stopped by a closing overlay.
+      lenisRef.current.scrollTo(target, {
+        offset: NAV_OFFSET,
+        force: true,
+        ...options,
+      });
     } else {
       const top =
         target.getBoundingClientRect().top + window.scrollY + NAV_OFFSET;
