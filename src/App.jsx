@@ -117,10 +117,10 @@ const App = () => {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Highlights />
+        <ExplodedStack />
         <Glance />
         <Projects />
         <OpenSource />
-        <ExplodedStack />
         <Skills />
         <Research />
         <Leadership />
