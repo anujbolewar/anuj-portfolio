@@ -1,13 +1,21 @@
+import { existsSync, readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import path from "path";
+
+// Project screenshots are optional. Any public/projects/<id>.webp found at
+// build time replaces that project's placeholder frame.
+const projectsDir = fileURLToPath(new URL("./public/projects", import.meta.url));
+const projectImages = existsSync(projectsDir)
+  ? readdirSync(projectsDir)
+      .filter((file) => file.endsWith(".webp"))
+      .map((file) => file.replace(/\.webp$/, ""))
+  : [];
 
 export default defineConfig({
   plugins: [react()],
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
+  define: {
+    __PROJECT_IMAGES__: JSON.stringify(projectImages),
   },
   server: {
     open: false,
@@ -16,6 +24,5 @@ export default defineConfig({
   build: {
     sourcemap: false,
     outDir: "dist",
-    chunkSizeWarningLimit: 600,
   },
 });

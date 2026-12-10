@@ -3,13 +3,107 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Anuj's portfolio showcasing projects, skills, and experience." />
-    <meta name="theme-color" content="#0b1620" />
-    <title>Anuj | Portfolio</title>
-    <link rel="icon" type="image/png" href="/profile.jpg" />
+    <title>Anuj Bolewar – Backend & AI Engineer</title>
+    <meta
+      name="description"
+      content="Anuj Bolewar is a backend and AI engineer in Nagpur, India. Linux kernel, vLLM and OpenClaw contributor who builds AI agent platforms on AWS."
+    />
+    <meta name="author" content="Anuj Bolewar" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://bolewara.netlify.app/" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Anuj Bolewar" />
+    <meta property="og:title" content="Anuj Bolewar – Backend & AI Engineer" />
+    <meta
+      property="og:description"
+      content="Linux kernel, vLLM and OpenClaw contributor. I build AI agent platforms and backends that ship to production on AWS."
+    />
+    <meta property="og:url" content="https://bolewara.netlify.app/" />
+    <meta property="og:image" content="https://bolewara.netlify.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Anuj Bolewar – Backend & AI engineer. Linux kernel · vLLM · OpenClaw"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@Anuj_11_11" />
+    <meta name="twitter:title" content="Anuj Bolewar – Backend & AI Engineer" />
+    <meta
+      name="twitter:description"
+      content="Linux kernel, vLLM and OpenClaw contributor. I build AI agent platforms and backends that ship to production on AWS."
+    />
+    <meta name="twitter:image" content="https://bolewara.netlify.app/og.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Anuj Bolewar",
+        "jobTitle": "Backend & AI engineer",
+        "url": "https://bolewara.netlify.app/",
+        "image": "https://bolewara.netlify.app/profile.webp",
+        "email": "mailto:bolewara@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Nagpur",
+          "addressCountry": "IN"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Yeshwantrao Chavan College of Engineering (YCCE), Nagpur"
+        },
+        "sameAs": [
+          "https://github.com/anujbolewar",
+          "https://www.linkedin.com/in/anujbolewar",
+          "https://x.com/Anuj_11_11"
+        ]
+      }
+    </script>
+
+    <!-- Set the theme before first paint to avoid a flash. -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        if (theme === "dark") document.documentElement.classList.add("dark");
+      })();
+    </script>
+
+    <!-- Inter and JetBrains Mono are fallbacks for non-Apple devices; loaded without blocking render. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap"
+      />
+    </noscript>
   </head>
-  <body class="bg-surface text-snow">
+  <body>
     <div id="root"></div>
+    <noscript>
+      <p style="padding: 24px; font-family: sans-serif">
+        This site needs JavaScript. You can still read the
+        <a href="/Anuj_Bolewar_Resume.pdf">resume (PDF)</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
