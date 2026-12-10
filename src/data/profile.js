@@ -134,6 +134,63 @@ export const openSource = [
   },
 ];
 
+/** Exploded view of the stack AI runs on, bottom layer first. */
+export const stack = {
+  eyebrow: "Exploded view",
+  headline: "From silicon to agents.",
+  sub: "The stack AI runs on, taken apart. Scroll to separate the layers, or pick one to see what I've shipped there.",
+  workLabel: "My work:",
+  layers: [
+    {
+      id: "hardware",
+      name: "Hardware",
+      tag: "AWS Graviton",
+      detail: "CPUs, GPUs and USB devices such as the HackRF software-defined radio.",
+      work: "FitQuest runs on AWS EC2 Graviton (ARM) with automatic HTTPS.",
+      links: [{ label: "FitQuest", href: LINKS.fitquestCode }],
+    },
+    {
+      id: "drivers",
+      name: "Drivers",
+      tag: "CVE-2026-99510",
+      detail: "Kernel code that talks to devices: USB, graphics and virtual GPUs.",
+      work: "Fixed a 2014-era double free in the HackRF USB driver and wrote a virtio-gpu patch for a syzbot warning.",
+      links: [
+        { label: "CVE-2026-99510", href: LINKS.cve },
+        { label: "virtio-gpu patch v2", href: LINKS.virtioPatch },
+      ],
+    },
+    {
+      id: "kernel",
+      name: "Linux kernel",
+      tag: "mainline + 7 stable",
+      detail: "Memory, scheduling and the syscall boundary everything else sits on.",
+      work: "The HackRF fix is merged into mainline and backported to 7 stable branches.",
+      links: [{ label: "Commit", href: LINKS.kernelCommit }],
+    },
+    {
+      id: "runtime",
+      name: "Inference runtime",
+      tag: "vLLM #50867",
+      detail: "vLLM on PyTorch serves models across GPUs with tensor parallelism.",
+      work: "Fixed RMSNorm fusion sizing that broke tensor-parallel runs, with a regression test. Merged Aug 2026.",
+      links: [{ label: "PR #50867", href: LINKS.vllmPr }],
+    },
+    {
+      id: "agents",
+      name: "Agents & tools",
+      tag: "3 PRs · 2 platforms",
+      detail: "Agent frameworks, planners and memory layers built on the models.",
+      work: "Three merged OpenClaw PRs; built the katalyst agent platform and the SecondBrain MCP memory layer.",
+      links: [
+        { label: "OpenClaw #120226", href: `${LINKS.openclaw}/120226` },
+        { label: "katalyst", href: LINKS.katalystCode },
+        { label: "SecondBrain", href: LINKS.secondBrainCode },
+      ],
+    },
+  ],
+};
+
 /** Step-through explainer for the kernel fix. Simplified on purpose. */
 export const kernelFix = {
   eyebrow: "Inside the fix",
@@ -386,6 +443,7 @@ const profile = {
   nav,
   hero,
   highlights,
+  stack,
   kernelFix,
   openSource,
   moreContributions,

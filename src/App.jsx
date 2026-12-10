@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react"
 import { domAnimation, LazyMotion, MotionConfig } from "framer-motion";
 import About from "./components/About";
 import Contact from "./components/Contact";
+import ExplodedStack from "./components/ExplodedStack";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import Highlights from "./components/Highlights";
@@ -113,6 +114,7 @@ const App = () => {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Highlights />
+        <ExplodedStack />
         <OpenSource />
         <Projects />
         <Research />

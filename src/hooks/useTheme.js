@@ -6,9 +6,14 @@ const STYLE_KEY = "style";
 /** Theme styles. Each works in light and dark mode. */
 export const STYLES = [
   {
+    id: "brutal",
+    label: "Neubrutalism",
+    description: "Thick borders, hard shadows, flat colour. The default.",
+  },
+  {
     id: "minimal",
     label: "Minimal",
-    description: "Clean and quiet. The default.",
+    description: "Clean and quiet.",
   },
   {
     id: "glass",
@@ -20,12 +25,9 @@ export const STYLES = [
     label: "Neumorphism",
     description: "Soft shapes raised from one surface.",
   },
-  {
-    id: "brutal",
-    label: "Neubrutalism",
-    description: "Thick borders, hard shadows, flat colour.",
-  },
 ];
+
+export const DEFAULT_STYLE = "brutal";
 
 const STYLE_IDS = STYLES.map((style) => style.id);
 
@@ -55,7 +57,7 @@ const systemMode = () =>
 
 const storedStyle = () => {
   const value = read(STYLE_KEY);
-  return STYLE_IDS.includes(value) ? value : "minimal";
+  return STYLE_IDS.includes(value) ? value : DEFAULT_STYLE;
 };
 
 /**

@@ -1,5 +1,5 @@
-import { Fragment, useEffect, useState } from "react";
-import { m, useReducedMotion } from "framer-motion";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { hero, person } from "../data/profile";
 import Badge from "./common/Badge";
 import Button from "./common/Button";
@@ -64,83 +64,112 @@ const TypingLine = ({ label, phrases }) => {
 const Hero = () => {
   const reduce = useReducedMotion();
   const headline = hero.headline.split(" ");
+  const ref = useRef(null);
+
+  // As the page scrolls, the hero sinks, shrinks a little and fades.
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+  const sink = useTransform(scrollYProgress, [0, 1], [0, 260]);
+  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const shrink = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
+  const cueFade = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
 
   return (
     <section
       id="top"
-      className="flex min-h-[90vh] items-center bg-bg px-6 pb-20 pt-[calc(52px+64px)] md:px-8"
+      ref={ref}
+      className="relative flex min-h-[90vh] items-center overflow-hidden bg-bg px-6 pb-24 pt-[calc(52px+64px)] md:px-8"
     >
       <m.div
-        className="wrap-text flex flex-col items-center text-center"
-        variants={column}
-        initial={reduce ? false : "hidden"}
-        animate="show"
+        className="wrap-text"
+        style={reduce ? undefined : { y: sink, opacity: fade, scale: shrink }}
       >
-        <m.img
-          variants={rise}
-          src={person.photo}
-          alt={`Portrait of ${person.name}`}
-          width={96}
-          height={96}
-          decoding="async"
-          fetchpriority="high"
-          className="mb-8 h-24 w-24 rounded-full object-cover"
-        />
-        <m.p variants={rise} className="t-caption mb-4 text-ink-2">
-          {hero.eyebrow}
-        </m.p>
-        <m.h1 variants={words} className="t-display">
-          {headline.map((item, index) => (
-            <Fragment key={index}>
-              <m.span variants={word} className="inline-block">
-                {item}
-              </m.span>
-              {index < headline.length - 1 ? " " : null}
-            </Fragment>
-          ))}
-        </m.h1>
-        <m.p variants={rise} className="t-body-lg mt-6 max-w-prose text-ink-2">
-          {hero.sub}
-        </m.p>
-
-        <m.div variants={rise} className="mt-6">
-          <TypingLine label={hero.now.label} phrases={hero.now.phrases} />
-        </m.div>
-
-        <m.ul
-          variants={rise}
-          className="mt-6 flex flex-wrap justify-center gap-3"
-        >
-          {hero.chips.map((chip) => (
-            <li key={chip.label}>
-              <Badge href={chip.href}>{chip.label}</Badge>
-            </li>
-          ))}
-        </m.ul>
-
         <m.div
-          variants={rise}
-          className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2"
+          className="flex flex-col items-center text-center"
+          variants={column}
+          initial={reduce ? false : "hidden"}
+          animate="show"
         >
-          <Button href={`#${hero.primaryCta.target}`}>
-            {hero.primaryCta.label}
-          </Button>
-          <Button variant="link" href={hero.secondaryCta.href} newTab>
-            {hero.secondaryCta.label}
-          </Button>
-        </m.div>
-
-        <m.p
-          variants={rise}
-          className="mt-10 flex items-start gap-2 text-left text-[16px] text-ink-2 md:items-center"
-        >
-          <span
-            aria-hidden="true"
-            className="pulse-dot mt-[9px] h-2 w-2 shrink-0 rounded-full bg-[#30d158] md:mt-0"
+          <m.img
+            variants={rise}
+            src={person.photo}
+            alt={`Portrait of ${person.name}`}
+            width={96}
+            height={96}
+            decoding="async"
+            fetchpriority="high"
+            className="mb-8 h-24 w-24 rounded-full object-cover"
           />
-          {person.status}
-        </m.p>
+          <m.p variants={rise} className="t-caption mb-4 text-ink-2">
+            {hero.eyebrow}
+          </m.p>
+          <m.h1 variants={words} className="t-display">
+            {headline.map((item, index) => (
+              <Fragment key={index}>
+                <m.span variants={word} className="inline-block">
+                  {item}
+                </m.span>
+                {index < headline.length - 1 ? " " : null}
+              </Fragment>
+            ))}
+          </m.h1>
+          <m.p variants={rise} className="t-body-lg mt-6 max-w-prose text-ink-2">
+            {hero.sub}
+          </m.p>
+
+          <m.div variants={rise} className="mt-6">
+            <TypingLine label={hero.now.label} phrases={hero.now.phrases} />
+          </m.div>
+
+          <m.ul
+            variants={rise}
+            className="mt-6 flex flex-wrap justify-center gap-3"
+          >
+            {hero.chips.map((chip) => (
+              <li key={chip.label}>
+                <Badge href={chip.href}>{chip.label}</Badge>
+              </li>
+            ))}
+          </m.ul>
+
+          <m.div
+            variants={rise}
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2"
+          >
+            <Button href={`#${hero.primaryCta.target}`}>
+              {hero.primaryCta.label}
+            </Button>
+            <Button variant="link" href={hero.secondaryCta.href} newTab>
+              {hero.secondaryCta.label}
+            </Button>
+          </m.div>
+
+          <m.p
+            variants={rise}
+            className="mt-10 flex items-start gap-2 text-left text-[16px] text-ink-2 md:items-center"
+          >
+            <span
+              aria-hidden="true"
+              className="pulse-dot mt-[9px] h-2 w-2 shrink-0 rounded-full bg-[#30d158] md:mt-0"
+            />
+            {person.status}
+          </m.p>
+        </m.div>
       </m.div>
+
+      <m.a
+        href="#highlights"
+        aria-label="Scroll down"
+        style={reduce ? undefined : { opacity: cueFade }}
+        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[14px] text-ink-2 sm:flex"
+      >
+        <span className="scroll-mouse" aria-hidden="true">
+          <span className="scroll-wheel" />
+        </span>
+        Scroll
+      </m.a>
     </section>
   );
 };

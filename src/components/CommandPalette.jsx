@@ -5,6 +5,7 @@ import Modal from "./common/Modal";
 
 const SECTIONS = [
   ...nav.filter((item) => item.label !== "Work"),
+  { id: "stack", label: "Exploded view" },
   { id: "research", label: "Research" },
   { id: "about-leadership", label: "Leadership & awards" },
   { id: "skills", label: "Skills" },
