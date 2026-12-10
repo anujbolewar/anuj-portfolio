@@ -23,7 +23,8 @@ npm run preview  # serve the build
 - **Resume:** `public/Anuj_Bolewar_Resume.pdf`. Replace the file to update it.
 - **Design tokens and themes:** CSS variables in `src/index.css`, mapped to Tailwind in `tailwind.config.js`. Light/dark mode is the `.dark` class on `<html>`; the theme style is `data-style` on `<html>` (`minimal`, `glass`, `neumorph` or `brutal`), and each style defines both modes. Visitors pick a style from the layers icon in the nav (or the command palette), and both choices are remembered. The style list is `STYLES` in `src/hooks/useTheme.js`. `/styleguide` shows every token and component in both modes for the current style.
 - **Sections:** `src/components/`, in page order in `src/App.jsx`. Shared pieces are in `src/components/common/`.
-- **Project screenshots:** add `public/projects/fitquest.webp`, `katalyst.webp` and `secondbrain.webp` (1600 × 1000 px, 16:10). Each replaces its placeholder frame on the next build.
+- **Animations and demos:** the kernel-fix explainer is `src/components/KernelFix.jsx`; the FitQuest, katalyst and SecondBrain demos are in `src/components/illustrations/`. Their text lives in `profile.js` (`kernelFix` and each project's `illustration`). Every animation pauses off screen and is replaced by a static final state when the visitor's system asks for reduced motion.
+- **Project screenshots:** add `public/projects/fitquest.webp`, `katalyst.webp` and `secondbrain.webp` (1600 × 1000 px, 16:10). Each replaces that project's animated demo on the next build.
 - **SEO:** meta tags and JSON-LD are in `index.html`; `public/og.png` is the social preview image.
 
 Press Ctrl/Cmd+K for the command palette. The terminal opens from the footer link.

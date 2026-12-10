@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
-import { domAnimation, LazyMotion } from "framer-motion";
+import { domAnimation, LazyMotion, MotionConfig } from "framer-motion";
 import About from "./components/About";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -10,6 +10,7 @@ import Navigation from "./components/Navigation";
 import OpenSource from "./components/OpenSource";
 import Projects from "./components/Projects";
 import Research from "./components/Research";
+import ScrollProgress from "./components/ScrollProgress";
 import Skills from "./components/Skills";
 import useLenis from "./hooks/useLenis";
 import useTheme from "./hooks/useTheme";
@@ -43,6 +44,22 @@ const App = () => {
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, [scrollToSection]);
+
+  // Cards with .spotlight get a soft glow that follows the pointer.
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      return undefined;
+    }
+    const onMove = (event) => {
+      const card = event.target.closest?.(".spotlight");
+      if (!card) return;
+      const box = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${event.clientX - box.left}px`);
+      card.style.setProperty("--my", `${event.clientY - box.top}px`);
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+    return () => document.removeEventListener("pointermove", onMove);
+  }, []);
 
   // Cmd/Ctrl+K toggles the command palette.
   useEffect(() => {
@@ -79,6 +96,7 @@ const App = () => {
 
   return (
     <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -90,6 +108,7 @@ const App = () => {
         onSelectStyle={setStyle}
         onLockScroll={setMenuOpen}
       />
+      <ScrollProgress />
 
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
@@ -117,6 +136,7 @@ const App = () => {
         )}
         {overlay === "terminal" && <Terminal onClose={closeOverlay} />}
       </Suspense>
+      </MotionConfig>
     </LazyMotion>
   );
 };

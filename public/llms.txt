@@ -1,0 +1,21 @@
+# Anuj Bolewar
+
+> Backend and AI engineer in Nagpur, India. Linux kernel, vLLM and OpenClaw contributor who builds AI agent platforms and backends on AWS. Graduating May 2027 (B.Tech Computer Science, AI/ML, YCCE Nagpur) and open to AI agent, backend and cloud roles, including remote.
+
+## Open source
+
+- [Linux kernel: HackRF use-after-free fix, CVE-2026-99510](https://github.com/torvalds/linux/commit/6802ad4b6b267dda02209b5811edac7825c8a5f6): merged into mainline, backported to 7 stable branches, CVSS 7.0 (High)
+- [vLLM PR #50867](https://github.com/vllm-project/vllm/pull/50867): RMSNorm fusion fix for tensor-parallel runs, merged Aug 2026
+- [OpenClaw PRs](https://github.com/pulls?q=author%3Aanujbolewar+is%3Apr): #120226, #116987, #116971, all merged
+
+## Projects
+
+- [FitQuest](https://github.com/anujbolewar/Fit-quest): gamified running app (Kotlin, FastAPI, MongoDB, AWS); [paper](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7233140)
+- [katalyst](https://github.com/anujbolewar/katalyst): AI agent platform on AWS Bedrock; Capgemini AgentifAI Top 50
+- [SecondBrain](https://github.com/anujbolewar/AB-s_Second_Brain): MCP knowledge layer for AI tools; [paper](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7231823)
+
+## More
+
+- [Resume (PDF)](https://bolewara.netlify.app/Anuj_Bolewar_Resume.pdf)
+- [GitHub](https://github.com/anujbolewar)
+- [LinkedIn](https://www.linkedin.com/in/anujbolewar)

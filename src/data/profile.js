@@ -60,6 +60,15 @@ export const hero = {
     { label: "vLLM · PR merged", href: LINKS.vllmPr },
     { label: "HackNagpur 2.0 · Winner", href: "#about-leadership" },
   ],
+  now: {
+    label: "Lately:",
+    phrases: [
+      "fixed a use-after-free in the Linux kernel",
+      "got an RMSNorm fix merged into vLLM",
+      "shipped an AI agent platform on AWS Bedrock",
+      "gave Claude Desktop a private memory over MCP",
+    ],
+  },
   primaryCta: { label: "See my work", target: "open-source" },
   secondaryCta: { label: "Download resume", href: person.resume },
 };
@@ -125,6 +134,48 @@ export const openSource = [
   },
 ];
 
+/** Step-through explainer for the kernel fix. Simplified on purpose. */
+export const kernelFix = {
+  eyebrow: "Inside the fix",
+  title: "Anatomy of CVE-2026-99510",
+  intro:
+    "A simplified walk through the HackRF driver bug. The real diff is in the commit.",
+  pointerLabel: "HackRF driver → 4 URB pointers",
+  status: {
+    alloc: "in use",
+    freed: "freed",
+    double: "freed 2×",
+    fixed: "freed 1×",
+  },
+  steps: [
+    {
+      label: "Allocate",
+      state: "alloc",
+      text: "The driver allocates a set of URBs (USB request blocks) to stream samples from the radio.",
+      diagram: "driver holds 4 live URBs",
+    },
+    {
+      label: "Fail",
+      state: "freed",
+      text: "Setup fails partway. The error path frees the URBs, but the driver still points at them.",
+      diagram: "pointers now dangle",
+    },
+    {
+      label: "Free again",
+      state: "double",
+      text: "A second cleanup path frees the same URBs again. A double free like this can corrupt kernel memory, and this one had been in the driver since 2014.",
+      diagram: "same URBs freed twice",
+    },
+    {
+      label: "Fix",
+      state: "fixed",
+      text: "The fix makes the error path release each URB exactly once. Merged into mainline, backported to 7 stable branches, CVSS 7.0 (High).",
+      diagram: "each URB freed exactly once",
+    },
+  ],
+  link: { label: "Read the commit", href: LINKS.kernelCommit },
+};
+
 export const moreContributions = {
   label: "See all contributions on GitHub",
   href: LINKS.allPrs,
@@ -144,6 +195,12 @@ export const projects = [
     demo: LINKS.fitquestDemo,
     paper: LINKS.fitquestPaper,
     code: LINKS.fitquestCode,
+    illustration: {
+      caption:
+        "Illustration: a run claims H3 hex cells as it moves. Tap a cell to claim it yourself.",
+      alt: "Animated hex map where a runner's path claims hexagonal cells",
+      counterLabel: "cells claimed",
+    },
   },
   {
     id: "katalyst",
@@ -157,6 +214,21 @@ export const projects = [
     ],
     demo: LINKS.katalystDemo,
     code: LINKS.katalystCode,
+    illustration: {
+      caption:
+        "Illustration: one goal becomes a ranked plan that agents run in parallel, with model fallback.",
+      alt: "Animated agent pipeline: a goal becomes three ranked tasks run in parallel",
+      goal: "Plan a product launch",
+      tasks: ["Research the market", "Draft launch copy", "Review and score"],
+      models: ["Claude", "Nova", "Nova"],
+      fallback: { task: 2, to: "Claude" },
+      status: [
+        "waiting for a goal…",
+        "ranking tasks…",
+        "agents running in parallel…",
+        "plan complete",
+      ],
+    },
   },
   {
     id: "secondbrain",
@@ -170,6 +242,21 @@ export const projects = [
     ],
     paper: LINKS.secondBrainPaper,
     code: LINKS.secondBrainCode,
+    illustration: {
+      caption:
+        "Illustration: a question retrieves cited chunks from local notes.",
+      alt: "Animated search: a question retrieves three note chunks and a cited answer",
+      query: "What did I note about H3 indexing?",
+      searching: "searching 500+ notes…",
+      latency: "~150 ms",
+      results: [
+        { source: "notes/fitquest.md #3", score: 0.91 },
+        { source: "notes/geo-indexing.md #1", score: 0.84 },
+        { source: "notes/mongodb.md #7", score: 0.62 },
+      ],
+      answer:
+        "Territory is stored as H3 cells, so ownership checks are indexed lookups.",
+    },
   },
 ];
 
@@ -299,6 +386,7 @@ const profile = {
   nav,
   hero,
   highlights,
+  kernelFix,
   openSource,
   moreContributions,
   projects,

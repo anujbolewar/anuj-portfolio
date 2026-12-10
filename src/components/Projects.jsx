@@ -5,6 +5,15 @@ import Card from "./common/Card";
 import Reveal from "./common/Reveal";
 import Section from "./common/Section";
 import SectionHeader from "./common/SectionHeader";
+import AgentPipeline from "./illustrations/AgentPipeline";
+import HexClaim from "./illustrations/HexClaim";
+import RetrievalDemo from "./illustrations/RetrievalDemo";
+
+const ILLUSTRATIONS = {
+  fitquest: HexClaim,
+  katalyst: AgentPipeline,
+  secondbrain: RetrievalDemo,
+};
 
 // Filled in at build time from public/projects/*.webp (see vite.config.js).
 const AVAILABLE_IMAGES =
@@ -25,22 +34,30 @@ const ProjectMedia = ({ project }) => {
     );
   }
 
-  // Neutral device frame shown until a screenshot is added.
+  // Until a screenshot is added, show an animated illustration in a frame.
+  const Illustration = ILLUSTRATIONS[project.id];
   return (
-    <div
-      role="img"
-      aria-label={`${project.name} preview placeholder`}
-      className="overflow-hidden rounded-xl border border-hairline bg-bg-alt"
-    >
-      <div className="flex h-8 items-center gap-1.5 border-b border-hairline px-3">
-        {[0, 1, 2].map((dot) => (
-          <span key={dot} className="h-2 w-2 rounded-full bg-chip" />
-        ))}
+    <figure>
+      <div className="overflow-hidden rounded-xl border border-hairline bg-bg-alt">
+        <div className="flex h-8 items-center gap-1.5 border-b border-hairline px-3">
+          {[0, 1, 2].map((dot) => (
+            <span key={dot} className="h-2 w-2 rounded-full bg-chip" />
+          ))}
+        </div>
+        <div className="flex min-h-[220px] items-center bg-card p-4 md:p-5 lg:aspect-[16/10] lg:min-h-0">
+          {Illustration ? (
+            <Illustration illustration={project.illustration} />
+          ) : (
+            <span className="t-title mx-auto text-ink-2">{project.name}</span>
+          )}
+        </div>
       </div>
-      <div className="flex aspect-[16/10] items-center justify-center px-6">
-        <span className="t-title text-ink-2">{project.name}</span>
-      </div>
-    </div>
+      {project.illustration?.caption && (
+        <figcaption className="mt-3 text-[16px] text-ink-2 md:text-[14px]">
+          {project.illustration.caption}
+        </figcaption>
+      )}
+    </figure>
   );
 };
 
@@ -48,9 +65,9 @@ const ProjectTile = ({ project, flip }) => (
   <Reveal>
     <Card
       as="article"
-      className="grid items-center gap-10 p-6 md:grid-cols-2 md:gap-16 md:p-16"
+      className="spotlight grid items-center gap-10 p-6 md:grid-cols-2 md:gap-16 md:p-16"
     >
-      <div className={flip ? "md:order-2" : ""}>
+      <div className={`min-w-0 ${flip ? "md:order-2" : ""}`}>
         <h3 className="t-title">{project.name}</h3>
         <p className="t-body-lg mt-1 text-ink-2">{project.tagline}</p>
 
@@ -96,7 +113,7 @@ const ProjectTile = ({ project, flip }) => (
         </div>
       </div>
 
-      <div className={flip ? "md:order-1" : ""}>
+      <div className={`min-w-0 ${flip ? "md:order-1" : ""}`}>
         <ProjectMedia project={project} />
       </div>
     </Card>
@@ -125,7 +142,7 @@ const Projects = () => (
       <ul className="grid gap-6 md:grid-cols-3">
         {otherWork.map((item) => (
           <Reveal as="li" key={item.name}>
-            <Card className="flex h-full flex-col p-6">
+            <Card className="spotlight flex h-full flex-col p-6">
               <h4 className="text-[19px] font-semibold">{item.name}</h4>
               <p className="mt-1 flex-1 text-ink-2">{item.description}</p>
               <Button

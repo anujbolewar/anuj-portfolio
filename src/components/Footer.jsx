@@ -1,4 +1,7 @@
 import { person, site } from "../data/profile";
+
+const isMac =
+  typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 import Button from "./common/Button";
 
 const Footer = ({ onOpenTerminal }) => (
@@ -7,14 +10,20 @@ const Footer = ({ onOpenTerminal }) => (
       <p>
         © {new Date().getFullYear()} {person.name} · {site.footer}
       </p>
-      <Button
-        variant="link"
-        className="!text-[16px]"
-        onClick={onOpenTerminal}
-        aria-haspopup="dialog"
-      >
-        Try the terminal
-      </Button>
+      <div className="flex items-center gap-6">
+        <p className="hidden items-center gap-1.5 text-[14px] lg:flex">
+          Press <kbd>{isMac ? "⌘" : "Ctrl"}</kbd>
+          <kbd>K</kbd> for commands
+        </p>
+        <Button
+          variant="link"
+          className="!text-[16px]"
+          onClick={onOpenTerminal}
+          aria-haspopup="dialog"
+        >
+          Try the terminal
+        </Button>
+      </div>
     </div>
   </footer>
 );

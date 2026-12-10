@@ -2,6 +2,7 @@ import { moreContributions, openSource } from "../data/profile";
 import Badge from "./common/Badge";
 import Button from "./common/Button";
 import Card from "./common/Card";
+import KernelFix from "./KernelFix";
 import Reveal from "./common/Reveal";
 import Section from "./common/Section";
 import SectionHeader from "./common/SectionHeader";
@@ -23,10 +24,7 @@ const OpenSource = () => (
       <div className="space-y-6">
         {openSource.map((entry) => (
           <Reveal key={entry.id}>
-            <Card
-              as="article"
-              className="p-6 md:p-12"
-            >
+            <Card as="article" className="spotlight p-6 md:p-12">
               <div className="flex flex-wrap items-center gap-3">
                 <h3 className="t-title mr-1">{entry.name}</h3>
                 {entry.languages.map((language) => (
@@ -60,6 +58,9 @@ const OpenSource = () => (
             </Card>
           </Reveal>
         ))}
+        <Reveal>
+          <KernelFix />
+        </Reveal>
       </div>
 
       <p className="mt-10">

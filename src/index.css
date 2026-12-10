@@ -34,6 +34,9 @@
   --radius-card: 18px;
   --radius-pill: 980px;
   --page-image: none;
+  --danger: #d70015;
+  --danger-tint: rgba(215, 0, 21, 0.1);
+  --success: #248a3d;
   --nav-h: 52px;
   color-scheme: light;
 }
@@ -65,6 +68,9 @@
   --radius-card: 18px;
   --radius-pill: 980px;
   --page-image: none;
+  --danger: #ff6961;
+  --danger-tint: rgba(255, 105, 97, 0.16);
+  --success: #30d158;
   color-scheme: dark;
 }
 
@@ -388,11 +394,74 @@
     border-radius: var(--radius-pill);
   }
 
+  /* Pointer-following glow on cards. --mx/--my are set from App.jsx. */
+  .spotlight {
+    background-image: radial-gradient(
+      560px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--accent) var(--spot), transparent),
+      transparent 60%
+    );
+    transition: --spot 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .spotlight:hover {
+      --spot: 12%;
+      transform: translateY(-3px);
+    }
+  }
+
+  /* Empty part of a progress bar. */
+  .track {
+    background: color-mix(in srgb, var(--text) 10%, transparent);
+  }
+
+  /* Blinking text cursor. */
+  .caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: -0.18em;
+    background: var(--accent);
+    animation: caret-blink 1s steps(1) infinite;
+  }
+
+  /* "Available" dot in the hero: a soft ring that pulses outward. */
+  .pulse-dot {
+    box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.5);
+    animation: pulse-ring 2.4s ease-out infinite;
+  }
+
+  kbd {
+    @apply chip inline-flex min-w-[1.6em] items-center justify-center rounded-md px-1.5 font-mono text-[13px] text-ink;
+  }
+
   .skip-link {
     @apply fixed left-4 top-2 z-[100] -translate-y-20 rounded-pill bg-accent-fill px-5 py-3 text-on-accent;
   }
   .skip-link:focus {
     @apply translate-y-0;
+  }
+}
+
+@property --spot {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-ring {
+  70% {
+    box-shadow: 0 0 0 8px rgba(48, 209, 88, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(48, 209, 88, 0);
   }
 }
 

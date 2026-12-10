@@ -1,52 +1,148 @@
+import { Fragment, useEffect, useState } from "react";
+import { m, useReducedMotion } from "framer-motion";
 import { hero, person } from "../data/profile";
 import Badge from "./common/Badge";
 import Button from "./common/Button";
 
-const Hero = () => (
-  <section
-    id="top"
-    className="flex min-h-[90vh] items-center bg-bg px-6 pb-20 pt-[calc(52px+64px)] md:px-8"
-  >
-    <div className="wrap-text flex flex-col items-center text-center">
-      <img
-        src={person.photo}
-        alt={`Portrait of ${person.name}`}
-        width={96}
-        height={96}
-        decoding="async"
-        fetchpriority="high"
-        className="mb-8 h-24 w-24 rounded-full object-cover"
-      />
-      <p className="t-caption mb-4 text-ink-2">{hero.eyebrow}</p>
-      <h1 className="t-display">{hero.headline}</h1>
-      <p className="t-body-lg mt-6 max-w-prose text-ink-2">{hero.sub}</p>
+const EASE = [0.22, 1, 0.36, 1];
+// Hidden states use 0.01 rather than 0: browsers skip fully transparent text
+// when timing Largest Contentful Paint, which would delay it until the
+// animation ends.
+const column = { hidden: {}, show: { transition: { staggerChildren: 0.08 } } };
+const rise = {
+  hidden: { opacity: 0.01, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+};
+const words = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
+const word = {
+  hidden: { opacity: 0.01, y: "0.35em" },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+};
 
-      <ul className="mt-8 flex flex-wrap justify-center gap-3">
-        {hero.chips.map((chip) => (
-          <li key={chip.label}>
-            <Badge href={chip.href}>{chip.label}</Badge>
-          </li>
-        ))}
-      </ul>
+/** Types and deletes each phrase in turn. Static under reduced motion. */
+const TypingLine = ({ label, phrases }) => {
+  const reduce = useReducedMotion();
+  const [index, setIndex] = useState(0);
+  const [text, setText] = useState("");
+  const [deleting, setDeleting] = useState(false);
 
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2">
-        <Button href={`#${hero.primaryCta.target}`}>
-          {hero.primaryCta.label}
-        </Button>
-        <Button variant="link" href={hero.secondaryCta.href} newTab>
-          {hero.secondaryCta.label}
-        </Button>
-      </div>
+  useEffect(() => {
+    if (reduce) return undefined;
+    const full = phrases[index];
+    let delay = deleting ? 22 : 45;
+    if (!deleting && text === full) delay = 1900;
+    if (deleting && text === "") delay = 350;
 
-      <p className="mt-10 flex items-start gap-2 text-left text-[16px] text-ink-2 md:items-center">
-        <span
-          aria-hidden="true"
-          className="mt-[9px] h-2 w-2 shrink-0 rounded-full bg-[#30d158] md:mt-0"
+    const timer = setTimeout(() => {
+      if (!deleting && text === full) setDeleting(true);
+      else if (deleting && text === "") {
+        setDeleting(false);
+        setIndex((current) => (current + 1) % phrases.length);
+      } else {
+        setText(
+          deleting ? full.slice(0, text.length - 1) : full.slice(0, text.length + 1)
+        );
+      }
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [text, deleting, index, phrases, reduce]);
+
+  return (
+    <p className="min-h-[3.2em] font-mono text-[16px] leading-[1.6] text-ink-2 md:min-h-[1.6em] md:text-[15px]">
+      <span className="sr-only">
+        {label} {phrases.join("; ")}.
+      </span>
+      <span aria-hidden="true">
+        {label}{" "}
+        <span className="text-ink">{reduce ? phrases[0] : text}</span>
+        <span className="caret" />
+      </span>
+    </p>
+  );
+};
+
+const Hero = () => {
+  const reduce = useReducedMotion();
+  const headline = hero.headline.split(" ");
+
+  return (
+    <section
+      id="top"
+      className="flex min-h-[90vh] items-center bg-bg px-6 pb-20 pt-[calc(52px+64px)] md:px-8"
+    >
+      <m.div
+        className="wrap-text flex flex-col items-center text-center"
+        variants={column}
+        initial={reduce ? false : "hidden"}
+        animate="show"
+      >
+        <m.img
+          variants={rise}
+          src={person.photo}
+          alt={`Portrait of ${person.name}`}
+          width={96}
+          height={96}
+          decoding="async"
+          fetchpriority="high"
+          className="mb-8 h-24 w-24 rounded-full object-cover"
         />
-        {person.status}
-      </p>
-    </div>
-  </section>
-);
+        <m.p variants={rise} className="t-caption mb-4 text-ink-2">
+          {hero.eyebrow}
+        </m.p>
+        <m.h1 variants={words} className="t-display">
+          {headline.map((item, index) => (
+            <Fragment key={index}>
+              <m.span variants={word} className="inline-block">
+                {item}
+              </m.span>
+              {index < headline.length - 1 ? " " : null}
+            </Fragment>
+          ))}
+        </m.h1>
+        <m.p variants={rise} className="t-body-lg mt-6 max-w-prose text-ink-2">
+          {hero.sub}
+        </m.p>
+
+        <m.div variants={rise} className="mt-6">
+          <TypingLine label={hero.now.label} phrases={hero.now.phrases} />
+        </m.div>
+
+        <m.ul
+          variants={rise}
+          className="mt-6 flex flex-wrap justify-center gap-3"
+        >
+          {hero.chips.map((chip) => (
+            <li key={chip.label}>
+              <Badge href={chip.href}>{chip.label}</Badge>
+            </li>
+          ))}
+        </m.ul>
+
+        <m.div
+          variants={rise}
+          className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2"
+        >
+          <Button href={`#${hero.primaryCta.target}`}>
+            {hero.primaryCta.label}
+          </Button>
+          <Button variant="link" href={hero.secondaryCta.href} newTab>
+            {hero.secondaryCta.label}
+          </Button>
+        </m.div>
+
+        <m.p
+          variants={rise}
+          className="mt-10 flex items-start gap-2 text-left text-[16px] text-ink-2 md:items-center"
+        >
+          <span
+            aria-hidden="true"
+            className="pulse-dot mt-[9px] h-2 w-2 shrink-0 rounded-full bg-[#30d158] md:mt-0"
+          />
+          {person.status}
+        </m.p>
+      </m.div>
+    </section>
+  );
+};
 
 export default Hero;
