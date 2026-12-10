@@ -52,8 +52,8 @@ const storedMode = () => {
   return value === "light" || value === "dark" ? value : null;
 };
 
-const systemMode = () =>
-  window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+// Pure black is the house look; light mode is one click away.
+export const DEFAULT_MODE = "dark";
 
 const storedStyle = () => {
   const value = read(STYLE_KEY);
@@ -61,12 +61,12 @@ const storedStyle = () => {
 };
 
 /**
- * Light/dark mode plus theme style. Mode follows the system setting until
- * the visitor picks one; both choices are remembered. index.html applies
+ * Light/dark mode plus theme style. Dark (pure black) until the visitor
+ * picks a mode; both choices are remembered. index.html applies
  * them before React mounts so there is no flash.
  */
 export const useTheme = () => {
-  const [theme, setTheme] = useState(() => storedMode() ?? systemMode());
+  const [theme, setTheme] = useState(() => storedMode() ?? DEFAULT_MODE);
   const [style, setStyleState] = useState(storedStyle);
 
   useEffect(() => {
@@ -76,15 +76,6 @@ export const useTheme = () => {
   useEffect(() => {
     document.documentElement.dataset.style = style;
   }, [style]);
-
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => {
-      if (!storedMode()) setTheme(systemMode());
-    };
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-  }, []);
 
   const toggle = useCallback(() => {
     setTheme((current) => {
