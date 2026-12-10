@@ -85,7 +85,7 @@ const Highlights = () => (
 
       {/* Names a recruiter will recognise. Each is backed by a link below. */}
       <Reveal className="mt-16 border-t border-hairline pt-10">
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {trust.groups.map((group) => (
             <div key={group.label} className="text-center md:text-left">
               <p className="t-caption text-ink-2">{group.label}</p>

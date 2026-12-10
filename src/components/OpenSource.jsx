@@ -1,4 +1,4 @@
-import { moreContributions, openSource } from "../data/profile";
+import { moreContributions, openPrs, openSource, reviews } from "../data/profile";
 import Badge from "./common/Badge";
 import Button from "./common/Button";
 import Card from "./common/Card";
@@ -63,11 +63,51 @@ const OpenSource = () => (
         <Reveal>
           <KernelFix />
         </Reveal>
+
+        {/* Reviews of other people's pull requests. */}
+        <Reveal>
+          <Card as="article" className="spotlight p-6 md:p-12">
+            <p className="t-caption text-ink-2">{reviews.title}</p>
+            <h3 className="t-title mt-2">{reviews.headline}</h3>
+            <p className="mt-2 text-ink-2">{reviews.sub}</p>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {reviews.projects.map((project) => (
+                <li key={project.repo}>
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.count} reviewed in ${project.repo}`}
+                    className="chip inline-flex min-h-[36px] items-center gap-2 rounded-pill px-3 text-[15px] text-ink hover:text-accent"
+                  >
+                    {project.name}
+                    <span className="font-mono text-[13px] text-ink-2">
+                      {project.count}
+                    </span>
+                  </a>
+                </li>
+              ))}
+              <li className="inline-flex min-h-[36px] items-center px-1 text-[15px] text-ink-2">
+                {reviews.more}
+              </li>
+            </ul>
+            <p className="mt-6">
+              <Button variant="link" href={reviews.href}>
+                {reviews.linkLabel}
+              </Button>
+            </p>
+            <Evidence links={[{ href: reviews.href }]} />
+          </Card>
+        </Reveal>
       </div>
 
-      <p className="mt-10">
+      <p className="mt-10 text-ink-2">{openPrs.text}</p>
+      <p className="mt-2 flex flex-wrap gap-x-8">
         <Button variant="link" href={moreContributions.href}>
           {moreContributions.label}
+        </Button>
+        <Button variant="link" href={openPrs.href}>
+          {openPrs.linkLabel}
         </Button>
       </p>
     </div>

@@ -14,7 +14,15 @@ const LINKS = {
   openclaw: "https://github.com/openclaw/openclaw/pull",
   openclawMerged:
     "https://github.com/openclaw/openclaw/pulls?q=is%3Apr+author%3Aanujbolewar+is%3Amerged",
-  allPrs: "https://github.com/pulls?q=author%3Aanujbolewar+is%3Apr",
+  allPrs:
+    "https://github.com/search?q=author%3Aanujbolewar+is%3Apr+is%3Amerged+-user%3Aanujbolewar&type=pullrequests",
+  nextjsPr: "https://github.com/vercel/next.js/pull/96651",
+  opensquillaPr: "https://github.com/TokenRhythm/opensquilla/pull/957",
+  reviews:
+    "https://github.com/search?q=reviewed-by%3Aanujbolewar+-author%3Aanujbolewar+is%3Apr&type=pullrequests",
+  openPrs:
+    "https://github.com/search?q=author%3Aanujbolewar+is%3Apr+is%3Aopen+-user%3Aanujbolewar&type=pullrequests",
+  repos: "https://github.com/anujbolewar?tab=repositories",
   fitquestDemo: "https://app.16.176.89.134.nip.io",
   fitquestPaper: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7233140",
   fitquestCode: "https://github.com/anujbolewar/Fit-quest",
@@ -67,11 +75,17 @@ export const hero = {
         detail: "CVE-2026-99510",
         href: LINKS.kernelCommit,
       },
+      { fact: "PR merged into Next.js", detail: "#96651", href: LINKS.nextjsPr },
       { fact: "PR merged into vLLM", detail: "#50867", href: LINKS.vllmPr },
       {
         fact: "3 PRs merged into OpenClaw",
         detail: "#120226 · #116987 · #116971",
         href: LINKS.openclawMerged,
+      },
+      {
+        fact: "53 pull requests reviewed in 22 projects",
+        detail: "Next.js · vLLM · Dify · crewAI · OpenAI Agents SDK …",
+        href: LINKS.reviews,
       },
       { fact: "2 apps live on AWS", detail: "FitQuest · katalyst", href: "#projects" },
     ],
@@ -104,9 +118,19 @@ export const highlights = [
     // The linked page itself confirms the claim, so it gets a "Verify on" label.
     verifiable: true,
   },
-  { value: "5+", label: "Merged upstream PRs", href: LINKS.allPrs, verifiable: true },
+  {
+    value: "7 merged",
+    label: "Upstream: Linux, Next.js, vLLM, OpenClaw",
+    href: LINKS.allPrs,
+    verifiable: true,
+  },
+  {
+    value: "53 reviews",
+    label: "Pull requests reviewed in 22 projects",
+    href: LINKS.reviews,
+    verifiable: true,
+  },
   { value: "2 live apps", label: "Full-stack, deployed on AWS", href: "#projects" },
-  { value: "300+", label: "DSA problems solved", href: "#skills" },
 ];
 
 export const openSource = [
@@ -124,6 +148,16 @@ export const openSource = [
       { label: "CVE-2026-99510", href: LINKS.cve },
       { label: "virtio-gpu patch v2", href: LINKS.virtioPatch },
     ],
+  },
+  {
+    id: "nextjs",
+    name: "Next.js",
+    languages: ["TypeScript"],
+    problem:
+      "Repeated --require/--import flags in NODE_OPTIONS were corrupted when Next.js re-parsed them for forked workers: one preload was silently dropped, or the build crashed with MODULE_NOT_FOUND.",
+    work: "Made both flags repeatable in the argument parser and emitted one flag per value, with unit tests for both spellings, repeated --import and quoted values.",
+    result: "PR #96651, merged Sep 2026. Fixes issue #96582.",
+    links: [{ label: "PR #96651", href: LINKS.nextjsPr }],
   },
   {
     id: "vllm",
@@ -149,7 +183,58 @@ export const openSource = [
       { label: "PR #116971", href: `${LINKS.openclaw}/116971` },
     ],
   },
+  {
+    id: "opensquilla",
+    name: "opensquilla",
+    languages: ["Python"],
+    problem:
+      "The agent's apply_patch tool rejected patches whose context lines differed only by trailing spaces or tabs.",
+    work: "Exact match first, then a fallback that ignores trailing ASCII whitespace only. Indentation and real content differences still fail, and rejected patches leave files unchanged.",
+    result: "PR #957, merged Aug 2026. 51 targeted tests pass.",
+    links: [{ label: "PR #957", href: LINKS.opensquillaPr }],
+  },
 ];
+
+/** Pull requests reviewed in other people's projects (GitHub search, Dec 2026). */
+export const reviews = {
+  title: "Code review",
+  headline: "53 pull requests reviewed in 22 projects",
+  sub: "16 of them have since merged.",
+  href: LINKS.reviews,
+  linkLabel: "All reviews on GitHub",
+  projects: [
+    ["anomalyco/opencode", 11],
+    ["openai/openai-agents-python", 3],
+    ["langgenius/dify", 3],
+    ["crewAIInc/crewAI", 3],
+    ["mem0ai/mem0", 3],
+    ["browser-use/browser-use", 3],
+    ["vllm-project/vllm", 2],
+    ["infiniflow/ragflow", 2],
+    ["run-llama/llama_index", 2],
+    ["langflow-ai/langflow", 2],
+    ["deepset-ai/haystack", 2],
+    ["chroma-core/chroma", 2],
+    ["PrefectHQ/fastmcp", 2],
+    ["podman-container-tools/podman", 2],
+    ["vercel/next.js", 1],
+    ["ollama/ollama", 1],
+    ["langchain-ai/langgraph", 1],
+  ].map(([repo, count]) => ({
+    repo,
+    name: repo.split("/")[1],
+    count,
+    href: `https://github.com/${repo}/pulls?q=is%3Apr+reviewed-by%3Aanujbolewar`,
+  })),
+  more: "and 5 more",
+};
+
+/** Upstream pull requests still waiting for review. */
+export const openPrs = {
+  text: "26 more pull requests are open for review in vLLM, Next.js, Chroma, mem0, Ollama, Supabase and Podman.",
+  href: LINKS.openPrs,
+  linkLabel: "See open pull requests",
+};
 
 /** Exploded view of a software stack, bottom layer first. */
 export const stack = {
@@ -251,7 +336,7 @@ export const kernelFix = {
 };
 
 export const moreContributions = {
-  label: "See all contributions on GitHub",
+  label: "All merged pull requests on GitHub",
   href: LINKS.allPrs,
 };
 
@@ -336,21 +421,53 @@ export const projects = [
 
 export const otherWork = [
   {
+    name: "Agentic Knowledge Engine",
+    description:
+      "Multi-agent RAG with LangGraph orchestration, self-critique and citation-backed answers served over MCP.",
+    language: "Python",
+    href: "https://github.com/anujbolewar/Agentic-Knowledge-Engine",
+  },
+  {
+    name: "Linux fleet management",
+    description:
+      "Go agents on each machine report CPU and memory to a central control plane, with Prometheus and Grafana dashboards.",
+    language: "Go",
+    href: "https://github.com/anujbolewar/linux-fleet-management",
+  },
+  {
+    name: "kermux",
+    description:
+      "Manage a Linux server from the browser, with no agent or client software to install.",
+    language: "JavaScript",
+    href: "https://github.com/anujbolewar/kermux",
+    demo: "https://anujbolewar.github.io/kermux/",
+  },
+  {
     name: "CodeAB",
-    description: "Browser IDE",
+    description:
+      "Browser IDE: Monaco editor with tabs, a WebContainers terminal and an AI sidebar running on Ollama.",
+    language: "TypeScript",
     href: "https://github.com/anujbolewar/Code_AB",
   },
   {
-    name: "Help Desk",
-    description: "Help desk platform (MERN + WebSockets)",
-    href: "https://github.com/anujbolewar/Help-Desk",
+    name: "GoalFlow",
+    description:
+      "Real-time goal setting and tracking with approvals, progress analytics and AI insights.",
+    language: "TypeScript",
+    href: "https://github.com/anujbolewar/GoalFlow",
   },
   {
     name: "Cyber Shield",
-    description: "Hackathon NLP project",
-    href: "https://github.com/anujbolewar/Cyber_shield_hackathon",
+    description:
+      "Hackathon project: social media monitoring that flags threats and manages evidence with real-time alerts.",
+    language: "Python",
+    href: "https://github.com/anujbolewar/Cyber_shield",
+    demo: "https://cuberp.streamlit.app/",
   },
 ];
+
+export const allRepos = { label: "All repositories on GitHub", href: LINKS.repos };
+
 
 export const research = [
   { title: "FitQuest", venue: "SSRN", href: LINKS.fitquestPaper, link: "Paper" },
@@ -446,7 +563,11 @@ export const education = {
 /** Names a recruiter will recognise, each backed by a link elsewhere on the page. */
 export const trust = {
   groups: [
-    { label: "Code merged into", names: ["Linux kernel", "vLLM", "OpenClaw"] },
+    { label: "Code merged into", names: ["Linux kernel", "Next.js", "vLLM", "OpenClaw"] },
+    {
+      label: "Pull requests reviewed in",
+      names: ["Next.js", "vLLM", "Dify", "crewAI", "OpenAI Agents SDK", "LlamaIndex", "Ollama"],
+    },
     {
       label: "Recognised by",
       names: ["Capgemini AgentifAI · Top 50", "ET Genathon · Top 1%", "HackNagpur 2.0 · Winner"],
@@ -476,7 +597,7 @@ export const glance = {
     },
     {
       label: "Proof",
-      value: "Two live full-stack apps, merged PRs in the Linux kernel, vLLM and OpenClaw, 300+ DSA problems solved",
+      value: "Code merged into the Linux kernel, Next.js, vLLM and OpenClaw · 53 pull requests reviewed in 22 projects · two live full-stack apps · 300+ DSA problems solved",
     },
   ],
   resume: "Download resume (PDF)",
@@ -505,8 +626,11 @@ const profile = {
   kernelFix,
   openSource,
   moreContributions,
+  reviews,
+  openPrs,
   projects,
   otherWork,
+  allRepos,
   research,
   leadership,
   awards,

@@ -1,4 +1,4 @@
-import { otherWork, projects } from "../data/profile";
+import { allRepos, otherWork, projects } from "../data/profile";
 import Badge from "./common/Badge";
 import Button from "./common/Button";
 import Card from "./common/Card";
@@ -143,20 +143,30 @@ const Projects = () => (
         {otherWork.map((item) => (
           <Reveal as="li" key={item.name}>
             <Card className="spotlight tilt flex h-full flex-col p-6" data-tilt="8">
-              <h4 className="text-[19px] font-semibold">{item.name}</h4>
-              <p className="mt-1 flex-1 text-ink-2">{item.description}</p>
-              <Button
-                variant="link"
-                href={item.href}
-                className="mt-2"
-                aria-label={`${item.name} on GitHub`}
-              >
-                GitHub
-              </Button>
+              <div className="flex items-start justify-between gap-3">
+                <h4 className="text-[19px] font-semibold">{item.name}</h4>
+                {item.language && <Badge>{item.language}</Badge>}
+              </div>
+              <p className="mt-2 flex-1 text-ink-2">{item.description}</p>
+              <div className="mt-2 flex flex-wrap gap-x-6">
+                {item.demo && (
+                  <Button variant="link" href={item.demo} aria-label={`${item.name} live demo`}>
+                    Live demo
+                  </Button>
+                )}
+                <Button variant="link" href={item.href} aria-label={`${item.name} on GitHub`}>
+                  GitHub
+                </Button>
+              </div>
             </Card>
           </Reveal>
         ))}
       </ul>
+      <p className="mt-8">
+        <Button variant="link" href={allRepos.href}>
+          {allRepos.label}
+        </Button>
+      </p>
     </div>
   </Section>
 );
