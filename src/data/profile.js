@@ -26,7 +26,7 @@ const LINKS = {
 
 export const person = {
   name: "Anuj Bolewar",
-  role: "Backend & AI engineer",
+  role: "Software engineer",
   location: "Nagpur, India",
   email: "bolewara@gmail.com",
   github: "https://github.com/anujbolewar",
@@ -35,7 +35,7 @@ export const person = {
   resume: "/Anuj_Bolewar_Resume.pdf",
   photo: "/profile.webp",
   status:
-    "Graduating May 2027 · open to AI agent, backend and cloud roles, incl. remote",
+    "Graduating May 2027 · open to software engineer (SDE) roles, incl. remote",
 };
 
 export const site = {
@@ -46,17 +46,17 @@ export const site = {
 };
 
 export const nav = [
-  { id: "open-source", label: "Work" },
-  { id: "open-source", label: "Open source" },
   { id: "projects", label: "Projects" },
+  { id: "open-source", label: "Open source" },
+  { id: "skills", label: "Skills" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 
 export const hero = {
   eyebrow: `${person.role} · ${person.location}`,
-  headline: "I fix the infrastructure AI runs on.",
-  sub: "Linux kernel, vLLM and OpenClaw contributor. I build agent platforms and backends that ship to production on AWS.",
+  headline: "I build software that ships.",
+  sub: "Software engineer who takes products from idea to production: APIs, web apps and AI features. My code is merged into the Linux kernel, vLLM and OpenClaw.",
   chips: [
     { label: "Linux kernel · CVE-2026-99510", href: LINKS.cve },
     { label: "vLLM · PR merged", href: LINKS.vllmPr },
@@ -71,13 +71,13 @@ export const hero = {
       "gave Claude Desktop a private memory over MCP",
     ],
   },
-  primaryCta: { label: "See my work", target: "open-source" },
+  primaryCta: { label: "See my work", target: "projects" },
   secondaryCta: { label: "Download resume", href: person.resume },
   recruiterLink: { label: "Hiring? Read the 30-second version", target: "glance" },
   // Interactive 3D processor beside the headline.
   chip: {
     lidText: "AB-01",
-    lidSub: "LINUX · AI · INFRA",
+    lidSub: "SOFTWARE ENGINEER",
     labels: {
       lid: "Heat spreader",
       die: "Silicon die",
@@ -100,16 +100,8 @@ export const highlights = [
     verifiable: true,
   },
   { value: "5+", label: "Merged upstream PRs", href: LINKS.allPrs, verifiable: true },
-  {
-    value: "2 papers",
-    label: "Published on SSRN",
-    href: "#research",
-  },
-  {
-    value: "Top 50",
-    label: "Capgemini AgentifAI",
-    href: LINKS.katalystCode,
-  },
+  { value: "2 live apps", label: "Full-stack, deployed on AWS", href: "#projects" },
+  { value: "300+", label: "DSA problems solved", href: "#skills" },
 ];
 
 export const openSource = [
@@ -154,11 +146,11 @@ export const openSource = [
   },
 ];
 
-/** Exploded view of the stack AI runs on, bottom layer first. */
+/** Exploded view of a software stack, bottom layer first. */
 export const stack = {
   eyebrow: "Exploded view",
-  headline: "From silicon to agents.",
-  sub: "The stack AI runs on, taken apart. Scroll to separate the layers, or pick one to see what I've shipped there.",
+  headline: "Code at every layer.",
+  sub: "A modern software stack, taken apart. Scroll to separate the layers, or pick one to see what I've shipped there.",
   workLabel: "My work:",
   layers: [
     {
@@ -399,6 +391,17 @@ export const skills = [
     items: ["Python", "C", "TypeScript", "JavaScript", "Kotlin", "Java", "SQL"],
   },
   {
+    group: "Core CS",
+    items: [
+      "DSA",
+      "OOP",
+      "DBMS",
+      "OS",
+      "Computer Networks",
+      "System Design",
+    ],
+  },
+  {
     group: "Backend & Cloud",
     items: [
       "FastAPI",
@@ -424,17 +427,6 @@ export const skills = [
       "LiteLLM",
       "agentic workflows",
       "retrieval evaluation",
-    ],
-  },
-  {
-    group: "Core CS",
-    items: [
-      "DSA",
-      "OOP",
-      "DBMS",
-      "OS",
-      "Computer Networks",
-      "System Design",
     ],
   },
 ];
@@ -463,7 +455,10 @@ export const glance = {
   eyebrow: "For recruiters",
   headline: "The 30-second version.",
   facts: [
-    { label: "Looking for", value: "AI agent, backend and cloud engineering roles" },
+    {
+      label: "Looking for",
+      value: "Software engineer (SDE) roles: backend, full-stack and AI products",
+    },
     { label: "Available", value: "Graduating May 2027" },
     { label: "Location", value: `${person.location} · open to remote` },
     {
@@ -472,11 +467,11 @@ export const glance = {
     },
     {
       label: "Strongest in",
-      value: "Python, C, TypeScript · FastAPI, Node.js · AWS (EC2, IAM, Bedrock) · vLLM, MCP, RAG",
+      value: "Python, TypeScript, Java, C · FastAPI, Node.js, REST APIs · MongoDB, SQL · AWS, Docker · DSA, OOP, system design",
     },
     {
       label: "Proof",
-      value: "A Linux kernel CVE fix, merged PRs in vLLM and OpenClaw, two papers on SSRN",
+      value: "Two live full-stack apps, merged PRs in the Linux kernel, vLLM and OpenClaw, 300+ DSA problems solved",
     },
   ],
   resume: "Download resume (PDF)",
@@ -486,7 +481,7 @@ export const glance = {
 };
 
 export const about = [
-  "I'm looking for AI agent, backend and cloud roles, and I'm open to remote. I graduate in May 2027.",
+  "I'm looking for software engineer (SDE) roles, building backend, full-stack and AI products, and I'm open to remote. I graduate in May 2027.",
   "I ship to production, test against regressions and explain my work clearly.",
   `${education.degree} at ${education.school}, ${education.dates}. CGPA ${education.cgpa}.`,
 ];

@@ -1,6 +1,6 @@
 # anuj-portfolio
 
-Personal portfolio of Anuj Bolewar, a backend and AI engineer. It is a single scrolling page that leads with open-source work (Linux kernel, vLLM, OpenClaw), then projects, research, leadership and awards, skills, about and contact. Every claim links to its proof. Live at https://bolewara.netlify.app/.
+Personal portfolio of Anuj Bolewar, a software engineer. It is a single scrolling page: a 30-second summary for recruiters, then projects, open-source work (Linux kernel, vLLM, OpenClaw), skills, research, leadership and awards, about and contact. Every claim links to its proof. Live at https://bolewara.netlify.app/.
 
 ## Stack
 

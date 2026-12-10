@@ -1,6 +1,6 @@
 # Anuj Bolewar
 
-> Backend and AI engineer in Nagpur, India. Linux kernel, vLLM and OpenClaw contributor who builds AI agent platforms and backends on AWS. Graduating May 2027 (B.Tech Computer Science, AI/ML, YCCE Nagpur) and open to AI agent, backend and cloud roles, including remote.
+> Software engineer in Nagpur, India, building backend, full-stack and AI products from idea to production. Code merged into the Linux kernel, vLLM and OpenClaw. Graduating May 2027 (B.Tech Computer Science, AI/ML, YCCE Nagpur) and open to software engineer (SDE) roles, including remote.
 
 ## Open source
 

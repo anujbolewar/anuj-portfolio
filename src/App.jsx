@@ -118,12 +118,12 @@ const App = () => {
         <Hero />
         <Highlights />
         <Glance />
-        <ExplodedStack />
-        <OpenSource />
         <Projects />
+        <OpenSource />
+        <ExplodedStack />
+        <Skills />
         <Research />
         <Leadership />
-        <Skills />
         <About />
         <Contact />
       </main>
