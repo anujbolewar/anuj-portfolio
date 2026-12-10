@@ -40,6 +40,8 @@ export const person = {
 
 export const site = {
   url: "https://bolewara.netlify.app/",
+  // Shown on the page so visitors can see the content is current.
+  updated: "December 2026",
   footer: "Built with React, Vite and Tailwind",
 };
 
@@ -71,6 +73,7 @@ export const hero = {
   },
   primaryCta: { label: "See my work", target: "open-source" },
   secondaryCta: { label: "Download resume", href: person.resume },
+  recruiterLink: { label: "Hiring? Read the 30-second version", target: "glance" },
   // Interactive 3D processor beside the headline.
   chip: {
     lidText: "AB-01",
@@ -93,8 +96,10 @@ export const highlights = [
     value: "1 CVE",
     label: "Linux kernel use-after-free fix",
     href: LINKS.cve,
+    // The linked page itself confirms the claim, so it gets a "Verify on" label.
+    verifiable: true,
   },
-  { value: "5+", label: "Merged upstream PRs", href: LINKS.allPrs },
+  { value: "5+", label: "Merged upstream PRs", href: LINKS.allPrs, verifiable: true },
   {
     value: "2 papers",
     label: "Published on SSRN",
@@ -441,6 +446,45 @@ export const education = {
   cgpa: "7.9/10",
 };
 
+/** Names a recruiter will recognise, each backed by a link elsewhere on the page. */
+export const trust = {
+  groups: [
+    { label: "Code merged into", names: ["Linux kernel", "vLLM", "OpenClaw"] },
+    {
+      label: "Recognised by",
+      names: ["Capgemini AgentifAI · Top 50", "ET Genathon · Top 1%", "HackNagpur 2.0 · Winner"],
+    },
+  ],
+  note: "Every claim on this page links to a public source you can check.",
+};
+
+/** The 30-second summary for recruiters and hiring managers. */
+export const glance = {
+  eyebrow: "For recruiters",
+  headline: "The 30-second version.",
+  facts: [
+    { label: "Looking for", value: "AI agent, backend and cloud engineering roles" },
+    { label: "Available", value: "Graduating May 2027" },
+    { label: "Location", value: `${person.location} · open to remote` },
+    {
+      label: "Education",
+      value: `${education.degree}, ${education.school} · CGPA ${education.cgpa}`,
+    },
+    {
+      label: "Strongest in",
+      value: "Python, C, TypeScript · FastAPI, Node.js · AWS (EC2, IAM, Bedrock) · vLLM, MCP, RAG",
+    },
+    {
+      label: "Proof",
+      value: "A Linux kernel CVE fix, merged PRs in vLLM and OpenClaw, two papers on SSRN",
+    },
+  ],
+  resume: "Download resume (PDF)",
+  copy: "Copy email",
+  copied: "Email copied",
+  updated: "Updated",
+};
+
 export const about = [
   "I'm looking for AI agent, backend and cloud roles, and I'm open to remote. I graduate in May 2027.",
   "I ship to production, test against regressions and explain my work clearly.",
@@ -470,6 +514,8 @@ const profile = {
   certifications,
   skills,
   education,
+  trust,
+  glance,
   about,
   contact,
 };

@@ -8,7 +8,8 @@ const Footer = ({ onOpenTerminal }) => (
   <footer className="border-t border-hairline bg-bg px-6 py-6 md:px-8">
     <div className="wrap-grid flex flex-wrap items-center justify-between gap-x-6 text-[16px] text-ink-2">
       <p>
-        © {new Date().getFullYear()} {person.name} · {site.footer}
+        © {new Date().getFullYear()} {person.name} · {site.footer} · Updated{" "}
+        {site.updated}
       </p>
       <div className="flex items-center gap-6">
         <p className="hidden items-center gap-1.5 text-[14px] lg:flex">

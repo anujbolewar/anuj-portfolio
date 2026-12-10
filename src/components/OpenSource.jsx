@@ -2,6 +2,7 @@ import { moreContributions, openSource } from "../data/profile";
 import Badge from "./common/Badge";
 import Button from "./common/Button";
 import Card from "./common/Card";
+import Evidence from "./common/Evidence";
 import KernelFix from "./KernelFix";
 import Reveal from "./common/Reveal";
 import Section from "./common/Section";
@@ -55,6 +56,7 @@ const OpenSource = () => (
                   </li>
                 ))}
               </ul>
+              <Evidence links={entry.links} className="mt-3 md:pl-[164px]" />
             </Card>
           </Reveal>
         ))}

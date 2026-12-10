@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
-import { highlights } from "../data/profile";
+import { highlights, trust } from "../data/profile";
+import { hostOf } from "../utils/links";
 import Reveal from "./common/Reveal";
 import Section from "./common/Section";
 
@@ -72,10 +73,37 @@ const Highlights = () => (
               <span className="mt-2 block text-[16px] text-ink-2 md:text-[17px]">
                 {item.label}
               </span>
+              {item.verifiable && hostOf(item.href) && (
+                <span className="mt-1 block font-mono text-[13px] text-ink-2">
+                  Verify on {hostOf(item.href)} ↗
+                </span>
+              )}
             </a>
           </Reveal>
         ))}
       </ul>
+
+      {/* Names a recruiter will recognise. Each is backed by a link below. */}
+      <Reveal className="mt-16 border-t border-hairline pt-10">
+        <div className="grid gap-8 md:grid-cols-2">
+          {trust.groups.map((group) => (
+            <div key={group.label} className="text-center md:text-left">
+              <p className="t-caption text-ink-2">{group.label}</p>
+              <ul className="mt-3 flex flex-wrap justify-center gap-2 md:justify-start">
+                {group.names.map((name) => (
+                  <li
+                    key={name}
+                    className="chip rounded-pill px-3.5 py-1.5 text-[16px] font-semibold text-ink"
+                  >
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 text-center text-[15px] text-ink-2">{trust.note}</p>
+      </Reveal>
     </div>
   </Section>
 );

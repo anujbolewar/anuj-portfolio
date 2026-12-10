@@ -40,16 +40,14 @@ export const useLenis = () => {
     const id = String(sectionId).replace(/^#/, "");
     const target = document.getElementById(id);
     if (!target) return;
+    // Absolute position from the browser's own scroll offset. Handing Lenis
+    // the element makes it add its internal scroll value, which can lag after
+    // a native scroll and overshoot the target.
+    const top = target.getBoundingClientRect().top + window.scrollY + NAV_OFFSET;
     if (lenisRef.current) {
       // force: still scroll if Lenis is momentarily stopped by a closing overlay.
-      lenisRef.current.scrollTo(target, {
-        offset: NAV_OFFSET,
-        force: true,
-        ...options,
-      });
+      lenisRef.current.scrollTo(top, { force: true, ...options });
     } else {
-      const top =
-        target.getBoundingClientRect().top + window.scrollY + NAV_OFFSET;
       window.scrollTo({ top, behavior: "auto" });
     }
     target.focus?.({ preventScroll: true });

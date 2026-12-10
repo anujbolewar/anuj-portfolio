@@ -168,6 +168,11 @@ const Hero = () => {
             />
             {person.status}
           </m.p>
+          <m.p variants={rise} className="mt-2">
+            <Button variant="link" href={`#${hero.recruiterLink.target}`} className="!text-[16px]">
+              {hero.recruiterLink.label}
+            </Button>
+          </m.p>
         </m.div>
 
         <m.div

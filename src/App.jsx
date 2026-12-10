@@ -5,6 +5,7 @@ import Contact from "./components/Contact";
 import CursorFX from "./components/CursorFX";
 import ExplodedStack from "./components/ExplodedStack";
 import Footer from "./components/Footer";
+import Glance from "./components/Glance";
 import Hero from "./components/Hero";
 import Highlights from "./components/Highlights";
 import Leadership from "./components/Leadership";
@@ -116,6 +117,7 @@ const App = () => {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Highlights />
+        <Glance />
         <ExplodedStack />
         <OpenSource />
         <Projects />
