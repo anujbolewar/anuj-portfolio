@@ -1,124 +1,64 @@
-/**
- * Lenis Smooth Scroll Hook
- *
- * @hook
- * @description Initializes and manages Lenis smooth scroll library
- * Provides buttery smooth scrolling experience across the entire site
- *
- * Features:
- * - Smooth momentum-based scrolling
- * - Touch device support
- * - Scroll-to-section functionality
- * - Performance optimized with RAF
- * - Stop/start scroll control
- * - Event listeners for scroll events
- *
- * @returns {Object} Lenis instance and helper methods
- *
- * @example
- * const { scrollToSection, stopScroll, startScroll, lenisInstance } = useLenis();
- * scrollToSection('projects');
- */
-import { useEffect, useRef, useCallback } from "react";
-import Lenis from "@studio-freight/lenis";
+import { useCallback, useEffect, useRef } from "react";
+import Lenis from "lenis";
 
+const NAV_OFFSET = -52;
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/**
+ * Smooth scrolling with Lenis. Falls back to native scrolling when the
+ * visitor prefers reduced motion.
+ */
 export const useLenis = () => {
   const lenisRef = useRef(null);
-  const rafRef = useRef(null);
 
   useEffect(() => {
-    // Initialize Lenis with optimal settings for portfolio
-    const lenis = new Lenis({
-      duration: 1.2, // Smooth but not too slow
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Custom easing function
-      direction: "vertical",
-      gestureDirection: "vertical",
-      smooth: true,
-      smoothTouch: false, // Keep native scrolling on mobile
-      touchMultiplier: 2,
-    });
+    if (prefersReducedMotion()) return undefined;
 
+    const lenis = new Lenis({
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
     lenisRef.current = lenis;
 
-    // Add Lenis class to HTML element for CSS targeting
-    document.documentElement.classList.add("lenis");
-
-    // RAF loop for smooth updates
-    function raf(time) {
+    let frame = requestAnimationFrame(function raf(time) {
       lenis.raf(time);
-      rafRef.current = requestAnimationFrame(raf);
-    }
+      frame = requestAnimationFrame(raf);
+    });
 
-    // Start RAF loop
-    rafRef.current = requestAnimationFrame(raf);
-
-    // Optional: Log scroll events (useful for debugging)
-    // lenis.on('scroll', ({ scroll, limit, velocity, direction, progress }) => {
-    //   console.log({ scroll, limit, velocity, direction, progress });
-    // });
-
-    // Cleanup on unmount
     return () => {
-      if (rafRef.current) {
-        cancelAnimationFrame(rafRef.current);
-      }
+      cancelAnimationFrame(frame);
       lenis.destroy();
-      document.documentElement.classList.remove("lenis");
+      lenisRef.current = null;
     };
   }, []);
 
-  /**
-   * Scroll to a specific section by ID
-   * @param {string} sectionId - Section ID without # symbol
-   * @param {Object} options - Scroll options
-   */
   const scrollToSection = useCallback((sectionId, options = {}) => {
+    const id = String(sectionId).replace(/^#/, "");
+    const target = document.getElementById(id);
+    if (!target) return;
     if (lenisRef.current) {
-      const target = document.getElementById(sectionId);
-      if (target) {
-        lenisRef.current.scrollTo(target, {
-          offset: -80, // Account for fixed navbar
-          duration: 1.2,
-          ...options,
-        });
-      }
+      lenisRef.current.scrollTo(target, { offset: NAV_OFFSET, ...options });
+    } else {
+      const top =
+        target.getBoundingClientRect().top + window.scrollY + NAV_OFFSET;
+      window.scrollTo({ top, behavior: "auto" });
     }
+    target.focus?.({ preventScroll: true });
   }, []);
 
-  /**
-   * Stop smooth scrolling
-   */
-  const stopScroll = useCallback(() => {
-    if (lenisRef.current) {
-      lenisRef.current.stop();
-    }
-  }, []);
-
-  /**
-   * Start/resume smooth scrolling
-   */
-  const startScroll = useCallback(() => {
-    if (lenisRef.current) {
-      lenisRef.current.start();
-    }
-  }, []);
-
-  /**
-   * Scroll to top
-   */
   const scrollToTop = useCallback(() => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { duration: 1.5 });
-    }
+    if (lenisRef.current) lenisRef.current.scrollTo(0);
+    else window.scrollTo({ top: 0, behavior: "auto" });
   }, []);
 
-  return {
-    scrollToSection,
-    scrollToTop,
-    stopScroll,
-    startScroll,
-    lenisInstance: lenisRef.current,
-  };
+  const stopScroll = useCallback(() => lenisRef.current?.stop(), []);
+  const startScroll = useCallback(() => lenisRef.current?.start(), []);
+
+  return { scrollToSection, scrollToTop, stopScroll, startScroll };
 };
 
 export default useLenis;

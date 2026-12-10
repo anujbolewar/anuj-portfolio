@@ -11,8 +11,7 @@ export const PERSONAL_INFO = {
   github: "https://github.com/anujbolewar",
   linkedin: "https://www.linkedin.com/in/anujbolewar/",
   twitter: "https://x.com/Anuj_11_11",
-  resumeLink:
-    "https://drive.google.com/file/d/1iazGZFyJ1cDqopNSDPUMSRI576KGR9zT/view?usp=drive_link",
+  resumeLink: "/Anuj_Bolewar_Resume.pdf",
   education: "B.Tech CSE (AI/ML) at YCCE Nagpur",
   educationYears: "2023-2027",
   description:
